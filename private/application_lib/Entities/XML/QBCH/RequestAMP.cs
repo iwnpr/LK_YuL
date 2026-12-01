@@ -134,6 +134,11 @@ namespace application_lib.Entities.XML.QBCH
 
         [XmlIgnore] public string Date { get; set; } = string.Empty;
 
+        /// <summary>
+        /// <see cref="XmlSerializer"/> неявно обращается к этому свойству при записи
+        /// значения <see cref="Date"/> в атрибут «Дата» в формате <c>yyyy-MM-dd</c>.
+        /// </summary>
+        /// <remarks>Свойство необходимо для XML-сериализации даже при отсутствии прямых ссылок в коде.</remarks>
         [XmlAttribute("Дата")]
         public string XmlDate
         {
