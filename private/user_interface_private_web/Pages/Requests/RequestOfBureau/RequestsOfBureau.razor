@@ -1,4 +1,5 @@
 ﻿@page "/private/requests-of-bureau"
+@using System.Globalization
 @using System.Text
 @using System.Net.Http.Headers
 @attribute [Authorize(Roles = "verification, fms-document-check, debt-rating, employer-rating, prescoring-np-string-rating, tax-service-request, credit-report-for-user, previous-requests, fsspNP, fsspLP, historicalFssp, fsspCetelem, historicalFsspWithFines, fbs-debt-request")]
@@ -48,8 +49,42 @@
                 <div class="status__item-title">ЮЛ</div>
             </a>
         </div>
-        <form> <input type="text" data-format="00.00.0000" required></form>
-        <TableRequests Requests="_requests" Url="private/current-request-of-bureau" Type="RequestType.bureau" UserId="_user.Id" />
+        <details class="organizations__filters filters">
+            <summary class="filters__top">
+                <span class="filters__top-icon" aria-hidden="true">
+                    <svg class="ico ico-mono-arrow-dropdown">
+                        <use xlink:href="img/sprite-mono.svg#ico-mono-arrow-dropdown"></use>
+                    </svg>
+                </span>
+                <span class="filters__top-title">Фильтр</span>
+            </summary>
+            <form class="form" @onsubmit="ApplyFiltersAsync" @onsubmit:preventDefault>
+                <div class="form__inputs">
+                    <div class="form__input">
+                        <label class="form__input-label" for="bureau-filter-date">Дата запроса:</label>
+                        <input id="bureau-filter-date" type="date" @bind="_date" />
+                    </div>
+                    @if (_isAdmin)
+                    {
+                        <div class="form__input">
+                            <label class="form__input-label" for="bureau-filter-organization">ID организации:</label>
+                            <input id="bureau-filter-organization" type="text" inputmode="numeric"
+                                   @bind="_organizationInput" @bind:event="oninput" />
+                        </div>
+                    }
+                    @if (_filterError is not null)
+                    {
+                        <p class="validation-message" role="alert">@_filterError</p>
+                    }
+                </div>
+                <div class="form__btns">
+                    <button class="form__btn btn" type="button" @onclick="ClearFiltersAsync" disabled="@(_applyingFilters || _disabled)">Очистить</button>
+                    <button class="form__btn btn btn--green" type="submit" disabled="@(_applyingFilters || _disabled)">Применить</button>
+                </div>
+            </form>
+        </details>
+        <TableRequests @key="_filterVersion" Requests="_requests" Url="private/current-request-of-bureau"
+                       Type="RequestType.bureau" UserId="_user.Id" LoadPage="_loadFilteredPage" />
     </div>
 </section>
 
@@ -60,6 +95,13 @@
     [CascadingParameter(Name = "Disabled")] public bool _disabled { get; set; } = false;
 
     private bool _isAdmin = false;
+
+    private DateOnly? _date;
+    private string _organizationInput = string.Empty;
+    private string? _filterError;
+    private bool _applyingFilters;
+    private int _filterVersion;
+    private Func<int, Task<List<RequestRecord>>>? _loadFilteredPage;
 
     /// <summary>
     /// Пользователь, осуществивший вход
@@ -133,6 +175,64 @@
 
         _parameters = _bureauRequestXmlBuilder.DeserializeParameters(
             (await _userMngr.GetRequestParametersAsync(_user.Id)).RequestParameters);
+    }
+
+    private async Task ApplyFiltersAsync()
+    {
+        if (_applyingFilters || _disabled)
+            return;
+
+        _filterError = null;
+        long? organizationId = null;
+        if (_isAdmin && !string.IsNullOrWhiteSpace(_organizationInput))
+        {
+            if (!long.TryParse(_organizationInput.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out var parsedId))
+            {
+                _filterError = "Укажите числовой ID организации.";
+                return;
+            }
+
+            organizationId = parsedId;
+        }
+
+        var date = _date;
+        Func<int, Task<List<RequestRecord>>>? loadPage = date.HasValue || organizationId.HasValue
+            ? page => _requestMngr.GetBureauListAsync(_user.Id, page, _isAdmin, date, organizationId)
+            : null;
+
+        _applyingFilters = true;
+        try
+        {
+            _requests = await GetFirstPageAsync(loadPage);
+            _loadFilteredPage = loadPage;
+            _filterVersion++;
+        }
+        finally
+        {
+            _applyingFilters = false;
+        }
+    }
+
+    private Task ClearFiltersAsync()
+    {
+        _date = null;
+        _organizationInput = string.Empty;
+        return ApplyFiltersAsync();
+    }
+
+    private Task<List<RequestRecord>> GetFirstPageAsync(Func<int, Task<List<RequestRecord>>>? loadPage) =>
+        loadPage?.Invoke(0) ?? _requestMngr.GetListAsync<DBRequestOfBureau>(_user.Id, 0, _isAdmin);
+
+    private async Task RefreshRequestsAsync()
+    {
+        var filterVersion = _filterVersion;
+        var requests = await GetFirstPageAsync(_loadFilteredPage) ?? new List<RequestRecord>();
+        if (filterVersion != _filterVersion)
+            return;
+
+        _requests = requests;
+        if (_loadFilteredPage is not null)
+            _filterVersion++;
     }
 
     /// <summary>
@@ -279,14 +379,14 @@
             _comment = new Comment(true, "ok", "Запросы в Бюро", _error.Message);
             _show = false;
             _disabled = false;
-            _requests = await _requestMngr.GetListAsync<DBRequestOfBureau>(_user.Id, 0, _isAdmin) ?? new List<RequestRecord>();
+            await RefreshRequestsAsync();
             return;
         }
 
         _show = false;
 
         //Получаем список запросов
-        _requests = await _requestMngr.GetListAsync<DBRequestOfBureau>(_user.Id, 0, _isAdmin) ?? new List<RequestRecord>();
+        await RefreshRequestsAsync();
 
         _disabled = false;
 
