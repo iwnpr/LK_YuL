@@ -199,7 +199,7 @@
 
         var date = _date;
         Func<int, Task<List<RequestRecord>>>? loadPage = date.HasValue || organizationId.HasValue
-            ? page => _requestMngr.GetBureauListAsync(_user.Id, page, _isAdmin, date, organizationId)
+            ? page => _requestMngr.GetListAsync<DBRequestOfBureau>(_user.Id, page, _isAdmin, date, organizationId)
             : null;
 
         _applyingFilters = true;

@@ -19,10 +19,8 @@ namespace application_lib.Services
     {
         Task<T?> GetAsync<T>(int _id, int _user, bool _showAll) where T : DBRequest;
 
-        Task<List<RequestRecord>> GetListAsync<T>(int _userId, int _skip, bool _show);
-
-        Task<List<RequestRecord>> GetBureauListAsync(int userId, int page, bool showAll,
-            DateOnly? date, long? legalPersonId);
+        Task<List<RequestRecord>> GetListAsync<T>(int _userId, int _skip, bool _show,
+            DateOnly? date = null, long? legalPersonId = null);
 
         Task<Answer> UpdateAsync<T>(T _request);
 
@@ -179,15 +177,8 @@ namespace application_lib.Services
         }
 
         /// <inheritdoc/>
-        public Task<List<RequestRecord>> GetListAsync<T>(int _userId, int _page, bool _show) =>
-            GetListAsync<T>(_userId, _page, _show, null, null);
-
-        public Task<List<RequestRecord>> GetBureauListAsync(int userId, int page, bool showAll,
-            DateOnly? date, long? legalPersonId) =>
-            GetListAsync<DBRequestOfBureau>(userId, page, showAll, date, legalPersonId);
-
-        private async Task<List<RequestRecord>> GetListAsync<T>(int _userId, int _page, bool _show,
-            DateOnly? date, long? legalPersonId)
+        public async Task<List<RequestRecord>> GetListAsync<T>(int _userId, int _page, bool _show,
+            DateOnly? date = null, long? legalPersonId = null)
         {
             var user = await _users.GetAsync(_userId, "Organization");
             var _orgs = await _organizations.GetListAsync();
