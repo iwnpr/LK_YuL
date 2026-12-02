@@ -21,6 +21,9 @@ namespace application_lib.Services
 
         Task<List<RequestRecord>> GetListAsync<T>(int _userId, int _skip, bool _show);
 
+        Task<List<RequestRecord>> GetBureauListAsync(int userId, int page, bool showAll,
+            DateOnly? date, long? legalPersonId);
+
         Task<Answer> UpdateAsync<T>(T _request);
 
         Task<Answer> InsertAsync<T>(T _request);
@@ -170,19 +173,28 @@ namespace application_lib.Services
         private record RequestUser
         {
             public int Id { get; set; }
+            public long LegalPersonId { get; set; }
             public string ShortName { get; set; } = string.Empty;
             public string UserName { get; set; } = string.Empty;
         }
 
         /// <inheritdoc/>
-        public async Task<List<RequestRecord>> GetListAsync<T>(int _userId, int _page, bool _show)
+        public Task<List<RequestRecord>> GetListAsync<T>(int _userId, int _page, bool _show) =>
+            GetListAsync<T>(_userId, _page, _show, null, null);
+
+        public Task<List<RequestRecord>> GetBureauListAsync(int userId, int page, bool showAll,
+            DateOnly? date, long? legalPersonId) =>
+            GetListAsync<DBRequestOfBureau>(userId, page, showAll, date, legalPersonId);
+
+        private async Task<List<RequestRecord>> GetListAsync<T>(int _userId, int _page, bool _show,
+            DateOnly? date, long? legalPersonId)
         {
             var user = await _users.GetAsync(_userId, "Organization");
             var _orgs = await _organizations.GetListAsync();
 
             var _list = (await _users.GetListAsync())
                 .Join(_orgs, u => u.OrganizationId, o => o.Id, (u, o) =>
-                new RequestUser { Id = u.Id, ShortName = o.ShortName, UserName = $"{u.LastName} {u.FirstName}" }).ToList();
+                new RequestUser { Id = u.Id, LegalPersonId = o.LegalPersonId, ShortName = o.ShortName, UserName = $"{u.LastName} {u.FirstName}" }).ToList();
             ;
 
 
@@ -199,7 +211,9 @@ namespace application_lib.Services
                         CreateRequestRecord(r, GetResponseStatus(r, true), user!.Organization.ShortName,
                             $"{user.LastName} {user.FirstName}")).ToList() ?? new(),
                 "DBRequestOfBureau" =>
-                    (await _requestsOfBureau.GetListAsync(req => req.UserId.Equals(_userId) || _show, _page * 20, 20))
+                    (await (date.HasValue || legalPersonId.HasValue
+                        ? GetFilteredBureauRequestsAsync(_userId, _page, _show, date, legalPersonId, _list)
+                        : _requestsOfBureau.GetListAsync(req => req.UserId.Equals(_userId) || _show, _page * 20, 20)))
                     .Join(_list, r => r.UserId, u => u.Id, (r, u) =>
                         CreateRequestRecord(r, r.Status.Equals(0)
                                     ? RequestStatus.in_process
@@ -222,6 +236,23 @@ namespace application_lib.Services
                                                .ToList() ?? new(),
                 _ => new()
             };
+        }
+
+        private Task<List<DBRequestOfBureau>> GetFilteredBureauRequestsAsync(int userId, int page, bool showAll,
+            DateOnly? date, long? legalPersonId, List<RequestUser> users)
+        {
+            var userIds = legalPersonId.HasValue
+                ? users.Where(user => user.LegalPersonId == legalPersonId).Select(user => user.Id).ToArray()
+                : Array.Empty<int>();
+
+            DateTime? start = date?.ToDateTime(TimeOnly.MinValue);
+            DateTime? end = date == DateOnly.MaxValue ? null : start?.AddDays(1);
+
+            return _requestsOfBureau.GetListAsync(request =>
+                (request.UserId.Equals(userId) || showAll) &&
+                (!legalPersonId.HasValue || userIds.Contains(request.UserId)) &&
+                (!start.HasValue || request.Inserted >= start) &&
+                (!end.HasValue || request.Inserted < end), page * 20, 20);
         }
 
         private RequestRecord CreateRequestRecord(DBRequest request, RequestStatus status, string org, string user)
