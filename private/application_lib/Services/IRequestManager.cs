@@ -202,9 +202,7 @@ namespace application_lib.Services
                         CreateRequestRecord(r, GetResponseStatus(r, true), user!.Organization.ShortName,
                             $"{user.LastName} {user.FirstName}")).ToList() ?? new(),
                 "DBRequestOfBureau" =>
-                    (await (date.HasValue || legalPersonId.HasValue
-                        ? GetFilteredBureauRequestsAsync(_userId, _page, _show, date, legalPersonId, _list)
-                        : _requestsOfBureau.GetListAsync(req => req.UserId.Equals(_userId) || _show, _page * 20, 20)))
+                    (await GetBureauRequestsAsync(_userId, _page, _show, date, legalPersonId, _list))
                     .Join(_list, r => r.UserId, u => u.Id, (r, u) =>
                         CreateRequestRecord(r, r.Status.Equals(0)
                                     ? RequestStatus.in_process
@@ -229,7 +227,7 @@ namespace application_lib.Services
             };
         }
 
-        private Task<List<DBRequestOfBureau>> GetFilteredBureauRequestsAsync(int userId, int page, bool showAll,
+        private Task<List<DBRequestOfBureau>> GetBureauRequestsAsync(int userId, int page, bool showAll,
             DateOnly? date, long? legalPersonId, List<RequestUser> users)
         {
             var userIds = legalPersonId.HasValue
