@@ -289,8 +289,7 @@ namespace application_lib.Entities
 
                 if (_qbch.Request.Consent.ConsentExpiration.Equals("3"))
                 {
-                    if (!_qbch.Request.Consent.Obligation.TryGetDate(out var contractDate) ||
-                        contractDate < new DateOnly(1900, 1, 1) || contractDate > DateOnly.FromDateTime(DateTime.Today))
+                    if (!_qbch.Request.Consent.Obligation.TryGetDate(out var contractDate) || contractDate < new DateOnly(1900, 1, 1) || contractDate > DateOnly.FromDateTime(DateTime.Today))
                     {
                         ErrorMessage = "Введена некорректная дата договора";
                         return false;

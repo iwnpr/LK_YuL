@@ -1,4 +1,5 @@
-﻿using Microsoft.JSInterop;
+using Microsoft.Extensions.Logging;
+using Microsoft.JSInterop;
 using user_interface_private_web.Entities;
 
 namespace user_interface_private_web.Services
@@ -11,10 +12,12 @@ namespace user_interface_private_web.Services
     public class Fetcher : IFetcher
     {
         private IJSRuntime _jsr;
+        private readonly ILogger<Fetcher> logger;
 
-        public Fetcher(IJSRuntime jsr)
+        public Fetcher(IJSRuntime jsr, ILogger<Fetcher> logger)
         {
             _jsr = jsr;
+            this.logger = logger;
         }
 
         public async Task<FetchAnswer> FetchAsync(string _url, byte[] _bytes, string _type)
@@ -38,8 +41,10 @@ namespace user_interface_private_web.Services
                     _answer.Code = 200;
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                // TODO пофиксить: Ошибка маскируется пустым ответом с кодом 200 — вызывающий код обрабатывает это как отсутствие данных
+                logger.LogError(ex, "Ошибка получения данных по адресу {Url} через браузерный интерфейс ({Type})", _url, _type);
                 _answer = new() { Code = 200, Message = new byte[0] };
             }
 

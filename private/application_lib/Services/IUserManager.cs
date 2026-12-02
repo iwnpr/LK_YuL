@@ -1,4 +1,4 @@
-﻿using application_lib.Entities;
+using application_lib.Entities;
 using application_lib.Entities.XML.CreditReport.Request;
 using legal_persons_lib.Entities;
 using legal_persons_lib.Services;
@@ -45,7 +45,7 @@ namespace application_lib.Services
         /// <param name="_creditionals">Данные для входа (Логин и пароль)</param>
         /// <returns>Результат</returns>
         Task<Answer> SignAsync(Creditionals _creditionals);
-        
+
         /// <summary>
         /// Восстановление пароля
         /// </summary>
@@ -77,9 +77,9 @@ namespace application_lib.Services
         /// <summary>
         /// Обновление параметров запросов
         /// </summary>
-        /// <param name="_requestParameters">Параметры запросов</param>
+        /// <param name="requestParameters">Параметры запросов</param>
         /// <returns></returns>
-        Task<Answer> UpdateParametersAsync(DBRequestParameter _requestParameters);
+        Task<Answer> UpdateParametersAsync(DBRequestParameter requestParameters);
 
     }
 
@@ -125,13 +125,13 @@ namespace application_lib.Services
 
             if (certificate is null)
             {
-                _logger.LogWarning($"Сертификат {serialNumber} не найден");
+                _logger.LogWarning("Сертификат с серийным номером {SerialNumber} не найден", serialNumber);
                 return null;
             }
 
             if (certificate.CertificateDateTo < DateTime.Now)
             {
-                _logger.LogWarning($"Сертификат {serialNumber} просрочен!");
+                _logger.LogWarning("Сертификат с серийным номером {SerialNumber} просрочен", serialNumber);
                 return null;
             }
 
@@ -151,6 +151,7 @@ namespace application_lib.Services
             // Проверяем уникальность email
             if (await _users.GetSingleAsync(u => u.Email.Equals(user.Email)) is not null)
             {
+                _logger.LogWarning("Пользователь с email {Email} уже существует", user.Email);
                 return new Answer(-1, "Пользователь с таким email уже существует");
             }
 
@@ -160,25 +161,49 @@ namespace application_lib.Services
 
             //Добавление записи в таблицу
             if (!await _users.InsertAsync(user))
+            {
+                _logger.LogError("Ошибка добавления нового пользователя (email={Email}) в базу данных", user.Email);
                 return new Answer(-1, "Ошибка при добавлении нового пользователя");
+            }
+
+            _logger.LogInformation("Добавлен новый пользователь {Login} (Id={UserId}, email={Email}) в организации (Id={OrganizationId})",
+                user.Login, user.Id, user.Email, user.OrganizationId);
 
             //TODO Отправить ссылку на подтверждение аккаунта
             //await CreateCode(ActionTypes.aprove_account, _user.Id);
 
-            return !await UpdateAccessesAsync(user.Id, _rights) ? new Answer(200, "Пользователь добавлен!") : new Answer(-1, "Не удалось обновить некоторые права доступа пользователя!");
+            bool rightsError = await UpdateAccessesAsync(user.Id, _rights);
+
+            if (rightsError)
+                _logger.LogWarning("Некоторые права доступа пользователя (Id={UserId}) не обновлены", user.Id);
+
+            return !rightsError ? new Answer(200, "Пользователь добавлен!") : new Answer(-1, "Не удалось обновить некоторые права доступа пользователя!");
 
         }
 
         /// <inheritdoc/>
         public async Task<Answer> UpdateAsync(DBUser user, List<DBUserAccess> _rights)
         {
-            if (user is null) return new Answer(-1, "Ошибка при обновлении данных пользователя");
+            if (user is null)
+            {
+                _logger.LogWarning("Обновление данных пользователя пропущено: пользователь не найден");
+                return new Answer(-1, "Ошибка при обновлении данных пользователя");
+            }
 
             if (!await _users.UpdateAsync(user))
+            {
+                _logger.LogError("Ошибка обновления данных пользователя (Id={UserId}) в базе данных", user.Id);
                 return new Answer(-1, "Ошибка при обновлении данных пользователя");
+            }
 
+            _logger.LogInformation("Обновлены данные пользователя {Login} (Id={UserId})", user.Login, user.Id);
 
-            return !await UpdateAccessesAsync(user.Id, _rights) ? new Answer(200, "Параметры пользователя обновлены!") : new Answer(-1, "Не удалось обновить некоторые права доступа пользователя!");
+            bool rightsError = await UpdateAccessesAsync(user.Id, _rights);
+
+            if (rightsError)
+                _logger.LogWarning("Некоторые права доступа пользователя (Id={UserId}) не обновлены", user.Id);
+
+            return !rightsError ? new Answer(200, "Параметры пользователя обновлены!") : new Answer(-1, "Не удалось обновить некоторые права доступа пользователя!");
         }
 
         /// <inheritdoc/>
@@ -198,13 +223,19 @@ namespace application_lib.Services
                 {
                     if (access.Access)
                         if (!await _accesses.InsertAsync(access))
+                        {
+                            _logger.LogWarning("Право доступа к сервису (Id={ServiceId}) пользователя (Id={UserId}) не добавлено", access.ServiceId, _id);
                             _error = true;
+                        }
                 }
                 else
                 {
                     service.Access = access.Access;
                     if (!await _accesses.UpdateAsync(service))
+                    {
+                        _logger.LogWarning("Право доступа к сервису (Id={ServiceId}) пользователя (Id={UserId}) не обновлено", access.ServiceId, _id);
                         _error = true;
+                    }
                 }
             }
 
@@ -221,10 +252,19 @@ namespace application_lib.Services
         }
 
         /// <inheritdoc/>
-        public async Task<Answer> UpdateParametersAsync(DBRequestParameter _requestParameters) =>
-           (_requestParameters.Id.Equals(0) ? await _parameters.InsertAsync(_requestParameters) : await _parameters.UpdateAsync(_requestParameters))
-            ? new Answer(200, "Параметры запросов обновлены!")
-            : new Answer(-1, "При обновлении параметров запросов произошла ошибка!");
+        public async Task<Answer> UpdateParametersAsync(DBRequestParameter requestParameters)
+        {
+            bool result = requestParameters.Id.Equals(0)
+                ? await _parameters.InsertAsync(requestParameters)
+                : await _parameters.UpdateAsync(requestParameters);
+
+            if (result)
+                _logger.LogInformation("Обновлены параметры запросов пользователя (Id={UserId})", requestParameters.UserId);
+            else
+                _logger.LogError("Ошибка обновления параметров запросов пользователя (Id={UserId}) в базе данных", requestParameters.UserId);
+
+            return result ? new Answer(200, "Параметры запросов обновлены!") : new Answer(-1, "При обновлении параметров запросов произошла ошибка!");
+        }
 
         /// <inheritdoc/>>
         public async Task<Answer> SignAsync(Creditionals _creditionals)
@@ -236,8 +276,9 @@ namespace application_lib.Services
             {
                 _user = await _users.GetSingleAsync(user => user.Login.ToUpper().Equals(_creditionals.Login.ToUpper()), "Organization");
             }
-            catch
+            catch (Exception ex)
             {
+                _logger.LogError(ex, "Ошибка поиска пользователя по логину {Login} в базе данных при авторизации", _creditionals.Login);
                 /*await _logons.Insert(logon);
                 await _logons.Apply();
                 return BadRequest(ex.Message);*/
@@ -246,6 +287,7 @@ namespace application_lib.Services
             //Пользователь не найден
             if (_user is null || !_user.Password.Equals(_creditionals.Password))
             {
+                _logger.LogWarning("Отклонена попытка входа пользователя {Login}: неверный логин или пароль", _creditionals.Login);
                 /*await _logons.Insert(logon);
                 await _logons.Apply();*/
                 return new Answer(300, "Неправильный логин или пароль");
@@ -256,6 +298,7 @@ namespace application_lib.Services
             //Аккаунт заблокирован
             if (!_user.Organization.IsActive || !_user.IsActive)
             {
+                _logger.LogWarning("Отклонена попытка входа пользователя {Login}: аккаунт пользователя или организации заблокирован", _user.Login);
                 /*await _logons.Insert(logon);
                 await _logons.Apply();*/
                 return new Answer(300, "Аккаунт заблокирован");
@@ -264,10 +307,13 @@ namespace application_lib.Services
             //Аккаунт не подтвержден
             if (!_user.IsAproved)
             {
+                _logger.LogWarning("Отклонена попытка входа пользователя {Login}: аккаунт пользователя не подтвержден", _user.Login);
                 /*await _logons.Insert(logon);
                 await _logons.Apply();*/
                 return new Answer(300, "Аккаунт не подтвержден");
             }
+
+            _logger.LogInformation("Пользователь {Login} (Id={UserId}) авторизован", _user.Login, _user.Id);
 
             return new Answer(200, JsonSerializer.Serialize(_user));
 
@@ -288,12 +334,15 @@ namespace application_lib.Services
 
             // Пользователь не найден
             if (_user is null)
+            {
+                _logger.LogWarning("Восстановление пароля пропущено: пользователь с email {Email} не найден", _email);
                 return new Answer(300, "Данный адрес электронной почты отсутствует!");
+            }
 
             //Формируем код для пользователя
             string code = _strMngr.CreateCode(50);
 
-            //Записываем в базу данных 
+            //Записываем в базу данных
             bool IsInserted = await _codes.InsertAsync(new DBTemporaryCode
             {
                 Inserted = DateTime.Now,
@@ -302,10 +351,15 @@ namespace application_lib.Services
             });
 
             if (!IsInserted)
+            {
+                _logger.LogError("Не удалось создать код для восстановления пароля пользователя (Id={UserId})", _user.Id);
                 return new Answer(300, "Не удалось создать код для восстановления пароля!");
+            }
 
             //TODO отправить письмо с кодом пользователю
             //_msgSender.SendEmailAsync();
+
+            _logger.LogInformation("Запрошено восстановление пароля пользователем (Id={UserId}) (email {Email})", _user.Id, _email);
 
             return new Answer(200, $"На электронную почту {_email} отправлена ссылка для восстановления пароля!");
 

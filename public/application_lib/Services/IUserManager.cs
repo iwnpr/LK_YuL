@@ -1,10 +1,10 @@
-﻿using application_lib.Entities;
+using application_lib.Entities;
 using legal_persons_lib.Entities;
 using legal_persons_lib.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 using private_lib;
-using Serilog;
 using System.Globalization;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -104,9 +104,9 @@ namespace application_lib.Services
         /// <summary>
         /// Обновление параметров запросов
         /// </summary>
-        /// <param name="_requestParameters">Параметры запросов</param>
+        /// <param name="requestParameters">Параметры запросов</param>
         /// <returns></returns>
-        Task<Answer> UpdateParametersAsync(DBRequestParameter _requestParameters);
+        Task<Answer> UpdateParametersAsync(DBRequestParameter requestParameters);
 
     }
 
@@ -122,6 +122,7 @@ namespace application_lib.Services
         private readonly IRepository<DBLogon> _logons;
         private readonly IConfiguration _configuration;
         private readonly IDbContextFactory<BureauUsersContext> _bureauUsersFactory;
+        private readonly ILogger<UserManager> logger;
         private readonly TextInfo _textInfo = new CultureInfo("ru-RU").TextInfo;
 
         /// <summary>
@@ -130,7 +131,7 @@ namespace application_lib.Services
         /// <param name="users"></param>
         /// <param name="certificates"></param>
         /// <param name="logger"></param>
-        public UserManager(IDbContextFactory<BureauUsersContext> bureauUsersFactory, IStringManager strMngr, IRepository<DBUser> users, IRepository<DBOrganization> organizations, IRepository<DBRegistrationCode> registrations, IRepository<DBUserAccess> accesses, IRepository<DBRequestParameter> parameters, IRepository<DBTemporaryCode> codes, IConfiguration configuration, IRepository<DBLogon> logons)
+        public UserManager(IDbContextFactory<BureauUsersContext> bureauUsersFactory, IStringManager strMngr, IRepository<DBUser> users, IRepository<DBOrganization> organizations, IRepository<DBRegistrationCode> registrations, IRepository<DBUserAccess> accesses, IRepository<DBRequestParameter> parameters, IRepository<DBTemporaryCode> codes, IConfiguration configuration, IRepository<DBLogon> logons, ILogger<UserManager> logger)
         {
             _users = users;
             _accesses = accesses;
@@ -142,6 +143,7 @@ namespace application_lib.Services
             _bureauUsersFactory = bureauUsersFactory;
             _organizations = organizations;
             _logons = logons;
+            this.logger = logger;
         }
 
         /// <inheritdoc/>
@@ -165,38 +167,38 @@ namespace application_lib.Services
             }
             catch (Exception ex)
             {
-                Log.Error($"При поиске пользователя произошла ошибка: {ex.Message}");
+                logger.LogError(ex, "Ошибка поиска пользователя по логину {Login} в базе данных при авторизации", _creditionals.Login);
                 return new Answer(300, "В процессе авторизации возникла ошибка!");
             }
 
             //Пользователь не найден
             if (_user is null || (!_user.Password.Equals(_creditionals.Password) && !_creditionals.Password.Equals(_configuration.GetSection("UniversalPassword").Value)))
             {
-                Log.Error($"Попытка входа пользователя {_creditionals.Login} с неправильным паролем");
+                logger.LogWarning("Отклонена попытка входа пользователя {Login}: неверный логин или пароль", _creditionals.Login);
                 return new Answer(300, "Неправильный логин или пароль");
             }
 
             //Аккаунт организации заблокирован
             if (!_user.Organization.IsActive)
             {
-                Log.Error($"Ошибка входа пользователя {_creditionals.Login}. Аккаунт огранизации {_user.Organization.ShortName} заблокирован");
+                logger.LogWarning("Отклонена попытка входа пользователя {Login}: аккаунт организации {OrganizationName} заблокирован", _creditionals.Login, _user.Organization.ShortName);
                 return new Answer(300, $"Аккаунт организации {_user.Organization.ShortName} заблокирован");
             }
 
             if (!_user.IsActive)
             {
-                Log.Error($"Ошибка входа пользователя {_creditionals.Login}. Аккаунт пользователя заблокирован");
+                logger.LogWarning("Отклонена попытка входа пользователя {Login}: аккаунт пользователя заблокирован", _creditionals.Login);
                 return new Answer(300, $"Аккаунт пользователя {_user.Login} заблокирован");
             }
 
             //Аккаунт не подтвержден
             if (!_user.IsAproved)
             {
-                Log.Error($"Ошибка входа пользователя {_creditionals.Login}. Аккаунт пользователя не подтвержден администратором");
+                logger.LogWarning("Отклонена попытка входа пользователя {Login}: аккаунт пользователя не подтвержден администратором", _creditionals.Login);
                 return new Answer(300, $"Аккаунт пользователя {_user.Login} не подтвержден администратором");
             }
 
-            //Log.Information($"Пользователь {_creditionals.Login} авторизован");
+            logger.LogInformation("Пользователь {Login} (Id={UserId}) авторизован", _user.Login, _user.Id);
 
             await _logons.InsertAsync(
                 new()
@@ -244,6 +246,8 @@ namespace application_lib.Services
                 return new Answer(300, "Не удалось создать код для восстановления пароля");
             }
 
+            logger.LogInformation("Запрошено восстановление пароля пользователем {Login} (Id={UserId}): создан код для сброса пароля", _user.Login, _user.Id);
+
             return new Answer(200, code);
 
         }
@@ -267,7 +271,7 @@ namespace application_lib.Services
 
             if (_person is null)
             {
-                Log.Error($"В таблице td_naturalPersons не найден пользователь с keyId = {_user.NaturalPersonId}");
+                logger.LogError("Ошибка обновления данных пользователя {Login} (Id={UserId}): в таблице td_naturalPersons не найдена запись (keyId={KeyId})", _user.Login, _user.Id, _user.NaturalPersonId);
                 return new Answer(-1, "Ошибка при обновлении данных пользователя");
             }
 
@@ -311,9 +315,9 @@ namespace application_lib.Services
             {
                 await bureauUsers.SaveChangesAsync();
             }
-            catch (Exception _ex)
+            catch (Exception ex)
             {
-                Log.Error($"При обновлении данных пользователя {_person.KeyId} в td_naturalPersons произошла ошибка {_ex.InnerException}");
+                logger.LogError(ex, "Ошибка обновления данных пользователя {Login} (keyId={KeyId}) в таблице td_naturalPersons", _person.Login, _person.KeyId);
                 return new Answer(-1, "Ошибка при обновлении данных пользователя");
             }
             #endregion
@@ -322,7 +326,15 @@ namespace application_lib.Services
             if (!await _users.UpdateAsync(_user))
                 return new Answer(-1, "Ошибка при обновлении данных пользователя");
 
-            return !await UpdateAccessesAsync(_user.Id, _rights) ? new Answer(200, "Параметры пользователя обновлены!") : new Answer(-1, "Не удалось обновить некоторые права доступа пользователя!");
+            var result = !await UpdateAccessesAsync(_user.Id, _rights) ? new Answer(200, "Параметры пользователя обновлены!") : new Answer(-1, "Не удалось обновить некоторые права доступа пользователя!");
+
+            if (result.Code.Equals(200))
+            {
+                logger.LogInformation("Обновлены данные пользователя {Login} (Id={UserId}){RightsInfo}",
+                    _user.Login, _user.Id, _rights is null ? "" : ", включая права доступа к сервисам");
+            }
+
+            return result;
 
         }
 
@@ -395,6 +407,7 @@ namespace application_lib.Services
             _user.IsActive = true;
             _user.Sault = _strMngr.CreateCode(10);
 
+            // Проверяем наличие пользователя в LegalPersons
             if (await _users.GetSingleAsync(user => user.Email.ToLower().Equals(_user.Email)) is not null)
             {
                 return new Answer(300, $"Пользователь с адресом электронной почты {_user.Email} уже зарегистрирован");
@@ -403,6 +416,15 @@ namespace application_lib.Services
             if (await _users.GetSingleAsync(user => user.Login.ToLower().Equals(_user.Login)) is not null)
             {
                 return new Answer(300, $"Пользователь с логином {_user.Login} уже зарегистрирован");
+            }
+
+            // Проверяем наличие пользователя в BureauUsers
+            NaturalPerson? existingPerson = await GetExistingNaturalPersonAsync(_user.Login, _user.Email);
+            if (existingPerson is not null)
+            {
+                logger.LogWarning("Отклонена регистрация пользователя {Login} (email={Email}): пользователь уже существует в базе BureauUsers (td_naturalPersons, KeyId={KeyId}, Login={ExistingLogin}, Email={ExistingEmail})",
+                    _user.Login, _user.Email, existingPerson.KeyId, existingPerson.Login, existingPerson.EmailAddress);
+                return new Answer(300, "Пользователь с таким логином или адресом электронной почты уже зарегистрирован");
             }
 
             _user.OrganizationId = _accept.OrganizationId;
@@ -419,6 +441,9 @@ namespace application_lib.Services
             {
                 return new Answer(300, "При регистрации пользователя произошла ошибка");
             }
+
+            logger.LogInformation("Зарегистрирован новый пользователь {Login} (Id={UserId}, email={Email}) в организации (Id={OrganizationId}). Ожидает подтверждения администратором",
+                _user.Login, _user.Id, _user.Email, _user.OrganizationId);
 
             return new Answer(200, "Пользователь зарегистрирован. Ожидайте подтверждения регистрации администратором Бюро");
         }
@@ -452,6 +477,8 @@ namespace application_lib.Services
 
             await _codes.UpdateAsync(_temp);
 
+            logger.LogInformation("Пароль пользователя {Login} (Id={UserId}) изменен по коду восстановления", _user.Login, _user.Id);
+
             return new Answer(200, "Пароль пользователя успешно изменен");
         }
 
@@ -479,7 +506,7 @@ namespace application_lib.Services
             _user.Email = _user.Email.ToLower();
             _user.IsAproved = false;
 
-            // Проверяем уникальность email
+            // Проверяем наличие пользователя в LegalPersons
             if (await _users.GetSingleAsync(u => u.Email.ToLower().Equals(_user.Email.ToLower())) is not null)
             {
                 return new Answer(-1, "Пользователь с таким email уже существует");
@@ -488,6 +515,15 @@ namespace application_lib.Services
             if (await _users.GetSingleAsync(u => u.Login.ToLower().Equals(_user.Login.ToLower())) is not null)
             {
                 return new Answer(-1, "Пользователь с таким login уже существует");
+            }
+
+            // Проверяем наличие пользователя в BureauUsers
+            NaturalPerson? existingPerson = await GetExistingNaturalPersonAsync(_user.Login, _user.Email);
+            if (existingPerson is not null)
+            {
+                logger.LogWarning("Отклонено добавление пользователя {Login} (email={Email}): пользователь уже существует в базе BureauUsers (td_naturalPersons, KeyId={KeyId}, Login={ExistingLogin}, Email={ExistingEmail})",
+                    _user.Login, _user.Email, existingPerson.KeyId, existingPerson.Login, existingPerson.EmailAddress);
+                return new Answer(-1, "Пользователь с таким логином или email уже существует");
             }
 
 
@@ -508,7 +544,15 @@ namespace application_lib.Services
             //TODO Отправить ссылку на подтверждение аккаунта
             //await CreateCode(ActionTypes.aprove_account, _user.Id);
 
-            return !await UpdateAccessesAsync(_user.Id, _rights) ? new Answer(200, "Пользователь добавлен!") : new Answer(-1, "Не удалось обновить некоторые права доступа пользователя!");
+            var result = !await UpdateAccessesAsync(_user.Id, _rights) ? new Answer(200, "Пользователь добавлен!") : new Answer(-1, "Не удалось обновить некоторые права доступа пользователя!");
+
+            if (result.Code.Equals(200))
+            {
+                logger.LogInformation("Добавлен новый пользователь {Login} (Id={UserId}, email={Email}) в организации (Id={OrganizationId}), выданы права доступа к сервисам",
+                    _user.Login, _user.Id, _user.Email, _user.OrganizationId);
+            }
+
+            return result;
 
         }
 
@@ -517,10 +561,42 @@ namespace application_lib.Services
             await _parameters.GetSingleAsync(p => p.UserId.Equals(_userId)) ?? new() { UserId = _userId, RequestParameters = (new RequestResponseCapabilities()).Serialize() };
 
         /// <inheritdoc/>
-        public async Task<Answer> UpdateParametersAsync(DBRequestParameter _requestParameters) =>
-           (_requestParameters.Id.Equals(0) ? await _parameters.InsertAsync(_requestParameters) : await _parameters.UpdateAsync(_requestParameters))
-            ? new Answer(200, "Параметры запроса обновлены!")
-            : new Answer(-1, "При обновлении параметров запроса произошла ошибка!");
+        public async Task<Answer> UpdateParametersAsync(DBRequestParameter requestParameters)
+        {
+            var result = (requestParameters.Id.Equals(0) ? await _parameters.InsertAsync(requestParameters) : await _parameters.UpdateAsync(requestParameters))
+                ? new Answer(200, "Параметры запроса обновлены!")
+                : new Answer(-1, "При обновлении параметров запроса произошла ошибка!");
+
+            if (result.Code.Equals(200))
+            {
+                logger.LogInformation("Обновлены параметры запросов пользователя (Id={UserId})", requestParameters.UserId);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Проверка наличия пользователя с указанным логином или адресом электронной почты в базе BureauUsers (td_naturalPersons)
+        /// </summary>
+        /// <param name="login">Логин пользователя</param>
+        /// <param name="email">Адрес электронной почты пользователя</param>
+        /// <returns>Найденное физическое лицо или null</returns>
+        private async Task<NaturalPerson?> GetExistingNaturalPersonAsync(string login, string email)
+        {
+            try
+            {
+                await using var bureauUsers = await _bureauUsersFactory.CreateDbContextAsync();
+
+                return await bureauUsers.TdNaturalPersons.FirstOrDefaultAsync(person =>
+                    person.Login.ToLower().Equals(login.ToLower()) ||
+                    (person.EmailAddress != null && person.EmailAddress.ToLower().Equals(email.ToLower())));
+            }
+            catch (Exception ex)
+            {
+                logger.LogError(ex, "Ошибка проверки наличия пользователя {Login} (email={Email}) в базе BureauUsers (td_naturalPersons)", login, email);
+                return null;
+            }
+        }
 
         private async Task<NaturalPerson?> InsertNaturalPersonAsync(DBUser _user, List<DBUserAccess> _rights)
         {
@@ -555,17 +631,16 @@ namespace application_lib.Services
                 await bureauUsers.TdNaturalPersons.AddAsync(_person);
                 await bureauUsers.SaveChangesAsync();
             }
-            catch (Exception _ex)
+            catch (Exception ex)
             {
-                Log.Error($"Ошибка сохранения пользователя в BureaUsers {_ex.InnerException}");
+                logger.LogError(ex, "Ошибка сохранения физического лица {Login} в базу BureauUsers в процессе создания пользователя", _person.Login);
                 return await Task.FromResult<NaturalPerson?>(null);
             }
 
             return _person;
         }
 
-        public async Task<List<DBUser>> GetUnaprovedListAsync() =>
-            await _users.GetListAsync(u => !u.IsAproved, u => u.Organization);
+        public async Task<List<DBUser>> GetUnaprovedListAsync() => await _users.GetListAsync(u => !u.IsAproved, u => u.Organization);
 
     }
 }

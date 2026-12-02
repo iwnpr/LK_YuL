@@ -1,5 +1,6 @@
-﻿@page "/private/credit-history-check"
+@page "/private/credit-history-check"
 @attribute [Authorize(Roles = "credit-record-status")]
+@inject ILogger<RequestsCheckContract> logger
 
 <PageTitle>Информация о договорах</PageTitle>
 
@@ -102,6 +103,8 @@ private async Task SendRequestAsync()
 {
     _disabled = true;
 
+    logger.LogInformation("Отправка запроса на проверку договора");
+
 
     if (_request?.Body?.NaturalPersonSubject is not null)
     {
@@ -160,12 +163,15 @@ private async Task SendRequestAsync()
     //Выводим сообщение пользователю
     if (_answer.Code.Equals(200))
     {
+    logger.LogInformation("Отправлен запрос на проверку договора (Id={RequestId})", _requestDB.Id);
     _comment = new Comment(true, "ok", "Информация о договорах", _answer.Message);
     _show = false;
     _disabled = false;
     _requests = await _requestMngr.GetListAsync<DBRequestCheckContractsByUser>(_user.Id, 0, _isAdmin) ?? new List<RequestRecord>();
     return;
     }
+
+    logger.LogWarning("Запрос на проверку договора не отправлен: {Message}", _answer.Message);
 
     _comment = new Comment(true, "error", "Информация о договорах", _answer.Message);
 

@@ -1,4 +1,4 @@
-﻿@inherits LayoutComponentBase
+@inherits LayoutComponentBase
 @using System.Security.Claims
 
 
@@ -49,9 +49,14 @@
 
 
 @code {
+    [Inject] private ILogger<MainLayout> logger { get; set; } = default!;
+
     //Выход из личного кабинета
     private async Task ExitAsync()
     {
+        logger.LogInformation("Выполнен выход из личного кабинета");
+
+        //Очищаем сессию
         await _session.DeleteAsync("User");
 
         _navigator.NavigateTo("");

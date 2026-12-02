@@ -1,5 +1,6 @@
-﻿@page "/abonents"
+@page "/abonents"
 @attribute [Authorize(Roles = "abonents")]
+@inject ILogger<Abonents> logger
 
 <PageTitle>Абоненты КБКИ</PageTitle>
 
@@ -260,8 +261,9 @@
         {
             taxInfo = XDocument.Parse(error.Message)?.Descendants("LPMain")?.FirstOrDefault();
         }
-        catch
+        catch (Exception ex)
         {
+            logger.LogError(ex, "Ошибка разбора XML-ответа сервиса ЕГРЮЛ на запрос данных по ИНН {Itn} для абонента", _abonent.Inn);
             _comment = new Comment(true, "Запрос информации ЕГРЮЛ", "Не уадлось получить данные с сервиса, попробуйте позднее!", "error");
             _disabled = false;
             return;

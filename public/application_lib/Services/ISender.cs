@@ -1,6 +1,6 @@
-﻿using application_lib.Entities;
+using application_lib.Entities;
 using Microsoft.Extensions.Configuration;
-using Serilog;
+using Microsoft.Extensions.Logging;
 using System.ComponentModel.DataAnnotations;
 using System.Net.Http.Headers;
 using System.Text.Json;
@@ -43,11 +43,13 @@ namespace application_lib.Services
     {
         private readonly HttpClient _httpClient = new() { Timeout = TimeSpan.FromMilliseconds(25000) };
         private readonly IConfiguration _configuration;
+        private readonly ILogger<Sender> logger;
         private readonly string _url;
 
-        public Sender(IConfiguration configuration)
+        public Sender(IConfiguration configuration, ILogger<Sender> logger)
         {
             _configuration = configuration;
+            this.logger = logger;
             _url = _configuration.GetSection("Links:Mail").Value!; 
         }
 
@@ -68,7 +70,7 @@ namespace application_lib.Services
             }
             catch (Exception exception)
             {
-                Log.Error($"При отправке сообщения произошла ошибка {exception.InnerException}");
+                logger.LogError(exception, "Ошибка отправки email-сообщения через сервис рассылки {MailUrl}", _url);
                 return new Answer(-1, exception.Message);
             }
         }
@@ -96,7 +98,7 @@ namespace application_lib.Services
             }
             catch (Exception exception)
             {
-                Log.Error($"При отправке {method} запроса на {url} произошла ошибка {exception.InnerException}");
+                logger.LogError(exception, "Ошибка отправки HTTP-запроса {Method} по адресу {Url}", method, url);
                 return new Answer(-1, exception.Message);
             }
 
@@ -126,7 +128,7 @@ namespace application_lib.Services
             }
             catch (Exception exception)
             {
-                Log.Error($"При отправке {method} запроса на {url} произошла ошибка {exception.InnerException}");
+                logger.LogError(exception, "Ошибка отправки HTTP-запроса {Method} по адресу {Url}", method, url);
                 return new Answer(-1, exception.Message);
             }
 

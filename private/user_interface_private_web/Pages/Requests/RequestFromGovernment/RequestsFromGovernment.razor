@@ -1,5 +1,6 @@
-﻿@page "/private/requests-from-government"
+@page "/private/requests-from-government"
 @attribute [Authorize]
+@inject ILogger<RequestsFromGovernment> logger
 
 <PageTitle>Запросы для Госорганов</PageTitle>
 <CascadingValue Name="Disabled" Value="_disabled">
@@ -91,6 +92,8 @@ private async Task SendRequestAsync()
 {
     _disabled = true;
 
+    logger.LogInformation("Отправка запроса для госорганов");
+
     _requestDB.Inserted = DateTime.Now;
 
     _requestXml.Body.RequestAttributes.ResponseCapabilities.CreditReportDetalization =
@@ -123,12 +126,15 @@ private async Task SendRequestAsync()
     //Выводим сообщение пользователю
     if (_answer.Code.Equals(200))
     {
+    logger.LogInformation("Отправлен запрос для госорганов (Id={RequestId})", _requestDB.Id);
     _comment = new Comment(true, "ok", "Запросы Госорганы", _answer.Message);
     _show = false;
     _disabled = false;
     _requests = await _requestMngr.GetListAsync<DBRequestForGovernmentByUser>(_user.Id, 0, false) ?? new List<RequestRecord>();
     return;
     }
+
+    logger.LogWarning("Запрос для госорганов не отправлен: {Message}", _answer.Message);
 
     _comment = new Comment(true, "error", "Запросы Госорганы", _answer.Message);
 

@@ -1,5 +1,5 @@
 ﻿@page "/not-uproved-users"
-
+@inject ILogger<NotUprovedUsers> logger
 @attribute [Authorize(Roles = "organizations")]
 
 
@@ -121,6 +121,8 @@
             return;
         }
 
+        logger.LogInformation("Создан код регистрации для организации (Id={OrganizationId})", _orgId);
+
         //Выводим сообщение пользователю
         _comment = new Comment(true, "ok", "Создание кода регистрации!", "Код регистрации успешно создан");
 
@@ -145,6 +147,8 @@
             _disabled = false;
             return;
         }
+
+        logger.LogInformation("Учетная запись пользователя {Login} (Id={UserId}) подтверждена администратором", _user.Login, _user.Id);
 
         //Выводим сообщение пользователю
         _comment = new Comment(true, "ok", "Подтверждение аккаунта", "Аккаунт подтвержден!");

@@ -1,7 +1,8 @@
-﻿
+
 using application_lib.Entities;
 using legal_persons_lib.Entities;
 using legal_persons_lib.Services;
+using Microsoft.Extensions.Logging;
 
 namespace application_lib.Services
 {
@@ -53,6 +54,7 @@ namespace application_lib.Services
         private readonly IRepository<DBOrganization> _organizations;
         private readonly IRepository<DBOrganizationType> _types;
         private readonly IRepository<DBOrganizationAccess> _accesses;
+        private readonly ILogger<OrganizationManager> logger;
 
         /// <summary>
         /// Конструктор
@@ -60,11 +62,13 @@ namespace application_lib.Services
         /// <param name="organizations"></param>
         /// <param name="types"></param>
         /// <param name="accesses"></param>
-        public OrganizationManager(IRepository<DBOrganization> organizations, IRepository<DBOrganizationType> types, IRepository<DBOrganizationAccess> accesses)
+        /// <param name="logger"></param>
+        public OrganizationManager(IRepository<DBOrganization> organizations, IRepository<DBOrganizationType> types, IRepository<DBOrganizationAccess> accesses, ILogger<OrganizationManager> logger)
         {
             _organizations = organizations;
             _types = types;
             _accesses = accesses;
+            this.logger = logger;
         }
 
         /// <inheritdoc/>>       
@@ -95,7 +99,15 @@ namespace application_lib.Services
                 return new Answer(-1, "Ошибка при добавлении организации!");
             }
 
-            return !await UpdateAccessesAsync(_org.Id, _rights) ? new Answer(200, "Организация добавлена!") : new Answer(-1, "Не удалось обновить некоторые права доступа!");
+            var result = !await UpdateAccessesAsync(_org.Id, _rights) ? new Answer(200, "Организация добавлена!") : new Answer(-1, "Не удалось обновить некоторые права доступа!");
+
+            if (result.Code.Equals(200))
+            {
+                logger.LogInformation("Добавлена новая организация {ShortName} (Id={OrganizationId}, ИНН={Itn}), выданы права доступа к сервисам",
+                    _org.ShortName, _org.Id, _org.Itn);
+            }
+
+            return result;
         }
 
         /// <inheritdoc/>>
@@ -118,7 +130,15 @@ namespace application_lib.Services
             if (!await _organizations.UpdateAsync(_org))
                 return new Answer(-1, "При обновлении параметров организации произошла ошибка!");
 
-            return !await UpdateAccessesAsync(_org.Id, _rights) ? new Answer(200, "Параметры организации обновлены!") : new Answer(-1, "Не удалось обновить некоторые права доступа!");
+            var result = !await UpdateAccessesAsync(_org.Id, _rights) ? new Answer(200, "Параметры организации обновлены!") : new Answer(-1, "Не удалось обновить некоторые права доступа!");
+
+            if (result.Code.Equals(200))
+            {
+                logger.LogInformation("Обновлены параметры организации {ShortName} (Id={OrganizationId}, ИНН={Itn}), включая права доступа к сервисам",
+                    _org.ShortName, _org.Id, _org.Itn);
+            }
+
+            return result;
         }
 
         /// <summary>

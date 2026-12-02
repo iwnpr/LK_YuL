@@ -123,6 +123,7 @@
             return;
 
         _disabled = true;
+
         try
         {
             await Task.Delay(10);
@@ -150,6 +151,7 @@
             try
             {
                 var recipients = _configuration.GetSection("Support").Get<List<NotificationTo>>() ?? new();
+
                 if (recipients.Count == 0)
                 {
                     return;
@@ -157,8 +159,10 @@
 
                 // RegistrationAsync does not load the Organization navigation property.
                 var organization = await _orgMngr.GetAsync(_user.OrganizationId);
+
                 if (organization is null)
                     return;
+
                 var message = new EmailMessage
                 {
                     Body = $"В личном кабинете ООО \"БКИ КредитИнфо\" зарегистрирован новый пользователь {_user.Login} ({organization.ShortName}) и ожидает подтверждение учетной записи",
@@ -186,5 +190,4 @@
             _disabled = false;
         }
     }
-
 }

@@ -1,6 +1,7 @@
-﻿@page "/organizations"
+@page "/organizations"
 @using Microsoft.EntityFrameworkCore
 @inject IDbContextFactory<BureauUsersContext> _bureauUsersFactory
+@inject ILogger<Organizations> logger
 @attribute [Authorize(Roles = "organizations")]
 
 <PageTitle>Организации</PageTitle>
@@ -382,8 +383,9 @@
         {
             taxInfo = XDocument.Parse(error.Message)?.Descendants("LPMain")?.FirstOrDefault();
         }
-        catch
+        catch (Exception ex)
         {
+            logger.LogError(ex, "Ошибка разбора XML-ответа сервиса ЕГРЮЛ на запрос данных по ИНН {Itn}", _organization.Itn);
             _comment = new Comment(true, "Запрос информации ЕГРЮЛ", "Не уадлось получить данные с сервиса, попробуйте позднее!", "error");
             _disabled = false;
             return;
@@ -488,8 +490,10 @@
 
             await bureauUsers.SaveChangesAsync();
         }
-        catch
+        catch (Exception ex)
         {
+            logger.LogError(ex, "Ошибка сохранения данных юридического лица (ИНН={Itn}) в базу BureauUsers при {Operation} организации",
+                _organization.Itn, _isCreating ? "создании" : "обновлении");
             _comment = new Comment(true, "error", "Ошибка создания | обновления организации!", "Не удалось создать организацию");
             _disabled = false;
             return;

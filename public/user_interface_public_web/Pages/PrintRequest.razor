@@ -1,4 +1,4 @@
-﻿@layout PrintFormLayout
+@layout PrintFormLayout
 @page "/print_request/{Id}"
 @using System.Security.Cryptography.X509Certificates
 @using Org.BouncyCastle.Asn1.Pkcs
@@ -7,6 +7,7 @@
 @using Org.BouncyCastle.OpenSsl;
 
 @attribute [Authorize]
+@inject ILogger<PrintRequest> logger
 
 <PageTitle>Форма запроса на сертификат</PageTitle>
 
@@ -235,8 +236,9 @@
                 _user = JsonSerializer.Deserialize<DBUser>(_userJson.Value!);
             }
         }
-        catch
+        catch (Exception ex)
         {
+            logger.LogWarning(ex, "Данные пользователя не прочитаны из сессии при инициализации страницы печати запроса на сертификат");
             _user = null;
             _navigator.NavigateTo("/");
             return;

@@ -40,9 +40,7 @@ namespace legal_persons_lib.Services
         /// <param name="predicate">Условие поиска (предикат)</param>
         /// <param name="includes">Выражения для загрузки связанных сущностей</param>
         /// <returns>Коллекция данных, удовлетворяющих условию поиска</returns>
-        Task<List<T>> GetListAsync(
-            Expression<Func<T, bool>> predicate,
-            params Expression<Func<T, object>>[] includes);
+        Task<List<T>> GetListAsync(Expression<Func<T, bool>> predicate, params Expression<Func<T, object>>[] includes);
 
         /// <summary>
         /// Обновление сущности
@@ -114,13 +112,12 @@ namespace legal_persons_lib.Services
         }
 
         /// <inheritdoc/>>
-        public async Task<List<T>> GetListAsync(
-            Expression<Func<T, bool>> predicate,
-            params Expression<Func<T, object>>[] includes)
+        public async Task<List<T>> GetListAsync(Expression<Func<T, bool>> predicate, params Expression<Func<T, object>>[] includes)
         {
             await using var context = await _contextFactory.CreateDbContextAsync();
 
             IQueryable<T> query = context.Set<T>().Where(predicate);
+
             foreach (var include in includes)
                 query = query.Include(include);
 

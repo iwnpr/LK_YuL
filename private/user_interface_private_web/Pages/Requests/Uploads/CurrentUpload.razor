@@ -1,7 +1,8 @@
-﻿@page "/private/current-upload/{Id}"
+@page "/private/current-upload/{Id}"
 @using System.Net.Http.Headers
 @layout ResponseLayout
 @attribute [Authorize(Roles = "data-upload")]
+@inject ILogger<CurrentUpload> logger
 
 <PageTitle>Статус обработки</PageTitle>
 
@@ -716,6 +717,8 @@
 
         if (!await (_uploadMngr.UpdateUploadAsync(_upload)))
         {
+            logger.LogWarning("Комментарий к выгрузке (Id={UploadId}) не сохранен", _upload!.UploadId);
+
             _window = new(true, "error", "Добавление комментария", "При добавлении произошла ошибка. Попробуйте загрузить комментарий позже.");
 
             _upload = await _uploadMngr.GetAsync(_upload!.Id, _user.Organization.LegalPersonId);
@@ -723,6 +726,8 @@
             _disabled = false;
             return;
         }
+
+        logger.LogInformation("Добавлен комментарий к выгрузке (Id={UploadId})", _upload!.UploadId);
 
         _show = false;
 
@@ -770,8 +775,9 @@
                 {
                     streamToReadFrom = await _http.GetStreamAsync(url);
                 }
-                catch
+                catch (Exception ex)
                 {
+                    logger.LogError(ex, "Ошибка скачивания файла выгрузки (Id={UploadId}) с сервера выгрузок", _upload!.UploadId);
                     _window = new(true, "error", "Ошибка", "При скачивании файла произошла ошибка. Попробуйте позднее");
                     _disabled = false;
                     return;
@@ -806,8 +812,9 @@
 
             streamToReadFrom = await (_answer).Content.ReadAsStreamAsync();
         }
-        catch
+        catch (Exception ex)
         {
+            logger.LogError(ex, "Ошибка скачивания документа выгрузки (Id={UploadId}) с сервера выгрузок", _upload!.UploadId);
             _window = new(true, "error", "Ошибка", "При скачивании файла произошла ошибка. Попробуйте позднее");
 
             return;
@@ -855,8 +862,9 @@
                 streamToReadFrom = await (_answer).Content.ReadAsStreamAsync();
 
             }
-            catch
+            catch (Exception ex)
             {
+                logger.LogError(ex, "Ошибка скачивания файла комментария выгрузки (Id={UploadId}) с сервера выгрузок", _upload!.UploadId);
                 _window = new(true, "error", "Ошибка", "При скачивании файла произошла ошибка. Попробуйте позднее");
                 _guid = string.Empty;
                 return;

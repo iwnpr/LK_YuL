@@ -11,9 +11,7 @@ namespace bureau_data_lib
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // Projection of a SQL function result, not a physical table.
-            modelBuilder.Entity<CreditRecord>().HasNoKey()
-                .ToTable("Results", table => table.ExcludeFromMigrations());
+            modelBuilder.Entity<CreditRecord>().HasNoKey();
         }
 
         public virtual DbSet<CreditRecord> Results { get; set; } = null!;

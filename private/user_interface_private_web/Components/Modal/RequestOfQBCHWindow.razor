@@ -1,4 +1,5 @@
-﻿
+@inject ILogger<RequestOfQBCHWindow> logger
+
 <CascadingValue Name="Disabled" Value="Disabled">
     @if (Show)
             {
@@ -339,8 +340,9 @@ protected override async Task OnInitializedAsync()
     {
         _error = await _jsr.InvokeAsync<Answer>("GetListOfCertificateAsync");
     }
-    catch
+    catch (Exception ex)
     {
+        logger.LogWarning(ex, "Список сертификатов не получен через браузерный интерфейс при открытии окна запроса ССП");
         _error = new(300, "");
     }
 

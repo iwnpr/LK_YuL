@@ -1,5 +1,5 @@
-﻿using System.Security.Cryptography.X509Certificates;
-using System.Globalization;
+﻿using System.Globalization;
+using System.Security.Cryptography.X509Certificates;
 using System.Xml.Serialization;
 
 namespace application_lib.Entities.XML.QBCH
@@ -146,8 +146,7 @@ namespace application_lib.Entities.XML.QBCH
             set => Date = value;
         }
 
-        internal bool TryGetDate(out DateOnly date) =>
-            DateOnly.TryParseExact(Date, DateFormats, CultureInfo.InvariantCulture, DateTimeStyles.None, out date);
+        internal bool TryGetDate(out DateOnly date) => DateOnly.TryParseExact(Date, DateFormats, CultureInfo.InvariantCulture, DateTimeStyles.None, out date);
     }
 
     /// <summary>

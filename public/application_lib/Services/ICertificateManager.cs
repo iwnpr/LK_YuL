@@ -1,11 +1,11 @@
-﻿using application_lib.Entities;
+using application_lib.Entities;
 using legal_persons_lib.Entities;
 using legal_persons_lib.Enums;
 using legal_persons_lib.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 using private_lib;
-using Serilog;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Xml.Linq;
@@ -67,6 +67,7 @@ namespace application_lib.Services
         private readonly IDbContextFactory<BureauUsersContext> _bureauUsersFactory;
         private readonly IDbContextFactory<BureauWebUIContext> _bureauWebUIFactory;
         private readonly IStringManager _stringManager;
+        private readonly ILogger<CertificateManager> logger;
 
         /// <summary>
         /// Конструктор класса
@@ -74,7 +75,8 @@ namespace application_lib.Services
         /// <param name="certificates"></param>
         /// <param name="configuration"></param>
         /// <param name="sender"></param>
-        public CertificateManager(IDbContextFactory<BureauWebUIContext> bureauWebUIFactory, IDbContextFactory<BureauUsersContext> bureauUsersFactory, IRepository<DBCertificate> certificates, IConfiguration configuration, ISender sender, IStringManager stringManager, IRepository<DBUser> users)
+        /// <param name="logger"></param>
+        public CertificateManager(IDbContextFactory<BureauWebUIContext> bureauWebUIFactory, IDbContextFactory<BureauUsersContext> bureauUsersFactory, IRepository<DBCertificate> certificates, IConfiguration configuration, ISender sender, IStringManager stringManager, IRepository<DBUser> users, ILogger<CertificateManager> logger)
         {
             _certificates = certificates;
             _configuration = configuration;
@@ -83,6 +85,7 @@ namespace application_lib.Services
             _bureauWebUIFactory = bureauWebUIFactory;
             _stringManager = stringManager;
             _users = users;
+            this.logger = logger;
         }
 
         /// <inheritdoc/>>
@@ -100,6 +103,9 @@ namespace application_lib.Services
             //Обновляем данные в таблице
             if (!await _certificates.UpdateAsync(_certificate))
                 return new Answer(-1, "Не удалось отменить запрос на сертификат");
+
+            logger.LogInformation("Отменен запрос на сертификат (Id={RequestId}) пользователя (Id={UserId}), владелец {Owner}",
+                _certificate.Id, _userId > 0 ? _userId : _certificate.UserId, _certificate.Owner);
 
             return new Answer(200, "Запрос на сертификат отменен");
         }
@@ -149,9 +155,9 @@ namespace application_lib.Services
                     return new Answer(-1, "Не удалось добавить запрос на сертификат!");
                 }
             }
-            catch (Exception _ex)
+            catch (Exception ex)
             {
-                Log.Error($"Ошибка при сохранении данных запроса на сертификат в BureauWebUI: {_ex.Message}");
+                logger.LogError(ex, "Ошибка сохранения данных запроса на сертификат пользователя (Id={UserId}) в базу BureauWebUI", _request.NaturalPersonId);
                 return new Answer(-1, "Не удалось добавить запрос на сертификат!");
             }
 
@@ -173,6 +179,8 @@ namespace application_lib.Services
 
             await _sender.SendEmailAsync(_message);*/
 
+            logger.LogInformation("Создан запрос на сертификат (Id={CertificateId}) пользователя (Id={UserId}), владелец {Owner}, организация {Organization}",
+                _cert.Id, _cert.UserId, _cert.Owner, _cert.OrgShortName);
 
             return new Answer(200, "Запрос на сертификат отправлен в Бюро");
         }
@@ -199,8 +207,9 @@ namespace application_lib.Services
             {
                 _cert = new X509Certificate2(_certData);
             }
-            catch
+            catch (Exception ex)
             {
+                logger.LogError(ex, "Ошибка разбора данных сертификата, полученных от удостоверяющего центра (запрос Id={RequestId})", _certificate.Id);
                 return new Answer(300, "Не удалось выдать сертификат");
             }
 
@@ -253,9 +262,9 @@ namespace application_lib.Services
                 }
 
             }
-            catch
+            catch (Exception ex)
             {
-                Log.Error($"Ошибка при сохранении данных сертификата в BureauWebUI или BureauUsers");
+                logger.LogError(ex, "Ошибка сохранения данных сертификата в базы BureauWebUI или BureauUsers (запрос Id={RequestId})", _certificate.Id);
                 return new Answer(300, "Не удалось выдать сертификат");
             }
 
@@ -288,6 +297,9 @@ namespace application_lib.Services
 
                 await _sender.SendEmailAsync(_message);
             }
+
+            logger.LogInformation("Выдан сертификат по запросу (Id={RequestId}) пользователя (Id={UserId}), владелец {Owner} (серийный номер {SerialNumber})",
+                _certificate.Id, _certificate.UserId, _certificate.Owner, _certificate.CertificateSerialNumber);
 
             return new Answer(200, "Сертификат успешно выдан");
 

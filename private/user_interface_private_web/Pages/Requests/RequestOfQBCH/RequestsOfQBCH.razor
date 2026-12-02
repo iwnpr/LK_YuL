@@ -1,6 +1,8 @@
-﻿@page "/private/requests-of-qbch"
+@page "/private/requests-of-qbch"
 @using System.Text
 @attribute [Authorize(Roles = "qbch")]
+
+@inject ILogger<RequestsOfQBCH> logger
 
 <PageTitle>Запросы ССП</PageTitle>
 
@@ -91,6 +93,7 @@
 
         if (!_result.Success)
         {
+            logger.LogWarning("Данные пользователя не получены из сессии при открытии страницы запросов ССП");
             _navMngr.NavigateTo("error");
             return;
         }
@@ -123,6 +126,8 @@
     private async Task SendRequestAsync()
     {
         _disabled = true;
+
+        logger.LogInformation("Отправка запроса ССП (КБКИ)");
 
         if (_requestXml.RequestType == "2" && _requestXml.InformationCode == "8")
         {
@@ -179,8 +184,9 @@
             _bytes = Convert.FromBase64String(_base64);
             _request.SignedRequest = _base64;
         }
-        catch
+        catch (Exception ex)
         {
+            logger.LogError(ex, "Ошибка преобразования подписи запроса ССП из base64");
             _comment = new Comment(true, "error", "Ошибка при обработке запроса", _base64);
             _disabled = false;
             return;
@@ -190,6 +196,7 @@
 
         if (_answer.Message.Length == 0)
         {
+            logger.LogWarning("От сервиса ССП получен пустой ответ на запрос /dlrequest");
             _comment = new Comment(true, "error", "Ошибка при обработке запроса", "При отправке запроса произошла ошибка!");
             _disabled = false;
             return;
@@ -209,6 +216,7 @@
 
                 if (_request.Ticket is null)
                 {
+                    logger.LogWarning("В ответе сервиса ССП отсутствует идентификатор ответа");
                     _comment = new Comment(true, "error", "Ошибка при обработке запроса", "При отправке запроса произошла ошибка!");
                     _disabled = false;
                     return;
@@ -220,6 +228,7 @@
 
                 if (_answer.Message.Length == 0)
                 {
+                    logger.LogWarning("От сервиса ССП получен пустой ответ на запрос /dlanswer по тикету {Ticket}", _request.Ticket);
                     _comment = new Comment(true, "error", "Ошибка при обработке запроса", "При отправке запроса произошла ошибка!");
                     _disabled = false;
                     return;
@@ -232,8 +241,9 @@
             _request.Response = Encoding.UTF8.GetString(signedCms.ContentInfo.Content).Trim(new char[] { '\uFEFF' });
             _request.SignedResponse = _stringMngr.Base64Encode(Encoding.UTF8.GetString(_answer.Message).Trim(new char[] { '\uFEFF' }));
         }
-        catch
+        catch (Exception ex)
         {
+            logger.LogError(ex, "Ошибка обработки ответа ССП (КБКИ)");
             _comment = new Comment(true, "error", "Ошибка при обработке запроса", "При отправке запроса произошла ошибка!");
             _disabled = false;
             return;
@@ -246,8 +256,9 @@
         {
             _response = XDocument.Parse(_request.Response);
         }
-        catch
+        catch (Exception ex)
         {
+            logger.LogError(ex, "Ошибка разбора ответа ССП");
             _comment = new Comment(true, "error", "Ошибка при обработке запроса", "При отправке запроса произошла ошибка!");
             _disabled = false;
             return;
@@ -262,6 +273,7 @@
 
         if (_error.Code.Equals(200))
         {
+            logger.LogInformation("Запрос ССП отправлен (тикет={Ticket}, статус={Status})", _request.Ticket, _request.Status);
             _comment = new Comment(true, "ok", "Запрос ССП", _error.Message);
             _show = false;
             _disabled = false;
@@ -269,6 +281,7 @@
             return;
         }
 
+        logger.LogWarning("Запрос ССП не сохранен: {Message}", _error.Message);
 
         _disabled = false;
 
@@ -314,8 +327,10 @@
                 _answer.Code = 200;
             }
         }
-        catch
+        catch (Exception ex)
         {
+            // TODO пофиксить: Ошибка маскируется пустым ответом с кодом 200 — вызывающий код обрабатывает это как отсутствие данных
+            logger.LogError(ex, "Ошибка отправки данных по адресу {Url} через браузерный интерфейс ({Type})", _url, _type);
             _answer = new() { Code = 200, Message = new byte[0] };
         }
 
@@ -323,4 +338,3 @@
     }
 
 }
-

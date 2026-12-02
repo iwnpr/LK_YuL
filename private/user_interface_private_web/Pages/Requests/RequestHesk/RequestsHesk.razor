@@ -1,5 +1,6 @@
-﻿@page "/private/hesk-requests"
+@page "/private/hesk-requests"
 @attribute [Authorize(Roles = "hesk")]
+@inject ILogger<RequestsHesk> logger
 
 <PageTitle>Информация об обращениях</PageTitle>
 
@@ -62,6 +63,7 @@
         }
         catch (Exception ex)
         {
+            logger.LogError(ex, "Ошибка разбора списка обращений Hesk");
             _answer = new(300, ex.Message);
 
         }

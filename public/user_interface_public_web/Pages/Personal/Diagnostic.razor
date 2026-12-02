@@ -1,6 +1,7 @@
-﻿@page "/diagnostic"
+@page "/diagnostic"
 @using System.Security.Cryptography.X509Certificates
 @attribute [Authorize]
+@inject ILogger<Diagnostic> logger
 
 <PageTitle>Диагностика</PageTitle>
 
@@ -213,8 +214,9 @@
     {
         _connection = JsonSerializer.Deserialize<ConnectionParameters>((await _session.GetAsync<string>("Connection")).Value!);
     }
-    catch
+    catch (Exception ex)
     {
+        logger.LogWarning(ex, "Параметры подключения не прочитаны из сессии при инициализации страницы диагностики");
         _navigator.NavigateTo("/");
         return;
     }
@@ -236,9 +238,10 @@
 
         _answer = await _jsr.InvokeAsync<Answer>("GetListOfCertificateAsync");
     }
-    catch (Exception _ex)
+    catch (Exception ex)
     {
-        _comment = new(true, "error", "Диагностика", $"При получении данных о КриптоПро возникла ошибка: {_ex.Message}");
+        logger.LogError(ex, "Ошибка получения данных о КриптоПро через JS-метод на странице диагностики");
+        _comment = new(true, "error", "Диагностика", $"При получении данных о КриптоПро возникла ошибка: {ex.Message}");
         return;
     }
 
@@ -255,9 +258,10 @@
         _certificates = JsonSerializer.Deserialize<List<UserCertificate>>(_answer.Message) ?? new();
 
     }
-    catch (Exception _ex)
+    catch (Exception ex)
     {
-        _comment = new(true, "error", "Диагностика", $"При получении списка установленных сертификатов возникла ошибка: {_ex.Message}");
+        logger.LogError(ex, "Ошибка получения списка установленных сертификатов через JS-метод на странице диагностики");
+        _comment = new(true, "error", "Диагностика", $"При получении списка установленных сертификатов возникла ошибка: {ex.Message}");
         return;
     }
 

@@ -1,12 +1,12 @@
-﻿
+
 using application_lib.Entities;
 using legal_persons_lib.Entities;
 using legal_persons_lib.Services;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using qbch_lib;
 using qbch_lib.Entities;
-using Serilog;
 using System.Linq;
 
 namespace application_lib.Services
@@ -53,16 +53,17 @@ namespace application_lib.Services
     public class AbonentManager : IAbonentManager
     {
         private readonly IDbContextFactory<BureauQBCHContext> _dbFactory;
+        private readonly ILogger<AbonentManager> logger;
 
         /// <summary>
         /// Конструктор
         /// </summary>
-        /// <param name="organizations"></param>
-        /// <param name="types"></param>
-        /// <param name="accesses"></param>
-        public AbonentManager(IDbContextFactory<BureauQBCHContext> dbFactory)
+        /// <param name="dbFactory"></param>
+        /// <param name="logger"></param>
+        public AbonentManager(IDbContextFactory<BureauQBCHContext> dbFactory, ILogger<AbonentManager> logger)
         {
             _dbFactory = dbFactory;
+            this.logger = logger;
         }
 
         /// <inheritdoc/>>       
@@ -76,7 +77,7 @@ namespace application_lib.Services
             }
             catch (Exception ex)
             {
-                Log.Error($"Ошибка поиска абонента: {ex.Message}");
+                logger.LogError(ex, "Ошибка поиска абонента (Id={AbonentId}) в базе данных КБКИ", id);
                 return null;
             }
         }
@@ -91,7 +92,7 @@ namespace application_lib.Services
             }
             catch (Exception ex)
             {
-                Log.Error($"Ошибка получения списка сертификатов абонентов: {ex.Message}");
+                logger.LogError(ex, "Ошибка получения списка сертификатов абонента (Id={AbonentId}) из базы данных КБКИ", id);
                 return new();
             }
         }
@@ -107,7 +108,7 @@ namespace application_lib.Services
             }
             catch (Exception ex)
             {
-                Log.Error($"Ошибка получения списка абонентов: {ex.Message}");
+                logger.LogError(ex, "Ошибка получения списка абонентов из базы данных КБКИ");
                 return new();
             }
         }
@@ -123,7 +124,7 @@ namespace application_lib.Services
             }
             catch (Exception ex)
             {
-                Log.Error($"Ошибка получения списка методов КБКИ: {ex.Message}");
+                logger.LogError(ex, "Ошибка получения списка методов КБКИ из базы данных");
                 return new();
             }
         }
@@ -138,7 +139,7 @@ namespace application_lib.Services
             }
             catch (Exception ex)
             {
-                Log.Error($"Ошибка получения прав доступа пользователей: {ex.Message}");
+                logger.LogError(ex, "Ошибка получения прав доступа абонента (Id={AbonentId}) из базы данных КБКИ", id);
                 return new();
             }
         }
@@ -154,7 +155,7 @@ namespace application_lib.Services
             }
             catch (Exception ex)
             {
-                Log.Error($"Ошибка получения списка типов пользователей: {ex.Message}");
+                logger.LogError(ex, "Ошибка получения списка типов пользователей из базы данных КБКИ");
                 return new();
             }
         }
@@ -168,13 +169,16 @@ namespace application_lib.Services
                 await db.Certificates.AddAsync(thumbprint);
 
                 if (await db.SaveChangesAsync() > 0)
+                {
+                    logger.LogInformation("Добавлен отпечаток сертификата {Thumbprint} для абонента (Id={AbonentId})", thumbprint.Thumbprint, thumbprint.AbonentKeyId);
                     return new(200, "Сертификат абонента успешно добавлен");
-                
+                }
+
                 return new(500, "При добавлении сертификата абонента произошла ошибка");
             }
             catch (Exception ex)
             {
-                Log.Error($"Ошибка добавления сертификата абонента: {ex.Message}");
+                logger.LogError(ex, "Ошибка добавления отпечатка сертификата {Thumbprint} для абонента (Id={AbonentId}) в базу данных КБКИ", thumbprint.Thumbprint, thumbprint.AbonentKeyId);
                 return new (500, "При добавлении сертификата абонента произошла ошибка");
             }
         }
@@ -188,13 +192,16 @@ namespace application_lib.Services
                 db.Entry(thumbprint).State = EntityState.Modified;
 
                 if (await db.SaveChangesAsync() > 0)
+                {
+                    logger.LogInformation("Обновлен отпечаток сертификата {Thumbprint} абонента (Id={AbonentId})", thumbprint.Thumbprint, thumbprint.AbonentKeyId);
                     return new(200, "Сертификат абонента успешно добавлен");
+                }
 
                 return new(500, "При добавлении сертификата абонента произошла ошибка");
             }
             catch (Exception ex)
             {
-                Log.Error($"Ошибка добавления сертификата абонента: {ex.Message}");
+                logger.LogError(ex, "Ошибка обновления отпечатка сертификата {Thumbprint} абонента (Id={AbonentId}) в базе данных КБКИ", thumbprint.Thumbprint, thumbprint.AbonentKeyId);
                 return new(500, "При добавлении сертификата абонента произошла ошибка");
             }
         }
@@ -216,11 +223,13 @@ namespace application_lib.Services
                 if (!(await db.SaveChangesAsync() > 0))
                     return new(300, $"Новый абонент {abonent.ShortName} успешно добавлен, но при установке прав доступа произошла ошибка");
 
+                logger.LogInformation("Добавлен новый абонент {ShortName} (Id={AbonentId}), установлены права доступа", abonent.ShortName, abonent.KeyId);
+
                 return new(200, $"Новый абонент {abonent.ShortName} успешно добавлен");
             }
             catch (Exception ex)
             {
-                Log.Error($"Ошибка добавления сертификата абонента: {ex.Message}");
+                logger.LogError(ex, "Ошибка добавления абонента {ShortName} в базу данных КБКИ", abonent.ShortName);
                 return new(500, "При добавлении абонента произошла ошибка");
             }
         }
@@ -242,12 +251,14 @@ namespace application_lib.Services
                 if (!(await db.SaveChangesAsync() > 0))
                     return new(500, $"При обновлении абонента {abonent.ShortName} произошла ошибка");
 
+                logger.LogInformation("Обновлены данные абонента {ShortName} (Id={AbonentId}), включая права доступа", abonent.ShortName, abonent.KeyId);
+
                 return new(200, $"Данные абонента {abonent.ShortName} успешно обновлены");
 
             }
             catch (Exception ex)
             {
-                Log.Error($"Ошибка добавления сертификата абонента: {ex.Message}");
+                logger.LogError(ex, "Ошибка обновления данных абонента {ShortName} (Id={AbonentId}) в базе данных КБКИ", abonent.ShortName, abonent.KeyId);
                 return new(500, "При добавлении абонента произошла ошибка");
             }
         }

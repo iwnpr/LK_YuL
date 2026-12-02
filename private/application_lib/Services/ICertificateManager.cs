@@ -1,9 +1,10 @@
-﻿using application_lib.Entities;
+using application_lib.Entities;
 using application_lib.Entities.XML;
 using legal_persons_lib.Entities;
 using legal_persons_lib.Enums;
 using legal_persons_lib.Services;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Xml.Linq;
@@ -35,7 +36,7 @@ namespace application_lib.Services
         /// <summary>
         /// Добавление нового запроса на сертификат
         /// </summary>
-        /// <param name="_request">Параметры запроса сертификта</param>
+        /// <param name="_request">Параметры запроса сертификата</param>
         /// <returns>Результат выполнения</returns>
         Task<Answer> InsertAsync(RequestCertificate _request);
 
@@ -43,7 +44,7 @@ namespace application_lib.Services
         /// Отмена запроса на сертификат от пользователя
         /// </summary>
         /// <param name="_id">Идентификатор запроса</param>
-        /// <returns>Результат выполнения</returns>        
+        /// <returns>Результат выполнения</returns>
         Task<Answer> CancelCertificateRequestAsync(int _id, int _userId = -1);
 
         /// <summary>
@@ -60,6 +61,7 @@ namespace application_lib.Services
         private readonly IRepository<DBCertificate> _certificates;
         private readonly IConfiguration _configuration;
         private readonly ISender _sender;
+        private readonly ILogger<CertificateManager> logger;
 
         /// <summary>
         /// Конструктор класса
@@ -67,11 +69,12 @@ namespace application_lib.Services
         /// <param name="certificates"></param>
         /// <param name="configuration"></param>
         /// <param name="sender"></param>
-        public CertificateManager(IRepository<DBCertificate> certificates, IConfiguration configuration, ISender sender)
+        public CertificateManager(IRepository<DBCertificate> certificates, IConfiguration configuration, ISender sender, ILogger<CertificateManager> logger)
         {
             _certificates = certificates;
             _configuration = configuration;
             _sender = sender;
+            this.logger = logger;
         }
 
         /// <inheritdoc/>>
@@ -80,7 +83,10 @@ namespace application_lib.Services
             DBCertificate? _certificate = await _certificates.GetAsync(_id);
 
             if (_certificate is null)
+            {
+                logger.LogWarning("Отмена запроса на сертификат пропущена: запрос (Id={RequestId}) не найден", _id);
                 return new Answer(-1, "Запрос на сертификат не найден!");
+            }
 
             _certificate.Status = _userId.Equals(-1) ? DBCertificateStatus.cancelled_by_user : DBCertificateStatus.cancelled_by_admin;
             _certificate.Сertificate = $"<rejection-data mode=\"reject\" request-id=\"{_certificate.Id}\" enrollment-user-id=\"{(_userId.Equals(-1) ? _certificate.UserId : _userId)}\" />";
@@ -88,7 +94,12 @@ namespace application_lib.Services
 
             //Обновляем данные в таблице
             if (!await _certificates.UpdateAsync(_certificate))
+            {
+                logger.LogError("Не удалось отменить запрос на сертификат (Id={RequestId}) пользователя (Id={UserId})", _id, _certificate.UserId);
                 return new Answer(-1, "Не удалось отменить запрос на сертификат");
+            }
+
+            logger.LogInformation("Отменен запрос на сертификат (Id={RequestId}) пользователя (Id={UserId})", _id, _certificate.UserId);
 
             return new Answer(200, "Запрос на сертификат отменен");
         }
@@ -119,7 +130,12 @@ namespace application_lib.Services
             };
 
             if (!await _certificates.InsertAsync(_cert))
+            {
+                logger.LogError("Не удалось добавить запрос на сертификат пользователя (Id={UserId}) в базу данных", _request.UserId);
                 return new Answer(-1, "Не удалось добавить запрос на сертификат!");
+            }
+
+            logger.LogInformation("Создан запрос на сертификат (Id={CertificateId}) пользователя (Id={UserId})", _cert.Id, _request.UserId);
 
             return new Answer(200, "Запрос на сертификат отправлен в Бюро");
 
@@ -131,13 +147,19 @@ namespace application_lib.Services
             DBCertificate? _certificate = await _certificates.GetAsync(_id);
 
             if (_certificate is null)
+            {
+                logger.LogWarning("Выдача сертификата пропущена: запрос (Id={RequestId}) не найден", _id);
                 return new Answer(-1, "Запрос на сертификат не найден!");
+            }
 
             //Отправляем запрос на сертификат на сервис
             Answer _answer = await _sender.SendByteArrayAsync($"{_configuration.GetSection("Links:CA").Value}", "POST", Encoding.UTF8.GetBytes(XDocument.Parse(_certificate.RequestData).Root!.Value));
 
             if (!_answer.Code.Equals(200))
+            {
+                logger.LogWarning("Сервис удостоверяющего центра вернул ошибку при выдаче сертификата по запросу (Id={RequestId}): код {Code}, сообщение {Message}", _id, _answer.Code, _answer.Message);
                 return _answer;
+            }
 
             byte[] _certData = Encoding.UTF8.GetBytes(_answer.Message);
 
@@ -147,8 +169,9 @@ namespace application_lib.Services
             {
                 _cert = new X509Certificate2(_certData);
             }
-            catch
+            catch (Exception ex)
             {
+                logger.LogError(ex, "Ошибка разбора данных сертификата, полученных от удостоверяющего центра (запрос Id={RequestId})", _id);
                 return new Answer(300, "Не удалось выдать сертификат");
             }
 
@@ -174,7 +197,12 @@ namespace application_lib.Services
 
             //Сохраняем сертификат в таблице и отправляем ответ
             if (!await _certificates.UpdateAsync(_certificate))
+            {
+                logger.LogError("Не удалось сохранить выданный сертификат по запросу (Id={RequestId}) в базе данных", _id);
                 return new Answer(300, "Не удалось выдать сертификат");
+            }
+
+            logger.LogInformation("Выдан сертификат по запросу (Id={RequestId}) пользователя (Id={UserId}) (серийный номер {SerialNumber})", _id, _certificate.UserId, _cert.SerialNumber);
 
             return new Answer(200, "Сертификат успешно выдан");
 

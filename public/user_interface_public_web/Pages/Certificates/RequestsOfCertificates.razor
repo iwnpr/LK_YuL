@@ -1,5 +1,6 @@
-﻿@page "/requests-of-certificates"
+@page "/requests-of-certificates"
 @attribute [Authorize(Roles = "certificates")]
+@inject ILogger<RequestsOfCertificates> logger
 
 <PageTitle>Запросы сертификатов пользователей</PageTitle>
 
@@ -108,9 +109,10 @@ protected override async Task OnInitializedAsync()
         _user = JsonSerializer.Deserialize<DBUser>(_userJson.Value!);
     }
     }
-    catch
+    catch (Exception ex)
     {
-    _user = null;
+        logger.LogWarning(ex, "Данные пользователя не прочитаны из сессии при инициализации страницы запросов на сертификаты");
+        _user = null;
     }
 
     if (_user is null)

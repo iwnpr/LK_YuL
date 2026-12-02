@@ -1,11 +1,11 @@
-﻿@page "/private/requests-of-bureau"
-@using System.Globalization
+@page "/private/requests-of-bureau"
 @using System.Text
 @using System.Net.Http.Headers
 @attribute [Authorize(Roles = "verification, fms-document-check, debt-rating, employer-rating, prescoring-np-string-rating, tax-service-request, credit-report-for-user, previous-requests, fsspNP, fsspLP, historicalFssp, fsspCetelem, historicalFsspWithFines, fbs-debt-request")]
 @inject IBureauRequestModelFactory _modelFactory
 @inject IBureauRequestXmlBuilder _bureauRequestXmlBuilder
 @inject IBureauRequestValidator _bureauRequestValidator
+@inject ILogger<RequestsOfBureau> logger
 
 <PageTitle>Запросы в Бюро</PageTitle>
 
@@ -49,42 +49,8 @@
                 <div class="status__item-title">ЮЛ</div>
             </a>
         </div>
-        <details class="organizations__filters filters">
-            <summary class="filters__top">
-                <span class="filters__top-icon" aria-hidden="true">
-                    <svg class="ico ico-mono-arrow-dropdown">
-                        <use xlink:href="img/sprite-mono.svg#ico-mono-arrow-dropdown"></use>
-                    </svg>
-                </span>
-                <span class="filters__top-title">Фильтр</span>
-            </summary>
-            <form class="form" @onsubmit="ApplyFiltersAsync" @onsubmit:preventDefault>
-                <div class="form__inputs">
-                    <div class="form__input">
-                        <label class="form__input-label" for="bureau-filter-date">Дата запроса:</label>
-                        <input id="bureau-filter-date" type="date" @bind="_date" />
-                    </div>
-                    @if (_isAdmin)
-                    {
-                        <div class="form__input">
-                            <label class="form__input-label" for="bureau-filter-organization">ID организации:</label>
-                            <input id="bureau-filter-organization" type="text" inputmode="numeric"
-                                   @bind="_organizationInput" @bind:event="oninput" />
-                        </div>
-                    }
-                    @if (_filterError is not null)
-                    {
-                        <p class="validation-message" role="alert">@_filterError</p>
-                    }
-                </div>
-                <div class="form__btns">
-                    <button class="form__btn btn" type="button" @onclick="ClearFiltersAsync" disabled="@(_applyingFilters || _disabled)">Очистить</button>
-                    <button class="form__btn btn btn--green" type="submit" disabled="@(_applyingFilters || _disabled)">Применить</button>
-                </div>
-            </form>
-        </details>
-        <TableRequests @key="_filterVersion" Requests="_requests" Url="private/current-request-of-bureau"
-                       Type="RequestType.bureau" UserId="_user.Id" LoadPage="_loadFilteredPage" />
+        <form> <input type="text" data-format="00.00.0000" required></form>
+        <TableRequests Requests="_requests" Url="private/current-request-of-bureau" Type="RequestType.bureau" UserId="_user.Id" />
     </div>
 </section>
 
@@ -95,13 +61,6 @@
     [CascadingParameter(Name = "Disabled")] public bool _disabled { get; set; } = false;
 
     private bool _isAdmin = false;
-
-    private DateOnly? _date;
-    private string _organizationInput = string.Empty;
-    private string? _filterError;
-    private bool _applyingFilters;
-    private int _filterVersion;
-    private Func<int, Task<List<RequestRecord>>>? _loadFilteredPage;
 
     /// <summary>
     /// Пользователь, осуществивший вход
@@ -161,6 +120,7 @@
 
         if (!_result.Success)
         {
+            logger.LogWarning("Данные пользователя не получены из сессии при открытии страницы запросов в Бюро");
             _navMngr.NavigateTo("error");
             return;
         }
@@ -175,64 +135,6 @@
 
         _parameters = _bureauRequestXmlBuilder.DeserializeParameters(
             (await _userMngr.GetRequestParametersAsync(_user.Id)).RequestParameters);
-    }
-
-    private async Task ApplyFiltersAsync()
-    {
-        if (_applyingFilters || _disabled)
-            return;
-
-        _filterError = null;
-        long? organizationId = null;
-        if (_isAdmin && !string.IsNullOrWhiteSpace(_organizationInput))
-        {
-            if (!long.TryParse(_organizationInput.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out var parsedId))
-            {
-                _filterError = "Укажите числовой ID организации.";
-                return;
-            }
-
-            organizationId = parsedId;
-        }
-
-        var date = _date;
-        Func<int, Task<List<RequestRecord>>>? loadPage = date.HasValue || organizationId.HasValue
-            ? page => _requestMngr.GetBureauListAsync(_user.Id, page, _isAdmin, date, organizationId)
-            : null;
-
-        _applyingFilters = true;
-        try
-        {
-            _requests = await GetFirstPageAsync(loadPage);
-            _loadFilteredPage = loadPage;
-            _filterVersion++;
-        }
-        finally
-        {
-            _applyingFilters = false;
-        }
-    }
-
-    private Task ClearFiltersAsync()
-    {
-        _date = null;
-        _organizationInput = string.Empty;
-        return ApplyFiltersAsync();
-    }
-
-    private Task<List<RequestRecord>> GetFirstPageAsync(Func<int, Task<List<RequestRecord>>>? loadPage) =>
-        loadPage?.Invoke(0) ?? _requestMngr.GetListAsync<DBRequestOfBureau>(_user.Id, 0, _isAdmin);
-
-    private async Task RefreshRequestsAsync()
-    {
-        var filterVersion = _filterVersion;
-        var requests = await GetFirstPageAsync(_loadFilteredPage) ?? new List<RequestRecord>();
-        if (filterVersion != _filterVersion)
-            return;
-
-        _requests = requests;
-        if (_loadFilteredPage is not null)
-            _filterVersion++;
     }
 
     /// <summary>
@@ -255,6 +157,8 @@
     private async Task SendRequestAsync()
     {
         _disabled = true;
+
+        logger.LogInformation("Отправка запроса в Бюро");
 
         var buildResult = _bureauRequestXmlBuilder.Build(
             _model,
@@ -292,8 +196,9 @@
                 _bytes = Convert.FromBase64String(base64);
                 _request.SignedRequest = base64;
             }
-            catch
+            catch (Exception ex)
             {
+                logger.LogError(ex, "Ошибка преобразования подписи запроса в Бюро из base64");
                 _comment = new Comment(true, "error", "Ошибка при обработке запроса", base64);
                 _disabled = false;
                 return;
@@ -321,13 +226,15 @@
             }
 
         }
-        catch
+        catch (Exception ex)
         {
+            logger.LogError(ex, "Ошибка отправки запроса в Бюро по адресу {Url}", _configuration.GetSection("Links:A2A").Value);
             _answer = new() { Code = 200, Message = new byte[0] };
         }
 
         if (_answer.Message.Length == 0)
         {
+            logger.LogWarning("От сервиса Бюро получен пустой ответ");
             _comment = new Comment(true, "error", "Ошибка при обработке запроса", "При отправке запроса к Бюро произошла ошибка!");
             _disabled = false;
             return;
@@ -343,8 +250,9 @@
             _request.Response = Encoding.UTF8.GetString(signedCms.ContentInfo.Content).Trim(new char[] { '\uFEFF' });
             _request.SignedResponse = Base64Encode(Encoding.UTF8.GetString(_answer.Message).Trim(new char[] { '\uFEFF' }));
         }
-        catch
+        catch (Exception ex)
         {
+            logger.LogWarning(ex, "Ответ Бюро получен без корректной подписи, выполняется разбор без проверки подписи");
             //string otvet = Encoding.UTF8.GetString(_answer.Message);
             _request.Response = Encoding.UTF8.GetString(_answer.Message).Trim((new char[] { '\uFEFF' }));
         }
@@ -356,8 +264,9 @@
         {
             _response = XDocument.Parse(_request.Response);
         }
-        catch
+        catch (Exception ex)
         {
+            logger.LogError(ex, "Ошибка разбора ответа Бюро");
             _comment = new Comment(true, "error", "Ошибка при обработке запроса", "При отправке запроса к Бюро произошла ошибка!");
             _disabled = false;
             return;
@@ -376,17 +285,21 @@
 
         if (_error.Code.Equals(200))
         {
+            logger.LogInformation("Запрос в Бюро отправлен (ResponseId={ResponseId}, статус={Status})",
+                _responseId, (_request as DBRequestOfBureau)!.Status);
             _comment = new Comment(true, "ok", "Запросы в Бюро", _error.Message);
             _show = false;
             _disabled = false;
-            await RefreshRequestsAsync();
+            _requests = await _requestMngr.GetListAsync<DBRequestOfBureau>(_user.Id, 0, _isAdmin) ?? new List<RequestRecord>();
             return;
         }
+
+        logger.LogWarning("Запрос в Бюро не сохранен: {Message}", _error.Message);
 
         _show = false;
 
         //Получаем список запросов
-        await RefreshRequestsAsync();
+        _requests = await _requestMngr.GetListAsync<DBRequestOfBureau>(_user.Id, 0, _isAdmin) ?? new List<RequestRecord>();
 
         _disabled = false;
 
@@ -418,4 +331,3 @@
     }
 
 }
-

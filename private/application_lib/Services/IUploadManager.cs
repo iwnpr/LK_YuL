@@ -1,4 +1,4 @@
-﻿using application_lib.Entities;
+using application_lib.Entities;
 using application_lib.Entities.Records;
 using bureau_web_ui_lib;
 using legal_persons_lib.Entities;
@@ -87,8 +87,9 @@ namespace application_lib.Services
 
                 await context.SaveChangesAsync();
             }
-            catch
+            catch (Exception ex)
             {
+                _logger.LogError(ex, "Ошибка сохранения выгрузки {UploadId} (Id={Id}) в базе данных", _upload.UploadId, _upload.Id);
                 return false;
             }
 
@@ -108,9 +109,9 @@ namespace application_lib.Services
                 if (_result?.Xml is not null)
                     return new(200, _result.Xml);
             }
-            catch(Exception _ex)
+            catch (Exception ex)
             {
-                _logger.LogError($"Ошибка формирования извещения {_ex.Message}");
+                _logger.LogError(ex, "Ошибка формирования извещения по выгрузке (Id={Id})", _id);
                 return new(-1, "Ошибка формирования извещения");
             }
 

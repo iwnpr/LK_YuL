@@ -30,9 +30,7 @@ namespace bureau_web_ui_lib
                 entity.ToTable("te_requestsOfUploadPostgresNew");
             });
 
-            // Projection of a SQL function result, not a physical table.
-            modelBuilder.Entity<UploadResult>().HasNoKey()
-                .ToTable("UploadResults", table => table.ExcludeFromMigrations());
+            modelBuilder.Entity<UploadResult>().HasNoKey();
 
         }
         public virtual DbSet<DBUpload> TeRequestsOfUpload { get; set; } = null!;

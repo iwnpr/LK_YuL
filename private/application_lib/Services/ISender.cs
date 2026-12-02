@@ -1,4 +1,4 @@
-﻿using application_lib.Entities;
+using application_lib.Entities;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using System.ComponentModel.DataAnnotations;
@@ -81,7 +81,7 @@ namespace application_lib.Services
             }
             catch (Exception exception)
             {
-                _logger.LogError($"При отправке сообщения произошла ошибка {exception.InnerException}");
+                _logger.LogError(exception, "Ошибка отправки email-сообщения через сервис рассылки {MailUrl}", _url);
                 return new Answer(-1, exception.Message);
             }
         }
@@ -110,6 +110,7 @@ namespace application_lib.Services
             }
             catch (Exception exception)
             {
+                _logger.LogError(exception, "Ошибка отправки HTTP-запроса {Method} по адресу {Url}", method, url);
                 return new Answer(-1, exception.Message);
             }
 
@@ -139,6 +140,7 @@ namespace application_lib.Services
             }
             catch (Exception exception)
             {
+                _logger.LogError(exception, "Ошибка отправки HTTP-запроса {Method} по адресу {Url}", method, url);
                 return new Answer(-1, exception.Message);
             }
 
@@ -155,7 +157,7 @@ namespace application_lib.Services
             }
             catch (Exception exception)
             {
-                _logger.LogError($"Ошибка получения файла: {exception}");
+                _logger.LogError(exception, "Ошибка получения файла по адресу {Url}", url);
 
                 return null;
             }
@@ -172,6 +174,7 @@ namespace application_lib.Services
             }
             catch (Exception exception)
             {
+                _logger.LogError(exception, "Ошибка отправки потока данных по адресу {Url}", url);
                 return new Answer(-1, exception.Message);
             }
         }

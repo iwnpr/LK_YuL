@@ -1,4 +1,4 @@
-﻿using application_lib.Entities;
+using application_lib.Entities;
 using application_lib.Entities.Enums;
 using application_lib.Entities.Records;
 using application_lib.Entities.XML.CreditReport.Request;
@@ -9,6 +9,8 @@ using legal_persons_lib.Entities.Requests;
 using legal_persons_lib.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
+using System.Xml;
 using System.Xml.Linq;
 
 namespace application_lib.Services
@@ -18,9 +20,6 @@ namespace application_lib.Services
         Task<T?> GetAsync<T>(int _id, int _user, bool _showAll) where T : DBRequest;
 
         Task<List<RequestRecord>> GetListAsync<T>(int _userId, int _skip, bool _show);
-
-        Task<List<RequestRecord>> GetBureauListAsync(int userId, int page, bool showAll,
-            DateOnly? date, long? legalPersonId);
 
         Task<Answer> UpdateAsync<T>(T _request);
 
@@ -51,6 +50,7 @@ namespace application_lib.Services
         private readonly ISender _sender;
         private readonly IConfiguration _configuration;
         private readonly IDbContextFactory<BureauDataContext> _bureauDataFactory;
+        private readonly ILogger<RequestManager> logger;
 
         public RequestManager(IConfiguration configuration,
             IRepository<DBRequestCheckContractsByUser> requestsCheckContracts,
@@ -60,7 +60,8 @@ namespace application_lib.Services
             IRepository<DBRequestOfBureau> requestsOfBureau,
             IRepository<DBOrganization> organizations,
             IDbContextFactory<BureauDataContext> bureauDataFactory,
-            IRepository<DBRequestOfQBCH> requestsOfQBCH)
+            IRepository<DBRequestOfQBCH> requestsOfQBCH,
+            ILogger<RequestManager> logger)
         {
             _requestsCheckContracts = requestsCheckContracts;
             _users = users;
@@ -71,6 +72,7 @@ namespace application_lib.Services
             _organizations = organizations;
             _bureauDataFactory = bureauDataFactory;
             _requestsOfQBCH = requestsOfQBCH;
+            this.logger = logger;
         }
 
 
@@ -168,28 +170,19 @@ namespace application_lib.Services
         private record RequestUser
         {
             public int Id { get; set; }
-            public long LegalPersonId { get; set; }
             public string ShortName { get; set; } = string.Empty;
             public string UserName { get; set; } = string.Empty;
         }
 
         /// <inheritdoc/>
-        public Task<List<RequestRecord>> GetListAsync<T>(int _userId, int _page, bool _show) =>
-            GetListAsync<T>(_userId, _page, _show, null, null);
-
-        public Task<List<RequestRecord>> GetBureauListAsync(int userId, int page, bool showAll,
-            DateOnly? date, long? legalPersonId) =>
-            GetListAsync<DBRequestOfBureau>(userId, page, showAll, date, legalPersonId);
-
-        private async Task<List<RequestRecord>> GetListAsync<T>(int _userId, int _page, bool _show,
-            DateOnly? date, long? legalPersonId)
+        public async Task<List<RequestRecord>> GetListAsync<T>(int _userId, int _page, bool _show)
         {
             var user = await _users.GetAsync(_userId, "Organization");
             var _orgs = await _organizations.GetListAsync();
 
             var _list = (await _users.GetListAsync())
                 .Join(_orgs, u => u.OrganizationId, o => o.Id, (u, o) =>
-                new RequestUser { Id = u.Id, LegalPersonId = o.LegalPersonId, ShortName = o.ShortName, UserName = $"{u.LastName} {u.FirstName}" }).ToList();
+                new RequestUser { Id = u.Id, ShortName = o.ShortName, UserName = $"{u.LastName} {u.FirstName}" }).ToList();
             ;
 
 
@@ -198,30 +191,17 @@ namespace application_lib.Services
                 "DBRequestCheckContractsByUser" =>
                     (await _requestsCheckContracts.GetListAsync(req => req.UserId.Equals(_userId) || _show, _page * 20, 20))
                     .Join(_list, r => r.UserId, u => u.Id, (r, u) =>
-                        new RequestRecord(r.Id, r.Inserted, r.Request, string.IsNullOrEmpty(r.Response)
-                                    ? RequestStatus.in_process
-                                    : XDocument.Parse(r.Response).Descendants("error").Any()
-                                        ? RequestStatus.error
-                                        : (XDocument.Parse(r.Response).Descendants("credit-contract").Any() || XDocument.Parse(r.Response).Descendants("CreditContractRecord").Descendants().Any()
-                                            || XDocument.Parse(r.Response).Descendants("CreditRecord").Descendants().Any())
-                                            ? RequestStatus.done
-                                            : RequestStatus.attention, u.ShortName, u.UserName))
+                        CreateRequestRecord(r, GetResponseStatus(r, false), u.ShortName, u.UserName))
                             .ToList() ?? new(),
                 "DBRequestForGovernmentByUser" =>
                     (await _requestsForGovenment.GetListAsync(req => req.UserId.Equals(_userId) || _show, _page * 20, 20))
-                    .Join(_list, r => r.UserId, u => u.Id, (r, u) => new RequestRecord(r.Id, r.Inserted, r.Request, string.IsNullOrEmpty(r.Response)
-                                    ? RequestStatus.in_process
-                                    : XDocument.Parse(r.Response).Descendants("error").Any()
-                                        ? RequestStatus.error
-                                        : XDocument.Parse(r.Response).Descendants("Pdf")?.FirstOrDefault()?.Attribute("status")?.Value?.Equals("1") ?? false
-                                            ? RequestStatus.done
-                                            : RequestStatus.attention, user!.Organization.ShortName, $"{user.LastName} {user.FirstName}")).ToList() ?? new(),
-                "DBRequestOfBureau" =>
-                    (await (date.HasValue || legalPersonId.HasValue
-                        ? GetFilteredBureauRequestsAsync(_userId, _page, _show, date, legalPersonId, _list)
-                        : _requestsOfBureau.GetListAsync(req => req.UserId.Equals(_userId) || _show, _page * 20, 20)))
                     .Join(_list, r => r.UserId, u => u.Id, (r, u) =>
-                        new RequestRecord(r.Id, r.Inserted, r.Request, r.Status.Equals(0)
+                        CreateRequestRecord(r, GetResponseStatus(r, true), user!.Organization.ShortName,
+                            $"{user.LastName} {user.FirstName}")).ToList() ?? new(),
+                "DBRequestOfBureau" =>
+                    (await _requestsOfBureau.GetListAsync(req => req.UserId.Equals(_userId) || _show, _page * 20, 20))
+                    .Join(_list, r => r.UserId, u => u.Id, (r, u) =>
+                        CreateRequestRecord(r, r.Status.Equals(0)
                                     ? RequestStatus.in_process
                                     : r.Status.Equals(3)
                                         ? RequestStatus.error
@@ -232,7 +212,7 @@ namespace application_lib.Services
                 "DBRequestOfQBCH" =>
                                     (await _requestsOfQBCH.GetListAsync(req => req.UserId.Equals(_userId) || _show, _page * 20, 20))
                                     .Join(_list, r => r.UserId, u => u.Id, (r, u) =>
-                                        new RequestRecord(r.Id, r.Inserted, r.Request, r.Status.Equals(0)
+                                        CreateRequestRecord(r, r.Status.Equals(0)
                                             ? RequestStatus.in_process
                                             : r.Status.Equals(3)
                                                 ? RequestStatus.error
@@ -244,21 +224,39 @@ namespace application_lib.Services
             };
         }
 
-        private Task<List<DBRequestOfBureau>> GetFilteredBureauRequestsAsync(int userId, int page, bool showAll,
-            DateOnly? date, long? legalPersonId, List<RequestUser> users)
+        private RequestRecord CreateRequestRecord(DBRequest request, RequestStatus status, string org, string user)
         {
-            var userIds = legalPersonId.HasValue
-                ? users.Where(user => user.LegalPersonId == legalPersonId).Select(user => user.Id).ToArray()
-                : Array.Empty<int>();
+            var record = new RequestRecord(request.Id, request.Inserted, request.Request, status, org, user);
+            if (record.SubjectReadError is not null)
+                logger.LogWarning("Не удалось прочитать субъект запроса {RequestType} Id={RequestId}: {Reason}",
+                    request.GetType().Name, request.Id, record.SubjectReadError);
+            return record;
+        }
 
-            DateTime? start = date?.ToDateTime(TimeOnly.MinValue);
-            DateTime? end = date == DateOnly.MaxValue ? null : start?.AddDays(1);
+        private RequestStatus GetResponseStatus(DBRequest request, bool forGovernment)
+        {
+            if (string.IsNullOrWhiteSpace(request.Response)) return RequestStatus.in_process;
 
-            return _requestsOfBureau.GetListAsync(request =>
-                (request.UserId.Equals(userId) || showAll) &&
-                (!legalPersonId.HasValue || userIds.Contains(request.UserId)) &&
-                (!start.HasValue || request.Inserted >= start) &&
-                (!end.HasValue || request.Inserted < end), page * 20, 20);
+            XDocument response;
+            try
+            {
+                response = XDocument.Parse(request.Response);
+            }
+            catch (XmlException)
+            {
+                logger.LogWarning("Некорректный XML ответа {RequestType} Id={RequestId}",
+                    request.GetType().Name, request.Id);
+                return RequestStatus.error;
+            }
+
+            if (response.Descendants("error").Any()) return RequestStatus.error;
+
+            bool found = forGovernment
+                ? response.Descendants("Pdf").FirstOrDefault()?.Attribute("status")?.Value == "1"
+                : response.Descendants("credit-contract").Any()
+                    || response.Descendants("CreditContractRecord").Descendants().Any()
+                    || response.Descendants("CreditRecord").Descendants().Any();
+            return found ? RequestStatus.done : RequestStatus.attention;
         }
 
         /// <inheritdoc/>
@@ -290,6 +288,8 @@ namespace application_lib.Services
                 "DBRequestOfBureau" => $"{_configuration.GetSection("Links:A2A").Value}",
                 _ => ""
             };
+
+            logger.LogInformation("Отправка запроса типа {RequestType} пользователем (Id={UserId}) по адресу {Url}", typeof(T).Name, _request.UserId, _url);
 
             Answer _answer = new(200, string.Empty);
 
@@ -409,8 +409,9 @@ namespace application_lib.Services
                 if (_result?.Xml is not null && XElement.Parse(_result.Xml).Descendants().Any())
                     return new(200, _result.Xml);
             }
-            catch 
+            catch (Exception ex)
             {
+                logger.LogError(ex, "Ошибка проверки договора через хранимую процедуру (Uid={Uid})", _entity.Body.Contract?.Uid);
                 return new(-1, "Ошибка проверки договора");
             }
 

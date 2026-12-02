@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Xml;
 using System.Xml.Linq;
 using System.Xml.Serialization;

@@ -1,4 +1,4 @@
-﻿@page "/private/uploads"
+@page "/private/uploads"
 @attribute [Authorize(Roles = "data-upload")]
 @inject HttpClient _http
 @inject ILogger<Uploads> _logger
@@ -323,10 +323,10 @@
         {
             _error = await _jsr.InvokeAsync<Answer>("PostFileUploadAsync", $"{_configuration.GetSection("Links:Upload").Value}?file-name={selectedFile!.Name}");
         }
-        catch
+        catch (Exception ex)
         {
             _error = new(300, "Ошибка вызова js метода отправки файла");
-            _logger.LogError($"Ошибка при отправке файла {selectedFile!.Name}");
+            _logger.LogError(ex, "Ошибка отправки файла {FileName} на сервер выгрузок", selectedFile!.Name);
             return;
         }
 
@@ -349,14 +349,16 @@
                 new XAttribute("user-id", _user.NaturalPersonId),
                 new XAttribute("user-name", $"{_user.LastName} {_user.FirstName}"));
         }
-        catch
+        catch (Exception ex)
         {
-            _logger.LogError($"Ошибка при добавлении атрибутов в {_upload.UploadXML}");
+            _logger.LogError(ex, "Ошибка добавления атрибутов пользователя в XML выгрузки (Id={UploadId})", _upload.UploadId);
         }
 
         _upload.UploadXML = _uploadXML.ToString();
 
         await _uploadMngr.UpdateUploadAsync(_upload);
+
+        _logger.LogInformation("Загружен файл выгрузки {FileName} (Id={UploadId})", selectedFile.Name, _upload.UploadId);
 
         _uploads = await _uploadMngr.GetListAsync(_user.Organization.LegalPersonId, 0, _orgId, _date);
 

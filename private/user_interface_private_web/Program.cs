@@ -10,6 +10,7 @@ using legal_persons_lib.Entities.Requests;
 using legal_persons_lib.Services;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Serilog;
 using user_interface_private_web.Entities;
 using user_interface_private_web.Pages.Requests.RequestOfBureau;
@@ -22,7 +23,7 @@ Log.Logger = new LoggerConfiguration()
         fileSizeLimitBytes: 10485760,
         rollOnFileSizeLimit: true,
         retainedFileCountLimit: 30,
-        outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level}] {Message}{NewLine}{Exception}")
+        outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level}] {Message} {Properties}{NewLine}{Exception}")
     .CreateBootstrapLogger();
 
 try
@@ -88,8 +89,11 @@ try
 
     builder.Services.AddSerilog((services, loggerConfiguration) => loggerConfiguration
         .ReadFrom.Configuration(builder.Configuration)
-        .ReadFrom.Services(services));
+        .ReadFrom.Services(services)
+        .Enrich.FromLogContext());
 
+    builder.Services.AddScoped<CurrentUserContext>();
+    builder.Services.Replace(ServiceDescriptor.Transient(typeof(ILogger<>), typeof(UserContextLogger<>)));
 
     builder.Services.AddScoped(sp => new HttpClient());
 
@@ -105,6 +109,8 @@ try
 
 
     var app = builder.Build();
+
+    Log.Information("Приложение личного кабинета запущено");
 
     // Configure the HTTP request pipeline.
     if (!app.Environment.IsDevelopment())

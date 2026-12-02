@@ -1,5 +1,6 @@
-﻿@layout NonAuthorizeLayout
+@layout NonAuthorizeLayout
 @page "/"
+@inject ILogger<Index> logger
 
 
 <PageTitle>Авторизация</PageTitle>
@@ -89,8 +90,9 @@
         _connection = JsonSerializer.Deserialize<ConnectionParameters>((await _session.GetAsync<string>("Connection")).Value!);
         _creditional.IpAddress = _connection.IpAddress;    
     }
-    catch
+    catch (Exception ex)
     {
+        logger.LogWarning(ex, "Параметры подключения не прочитаны из сессии при инициализации страницы авторизации");
         _navigator.NavigateTo("/");
         return;
     }

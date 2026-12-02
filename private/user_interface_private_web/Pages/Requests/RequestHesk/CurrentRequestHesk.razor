@@ -1,6 +1,7 @@
-﻿@layout ResponseLayout
+@layout ResponseLayout
 @page "/private/current-hesk-request-check/{Id}"
 @attribute [Authorize(Roles = "hesk")]
+@inject ILogger<CurrentRequestHesk> logger
 
 <PageTitle>Информация об обращениях</PageTitle>
 
@@ -140,6 +141,7 @@
         }
         catch (Exception ex)
         {
+            logger.LogError(ex, "Ошибка разбора обращения Hesk (Id={Id})", Id);
             _answer = new(300, ex.Message);
 
         }

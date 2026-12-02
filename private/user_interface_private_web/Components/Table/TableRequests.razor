@@ -73,7 +73,6 @@
     [Parameter] public string Url { get; set; } = string.Empty;
     [Parameter] public RequestType Type { get; set; }
     [Parameter] public int UserId { get; set; } = -1;
-    [Parameter] public Func<int, Task<List<RequestRecord>>>? LoadPage { get; set; }
 
     private bool _isAdmin = false;
 
@@ -109,9 +108,6 @@
 
     private async Task<List<RequestRecord>> GetRequests()
     {
-        if (LoadPage is not null)
-            return await LoadPage(_page);
-
         return Type switch
         {
             RequestType.bureau => await _requestMngr.GetListAsync<DBRequestOfBureau>(UserId, _page, _isAdmin) ?? new List<RequestRecord>(),

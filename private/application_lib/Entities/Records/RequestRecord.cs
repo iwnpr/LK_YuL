@@ -1,5 +1,5 @@
 ﻿using application_lib.Entities.Enums;
-using application_lib.Entities.XML.CreditReport.Request;
+using System.Xml;
 using System.Xml.Linq;
 
 namespace application_lib.Entities.Records
@@ -36,41 +36,75 @@ namespace application_lib.Entities.Records
         /// </summary>
         public RequestStatus Status { get; set; }
 
-        public RequestRecord(long id, DateTime inserted, string subject, RequestStatus status, string org, string user)
+        internal string? SubjectReadError { get; }
+
+        public RequestRecord(long id, DateTime inserted, string? subject, RequestStatus status, string org, string user)
         {
             Id = id;
             Inserted = inserted;
             Organization = org;
             User = user; 
-            Subject = GetRequest(subject);
+            Subject = GetRequest(subject, out var error);
+            SubjectReadError = error;
             Status = status;
         }
 
-        private static string GetRequest(string xml)
+        private static string GetRequest(string? xml, out string? error)
         {
-            XDocument _request = XDocument.Parse(xml);
-
-            XElement _body = _request.Root!.Element("BODY") ?? _request!.Root!.Element("Запрос")!;
-
-            XElement _subject = 
-                _body.Element("NaturalPersonSubject") is not null 
-                    ? _body.Element("NaturalPersonSubject")!.Element("Title")! 
-                    : _body.Element("LegalPersonSubject") is not null 
-                        ? _body.Element("LegalPersonSubject")!.Element("Title")!.Element("Name")!
-                        : _body.Element("Contract") is not null 
-                            ? _body.Element("Contract")!
-                            : _body.Element("Субъект")!.Element("ФИО")!;
-
-            return 
-                _body.Element("NaturalPersonSubject") is not null
-                    ? $"{_subject.Attribute("LastName")!.Value} {_subject.Attribute("FirstName")!.Value}{(_subject.Attribute("MiddleName")?.Value is null ? string.Empty : $" {_subject.Attribute("MiddleName")!.Value!}")}"
-                    : _body.Element("LegalPersonSubject") is not null
-                        ? $"{_subject.Attribute("FullName")?.Value ?? _subject.Attribute("ShortName")?.Value ?? "-"}"
-                        : _body.Element("Contract") is not null
-                            ? $"{_subject.Element("Uid")?.Value ?? "-"}"
-                            : $"{_subject.Element("Фамилия")?.Value} {_subject.Element("Имя")!.Value}{(_subject.Element("Отчество")?.Value is null ? string.Empty : $" {_subject.Element("Отчество")!.Value!}")}";
+            error = null;
+            if (string.IsNullOrWhiteSpace(xml))
+            {
+                error = "Пустой XML запроса";
+                return "—";
             }
 
+            XDocument request;
+            try
+            {
+                request = XDocument.Parse(xml);
+            }
+            catch (XmlException)
+            {
+                error = "Некорректный XML запроса";
+                return "—";
+            }
 
+            var body = request.Root?.Element("BODY") ?? request.Root?.Element("Запрос");
+            string? subject = null;
+            if (body?.Element("NaturalPersonSubject") is XElement person)
+            {
+                var title = person.Element("Title");
+                if (!string.IsNullOrWhiteSpace(title?.Attribute("LastName")?.Value)
+                    && !string.IsNullOrWhiteSpace(title?.Attribute("FirstName")?.Value))
+                    subject = JoinName(title.Attribute("LastName")?.Value,
+                        title.Attribute("FirstName")?.Value, title.Attribute("MiddleName")?.Value);
+            }
+            else if (body?.Element("LegalPersonSubject") is XElement legalPerson)
+            {
+                var name = legalPerson.Element("Title")?.Element("Name");
+                subject = name?.Attribute("FullName")?.Value;
+                if (string.IsNullOrWhiteSpace(subject))
+                    subject = name?.Attribute("ShortName")?.Value;
+            }
+            else if (body?.Element("Contract") is XElement contract)
+            {
+                subject = contract.Element("Uid")?.Value;
+            }
+            else
+            {
+                var name = body?.Element("Субъект")?.Element("ФИО");
+                if (!string.IsNullOrWhiteSpace(name?.Element("Имя")?.Value))
+                    subject = JoinName(name.Element("Фамилия")?.Value,
+                        name.Element("Имя")?.Value, name.Element("Отчество")?.Value);
+            }
+
+            if (!string.IsNullOrWhiteSpace(subject)) return subject;
+
+            error = "В XML запроса отсутствуют данные субъекта или формат не поддерживается";
+            return "—";
+        }
+
+        private static string JoinName(params string?[] parts) =>
+            string.Join(" ", parts.Where(part => !string.IsNullOrWhiteSpace(part)));
     }
 }

@@ -4,6 +4,7 @@ using legal_persons_lib.Entities;
 using legal_persons_lib.Services;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using private_lib;
 using qbch_lib;
 using Serilog;
@@ -16,7 +17,7 @@ Log.Logger = new LoggerConfiguration()
         fileSizeLimitBytes: 10485760,
         rollOnFileSizeLimit: true,
         retainedFileCountLimit: 30,
-        outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level}] {Message}{NewLine}{Exception}")
+        outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level}] {Message} {Properties}{NewLine}{Exception}")
     .CreateBootstrapLogger();
 
 try
@@ -52,7 +53,11 @@ try
 
     builder.Services.AddSerilog((services, loggerConfiguration) => loggerConfiguration
         .ReadFrom.Configuration(builder.Configuration)
-        .ReadFrom.Services(services));
+        .ReadFrom.Services(services)
+        .Enrich.FromLogContext());
+
+    builder.Services.AddScoped<CurrentUserContext>();
+    builder.Services.Replace(ServiceDescriptor.Transient(typeof(ILogger<>), typeof(UserContextLogger<>)));
 
     // Подключение репозиториев
     builder.Services.AddScoped<IRepository<DBUser>, Repository<DBUser>>();
