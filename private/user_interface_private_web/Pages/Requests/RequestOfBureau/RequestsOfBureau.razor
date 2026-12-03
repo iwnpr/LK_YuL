@@ -59,11 +59,21 @@
                 </span>
                 <span class="filters__top-title">Фильтр</span>
             </summary>
-            <form class="form" @onsubmit="ApplyFiltersAsync" @onsubmit:preventDefault>
+            <form class="form" @onsubmit="() => ApplyFiltersAsync()" @onsubmit:preventDefault>
                 <div class="form__inputs">
                     <div class="form__input">
                         <label class="form__input-label" for="bureau-filter-date">Дата запроса:</label>
-                        <input id="bureau-filter-date" type="date" @bind="_date" />
+                        <div class="masked-date-input" @ref="_dateEntry">
+                            <input id="bureau-filter-date" type="text" data-format="00.00.0000" data-calendar-input=""
+                                   inputmode="numeric" maxlength="10" autocomplete="off" />
+                            <input class="date-picker" type="date" max="9999-12-31" tabindex="-1" aria-hidden="true" />
+                            <button class="date-picker-button" type="button" aria-label="Выбрать дату в календаре">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
+                                    <rect x="2.5" y="3.5" width="11" height="10" rx="1" />
+                                    <path d="M5.5 2v3m5-3v3M3 6.5h10" />
+                                </svg>
+                            </button>
+                        </div>
                     </div>
                     @if (_isAdmin)
                     {
@@ -79,7 +89,7 @@
                     }
                 </div>
                 <div class="form__btns">
-                    <button class="form__btn btn" type="button" @onclick="ClearFiltersAsync" disabled="@(_applyingFilters || _disabled)">Очистить</button>
+                    <button class="form__btn btn" type="button" @onclick="() => ApplyFiltersAsync(clear: true)" disabled="@(_applyingFilters || _disabled)">Очистить</button>
                     <button class="form__btn btn btn--green" type="submit" disabled="@(_applyingFilters || _disabled)">Применить</button>
                 </div>
             </form>
@@ -97,7 +107,7 @@
 
     private bool _isAdmin = false;
 
-    private DateOnly? _date;
+    private ElementReference _dateEntry;
     private string _organizationInput = string.Empty;
     private string? _filterError;
     private bool _applyingFilters;
@@ -179,32 +189,52 @@
             (await _userMngr.GetRequestParametersAsync(_user.Id)).RequestParameters);
     }
 
-    private async Task ApplyFiltersAsync()
+    private async Task ApplyFiltersAsync(bool clear = false)
     {
         if (_applyingFilters || _disabled)
             return;
 
-        _filterError = null;
-        long? organizationId = null;
-        if (_isAdmin && !string.IsNullOrWhiteSpace(_organizationInput))
-        {
-            if (!long.TryParse(_organizationInput.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out var parsedId))
-            {
-                _filterError = "Укажите числовой ID организации.";
-                return;
-            }
-
-            organizationId = parsedId;
-        }
-
-        var date = _date;
-        Func<int, Task<List<RequestRecord>>>? loadPage = date.HasValue || organizationId.HasValue
-            ? page => _requestMngr.GetListAsync<DBRequestOfBureau>(_user.Id, page, _isAdmin, date, organizationId)
-            : null;
-
         _applyingFilters = true;
         try
         {
+            _filterError = null;
+            DateOnly? date = null;
+            long? organizationId = null;
+            if (clear)
+            {
+                await _jsr.InvokeVoidAsync("maskedDateInput.clear", _dateEntry);
+                _organizationInput = string.Empty;
+            }
+            else
+            {
+                if (_isAdmin && !string.IsNullOrWhiteSpace(_organizationInput))
+                {
+                    if (!long.TryParse(_organizationInput.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out var parsedId))
+                    {
+                        _filterError = "Укажите числовой ID организации.";
+                        return;
+                    }
+
+                    organizationId = parsedId;
+                }
+
+                var dateText = await _jsr.InvokeAsync<string>("maskedDateInput.getValue", _dateEntry);
+                if (!string.IsNullOrEmpty(dateText))
+                {
+                    if (!DateOnly.TryParseExact(dateText, "dd.MM.yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsedDate))
+                    {
+                        _filterError = "Укажите корректную дату в формате ДД.ММ.ГГГГ.";
+                        return;
+                    }
+
+                    date = parsedDate;
+                }
+            }
+
+            Func<int, Task<List<RequestRecord>>>? loadPage = date.HasValue || organizationId.HasValue
+                ? page => _requestMngr.GetListAsync<DBRequestOfBureau>(_user.Id, page, _isAdmin, date, organizationId)
+                : null;
+
             _requests = await GetFirstPageAsync(loadPage);
             _loadFilteredPage = loadPage;
             _filterVersion++;
@@ -213,13 +243,6 @@
         {
             _applyingFilters = false;
         }
-    }
-
-    private Task ClearFiltersAsync()
-    {
-        _date = null;
-        _organizationInput = string.Empty;
-        return ApplyFiltersAsync();
     }
 
     private Task<List<RequestRecord>> GetFirstPageAsync(Func<int, Task<List<RequestRecord>>>? loadPage) =>
@@ -246,6 +269,7 @@
     {
         if (firstRender)
         {
+            await _jsr.InvokeVoidAsync("maskedDateInput.init", _dateEntry);
             await _jsr.InvokeVoidAsync("mask");
         }
     }
