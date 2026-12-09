@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:element name="ccch-status">
+    <xs:annotation>
+      <xs:documentation>
+        <version>01.00</version>
+      </xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="part" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="error" type="tError" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute name="version" type="tVersion" use="required"/>
+      <xs:attribute name="package-id" type="xs:integer" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="part">
+    <xs:complexType>
+      <xs:attribute name="part-id" type="xs:integer" use="required"/>
+      <xs:attribute name="retrieve-content" type="xs:boolean"/>
+      <!--
+      <xs:choice>
+        <xs:element 
+      </xs:choice>
+      -->
+    </xs:complexType>
+  </xs:element>
+	<xs:complexType name="tError">
+		<xs:simpleContent>
+			<xs:extension base="xs:string">
+				<xs:attribute name="code" type="xs:integer" use="required"/>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>  
+  <xs:simpleType name="tVersion">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="5"/>
+      <xs:maxLength value="5"/>
+      <xs:pattern value="\d{2}[.]\d{2}"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

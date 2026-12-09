@@ -1,0 +1,2269 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet type="text/xsl" href="xsd-to-xml.xsl"?>
+<descr xsd="request.xsd">
+    <id name="schema-description">
+        <d l="ru">Описание данных и структуры XML-документа запроса</d>
+        <d l="en">Description of data and structure of XML-document of request</d>
+    </id>
+    <id name="schema-version">
+        <d l="ru">версия</d>
+        <d l="en">version</d>
+    </id>
+	<!--******************************************************************** -->
+	
+	<id name="user">
+        <d l="ru">Сведения о пользователе, направляющем запрос</d>
+        <d l="en"></d>
+    </id>
+	
+	<id name="user_id">
+        <d l="ru">Идентификатор пользователя, присвоенный администратором Бюро</d>
+        <d l="en"></d>
+    </id>
+	
+	<id name="external_id">
+        <d l="ru">Дополнительный идентификатор пользователя (используется, если пользователь - провайдер запросов)</d>
+        <d l="en">Additional identifier of user (is used if the client provides the request)</d>
+    </id>
+	
+	<id name="user_code" listId="UserType">
+        <d l="ru">Код пользователя </d>
+        <d l="en"></d>
+    </id>
+	
+	<id name="user_legal_entity">
+        <d l="ru">Сведения о пользователе - юридическом лице </d>
+        <d l="en"></d>
+    </id>
+	
+	<id name="registered_in_rf">
+        <d l="ru">Признак регистрации юридического лица в РФ</d>
+        <d l="en"></d>
+    </id>
+	
+	<id name="user_name">
+        <d l="ru">Сведения о наименовании пользователя</d>
+        <d l="en"></d>
+    </id>
+	
+	<id name="full_name">
+        <d l="ru">Полное наименование</d>
+        <d l="en"></d>
+    </id>
+	
+	<id name="short_name">
+        <d l="ru">Сокращенное наименование</d>
+        <d l="en"></d>
+    </id>
+	
+	<id name="other_name">
+        <d l="ru">Иное наименование</d>
+        <d l="en"></d>
+    </id>
+	
+	<id name="user_psrn">
+        <d l="ru">Сведения о регистрационном номере пользователя</d>
+        <d l="en"></d>
+		<!--<add l="ru">Если признак регистрации юридического лица в РФ "1", то параметр обязательный </add>-->
+    </id>
+	
+	<id name="psrn_code" listId="SRNCode">
+        <d l="ru">Код регистрационного номера</d>
+        <d l="en"></d>
+    </id>
+	
+	<id name="psrn">
+        <d l="ru">Регистрационный номер</d>
+        <d l="en"></d>
+    </id>
+	
+	<id name="lei">
+        <d l="ru">Идентификатор LEI юридического лица</d>
+        <d l="en"></d>
+    </id>
+	
+	<id name="user_itn">
+        <d l="ru">Сведения о номере налогоплательщика - пользователя</d>
+        <d l="en"></d>
+		<!--<add l="ru">Если признак регистрации юридического лица в РФ "1", то параметр обязательный </add>-->
+    </id>
+	
+	<id name="itn_code" listId="ITNCode">
+        <d l="ru">Код номера налогоплательщика</d>
+        <d l="en"></d>
+    </id>
+	
+	<id name="itn">
+        <d l="ru">Номер налогоплательщика</d>
+        <d l="en"></d>
+    </id>
+	
+	<id name="user_natural_person">
+        <d l="ru">Сведения о пользователе - индивидуальном предпринимателе</d>
+        <d l="en"></d>
+    </id>
+	
+	<!--<id name="user_name">
+        <d l="ru"></d>
+        <d l="en"></d>
+    </id>-->
+	
+	<id name="surname">
+        <d l="ru">Фамилия</d>
+        <d l="en"></d>
+    </id>
+	
+	<id name="name">
+        <d l="ru">Имя</d>
+        <d l="en"></d>
+    </id>
+	
+	<id name="patronymic">
+        <d l="ru">Отчество</d>
+        <d l="en"></d>
+    </id>
+	
+	<id name="birth_date">
+        <d l="ru">Дата рождения</d>
+        <d l="en"></d>
+    </id>
+	
+	<id name="birth_place">
+        <d l="ru">Место рождения</d>
+        <add l="ru">Указывается согласно документу, удостоверяющему личность</add>
+    </id>
+	
+	<id name="user_identity_doc">
+        <d l="ru">Реквизиты документа, удостоверяющего личность пользователя</d>
+        <d l="en"></d>
+    </id>
+	
+	<id name="d_code" listId="document">
+        <d l="ru">Код документа, удостоверяющего личность</d>
+        <d l="en"></d>
+    </id>
+	
+	<id name="d_other_name">
+        <d l="ru">Наименование иного документа, удостоверяющего личность</d>
+		<add l="ru">Если код документа, удостоверяющего личность, "999", то параметр обязательный</add>
+    </id>
+	
+	<id name="d_series">
+        <d l="ru">Серия документа, удостоверяющего личность</d>
+        <d l="en"></d>
+    </id>
+	
+	<id name="d_number">
+        <d l="ru">Номер документа, удостоверяющего личность</d>
+        <d l="en"></d>
+    </id>
+	<id name="d_issue_date">
+        <d l="ru">Дата выдачи документа, удостоверяющего личность</d>
+        <d l="en"></d>
+    </id>
+	
+	<id name="d_authority">
+        <d l="ru">Наименование государственного учреждения, выдавшего документ, удостоверяющий личность</d>
+    </id>
+	
+	<id name="d_department_code">
+        <d l="ru">Код подразделения, выдавшего документ, удостоверяющий личность</d>
+		<add l="ru">Если код документа, удостоверяющего личность, "21", то параметр обязательный</add>
+    </id>
+	
+	<id name="user_snils">
+        <d l="ru">СНИЛС пользователя</d>
+        <d l="en"></d>
+    </id>
+	<id name="request_date">
+        <d l="ru">Дата запроса</d>
+        <d l="en"></d>
+    </id>
+
+	<!--******************************************************************** -->
+	
+	<id name="CountryCode">
+        <d l="ru">Код страны по ОКСМ</d>
+        <d l="en"></d>
+    </id>
+	
+	<id name="CitizenshipCountryCode">
+        <d l="ru">Код страны гражданства по ОКСМ</d>
+        <d l="en"></d>
+    </id>
+	
+    <id name="Address" path="/NaturalPersonSubject/">
+        <d l="ru">Адрес физического лица</d>
+        <d l="en">Address of a natural person</d>
+    </id>
+    <id name="eMail">
+        <d l="ru">Адрес электронной почты</d>
+        <d l="en">E-mail</d>
+    </id>
+    <id name="Address" path="BODY/LegalPersonSubject/">
+        <d l="ru">Адрес юридического лица</d>
+        <d l="en">Address of a legal person</d>
+    </id>
+    <id name="Address" path="/Consent/LegalPersonSubject/">
+        <d l="ru">Адрес местонахождения юридического лица</d>
+        <d l="en">Address of a legal person</d>
+    </id>
+    <id name="Address" path="/Employer/">
+        <d l="ru">Адрес юридического лица - работодателя</d>
+        <d l="en">Address of a legal person - employer</d>
+    </id>
+    <id name="Address" path="/BODY/">
+        <d l="ru">Адрес для запроса</d>
+        <d l="en">Request address</d>
+    </id>
+    <id name="StreetAddress">
+        <d l="ru">Атрибуты адреса (улица-дом-корпус-строение-квартира)</d>
+        <d l="en">Address attributes (street-house-building-appartment)</d>
+    </id>
+    <id name="RequestAttributes">
+        <d l="ru">Атрибуты запроса</d>
+        <d l="en">Request attributes</d>
+    </id>
+    <id name="CurrencyCaption">
+        <d l="ru">Буквенное обозначение валюты</d>
+        <d l="en">Currency letter code</d>
+    </id>
+    <id name="SelfRequestInResponse">
+        <d l="ru">Возвращать исходный запрос в ответе</d>
+        <d l="en">Include inital request into answer</d>
+    </id>
+    <id name="City">
+        <d l="ru">Город (территориальное деление 3-го уровня)</d>
+        <d l="en">City (territorial division of 3d level)</d>
+    </id>
+    <id name="IdentificationDocument">
+        <d l="ru">Данные документа, удостоверяющего личность физического лица</d>
+        <d l="en">Data of identification document of a natural person</d>
+    </id>
+    <id name="Document">
+        <d l="ru">Данные документа для запроса</d>
+        <d l="en">Data of identification document for request</d>
+    </id>
+    <id name="DocDate">
+        <d l="ru">Дата выдачи документа, удостоверяющего личность</d>
+        <d l="en">Date of issue of identification document of a natural person</d>
+    </id>
+    <id name="DocPlace">
+        <d l="ru">Место выдачи документа, удостоверяющего личность</d>
+        <d l="en">Date of issue of identification document of a natural person</d>
+    </id>
+    <id name="BirthDate">
+        <d l="ru">Дата рождения</d>
+        <d l="en">Date of birth</d>
+    </id>
+    <!--<id name="ExternalID">
+        <d l="ru">Дополнительный идентификатор пользователя (используется, если Клиент - провайдер запросов)</d>
+        <d l="en">Additional identifier of user (is used if the client provides the request)</d>
+    </id>-->
+    <id name="HEADER">
+        <d l="ru">Заголовок запроса</d>
+        <d l="en">Header of request</d>
+    </id>
+    <id name="CreditReportDetalization" listId="report-detalization">
+        <d l="ru">Запрашиваемая степень детализации отчета</d>
+        <d l="en">Requested level of detail for report</d>
+    </id>
+    <id name="getExternalCreditReport" listId="external-credit-report">
+        <d l="ru">Кредитный отчет внешних БКИ</d>
+        <d l="en">Requested level of detail for report</d>
+    </id>
+    <id name="REQUEST">
+        <d l="ru">Запрос</d>
+        <d l="en">Request</d>
+    </id>
+    <id name="getRating1" >
+        <d l="ru">Запрос кредитного рейтинга</d>
+        <d l="en">Request of credit rating</d>
+    </id>
+    <id name="getRating2">
+        <d l="ru">Запрос рейтинга вероятности дефолта по юридическому лицу - работодателю</d>
+        <d l="en">Request on rating of probability of default of a legal person - employer</d>
+    </id>
+    <id name="getRating4">
+        <d l="ru">Системный, для внутреннего использования</d>
+        <d l="en"></d>
+    </id>
+    <id name="getTaxServiceLPInfo" listId="getTaxServiceLPInfoCaps">
+        <d l="ru">Параметры подзапроса в ФНС России сведений ЕГРЮЛ по юридическим лицам, указанным в запросе</d>
+        <d l="en">Parameters of a subrequest to FTS of Russia of USRLE data on Legal Persons of the Request</d>
+    </id>
+    <id name="getTaxServiceIEInfo" listId="getTaxServiceIEInfoCaps">
+        <d l="ru">Параметры подзапроса в ФНС России сведений ЕГРИП по физическому лицу, указанному в запросе</d>
+        <d l="en">Parameters of a subrequest to FTS of Russia of USRIE data on Natural Persons of the Request</d>
+    </id>
+    <id name="getVerificationService">
+        <d l="ru">Запрос сервиса верификации</d>
+        <d l="en">Verification service request</d>
+    </id>
+    <id name="getPaymentHistory" listId="payment-history-caps">
+        <d l="ru">Запрос сервиса платежной истории</d>
+        <d l="en">Payment History service request</d>
+    </id>
+    <id name="getMigrationServiceDocumentCheck" listId="migr-service-req">
+        <d l="ru">Запрос сервиса ФМС</d>
+        <d l="en">Federal Migration Service service request</d>
+    </id>
+    <id name="getBailiffsServiceDebtInfo">
+        <d l="ru">Запрос сервиса ФССП</d>
+        <d l="en">Federal Bailiffs Service service request</d>
+    </id>
+    <id name="getBailiffsServiceDebtInfoDetailed">
+        <d l="ru">Запрос сервиса ФССП с детализированным ответом</d>
+        <d l="en"></d>
+    </id>
+    <id name="getTaxServiceDebtInfo">
+        <d l="ru">Запрос сервиса ФНС по долгам</d>
+        <d l="en">Federal Tax Service service request on debt</d>
+    </id>
+  <id name="getFraudInfo">
+    <d l="ru">Запрос сервиса антифрода</d>
+    <d l="en"></d>
+  </id>
+  <id name="getRating" path="/ResponseCapabilities/" listId="bureau-rating">
+    <d l="ru">Запрос рейтинга Бюро</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="dispatchBureauAccount" path="/ResponseCapabilities/">
+    <d l="ru">Запрос на создание аккаунта для субъекта в личном кабинете Бюро</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="id">
+        <d l="ru">Идентификатор запроса</d>
+        <d l="en">Request identifier</d>
+    </id>
+    <!--<id name="UserID">
+        <d l="ru">Идентификатор Клиента (пользователя), присвоенный администратором Бюро</d>
+        <d l="en">Client identifier, provided by Bureau administrator</d>
+    </id>-->
+    <id name="ID" path="/Region/" listId="address-1">
+        <d l="ru">Идентификатор региона</d>
+        <d l="en">Region identifier</d>
+    </id>
+    <id name="ID" path="/NaturalPersonSubject/Address/Caption/" listId="address-type">
+        <d l="ru">Идентификатор типа адреса физического лица</d>
+        <d l="en">Identifier of type of address of a natural person</d>
+    </id>
+    <id name="ID" path="/BODY/Address/Caption/" listId="address-type">
+        <d l="ru">Идентификатор типа адреса</d>
+        <d l="en">Identifier of type of address</d>
+    </id>
+    <id name="ID" path="/Employer/Address/Caption/" listId="address-type">
+        <d l="ru">Идентификатор типа адреса юридического лица</d>
+        <d l="en">Identifier of type of address of a legal person</d>
+    </id>
+    <id name="ID" path="/LegalPersonSubject/Address/Caption/" listId="address-type">
+        <d l="ru">Идентификатор типа адреса юридического лица</d>
+        <d l="en">Identifier of type of address of a legal person</d>
+    </id>
+    <id name="ID" path="/Reason/" listId="credit-type">
+        <d l="ru">Идентификатор типа кредита из заявки субъекта</d>
+        <d l="en">Identifier of type of loan given in inquiry of a subject</d>
+    </id>
+    <id name="ID" path="/NaturalPersonSubject/Phone/" listId="phone-type">
+        <d l="ru">Идентификатор типа номера телефона физического лица</d>
+        <d l="en">Identifier of a type of telephone number of a natural person</d>
+    </id>
+    <id name="ID" path="/Employer/Phone/" listId="phone-type">
+        <d l="ru">Идентификатор типа номера телефона юридического лица</d>
+        <d l="en">Identifier of a type of telephone number of a legal person</d>
+    </id>
+    <id name="ID" path="/BODY/Phone/" listId="phone-type">
+        <d l="ru">Идентификатор типа номера телефона</d>
+        <d l="en">Identifier of a type of telephone number</d>
+    </id>
+    <id name="ID" path="/LegalPersonSubject/Phone/" listId="phone-type">
+        <d l="ru">Идентификатор типа номера телефона юридического лица</d>
+        <d l="en">Identifier of a type of telephone number of a legal person</d>
+    </id>
+    <id name="FirstName">
+        <d l="ru">Имя</d>
+        <d l="en">First name</d>
+    </id>
+    <id name="IndividualTaxpayerNumber"><!--  path="/NaturalPersonSubject/" -->
+        <d l="ru">Идентификационный номер налогоплательщика (ИНН)</d>
+        <d l="en">TIN of a natural person</d>
+    </id>
+<!--    <id name="IndividualTaxpayerNumber" path="/Title/">
+        <d l="ru">ИНН юридического лица</d>
+        <d l="en">TIN of a legal person</d>
+    </id>
+    <id name="IndividualTaxpayerNumber" path="/RestructuredTitle/">
+        <d l="ru">ИНН юридического лица</d>
+        <d l="en">TIN of a legal person</d>
+    </id> -->
+    <id name="RegData">
+        <d l="ru">Информация о регистрации индивидуального предпринимателя</d>
+        <d l="en">Information upon registration of an individual entrepreneur</d>
+    </id>
+    <id name="DocDelivInstCode">
+        <d l="ru">Код подразделения, выдавшего документ, удостоверяющий личность физического лица</d>
+        <d l="en">Code of subdivision which had issued identification document of a legal person</d>
+    </id>
+    <id name="ShortName">
+        <d l="ru">Краткое наименование</d>
+        <d l="en">Short title of a legal person</d>
+    </id>
+    <id name="PreviousRequestsCountLimit">
+        <d l="ru">Максимальное количество возвращаемых в ответе запросов по указанному субъекту, сделанных ранее («-1» - не возвращать информацию о предыдущих запросах)</d>
+        <d l="en">Maximum quantity of returned in requests (in answer) upon indicated subject, made earlier («-1» - don't return information upon previous requests)</d>
+    </id>
+    <id name="BirthPlace">
+        <d l="ru">Место рождения</d>
+        <d l="en">Place of birth</d>
+    </id>
+    <id name="Caption" path="/City/">
+        <d l="ru">Название города</d>
+        <d l="en">City name</d>
+    </id>
+    <id name="Caption" path="/Village/">
+        <d l="ru">Название населенного пункта</d>
+        <d l="en">Inhabited locality name</d>
+    </id>
+    <!--<id name="UserDescription">
+        <d l="ru">Название организации Клиента (пользователя)</d>
+        <d l="en">Name of organization of a Client (user)</d>
+    </id>-->
+    <!--<id name="UserPSRN">
+        <d l="ru">ОГРН Клиента (пользователя)</d>
+        <d l="en">PSRN of Client (user)</d>
+        <add l="ru">Если запрос на получение кредитного отчета и при этом Клиент (пользователь) является юридическим лицом, зарегистрированным в РФ, то параметр обязательный</add>
+    </id>
+    <id name="UserRN">
+        <d l="ru">Регистрационный номер Клиента (пользователя)</d>
+        <d l="en">Registration number of Client (user)</d>
+    </id>
+    <id name="UserITN">
+        <d l="ru">ИНН Клиента (пользователя)</d>
+        <d l="en">ITN of Client (user)</d>
+        <add l="ru">Если запрос на получение кредитного отчета и при этом Клиент (пользователь) зарегистрирован на территории РФ, то параметр обязательный</add>
+    </id>
+    <id name="UserTN">
+        <d l="ru">Номер налогоплательщика - Клиента (пользователя)</d>
+        <d l="en"></d>
+    </id>-->
+    
+    <!--<id name="UserNaturalPerson">
+        <d l="ru">Сведения о Клиенте (пользователе) - индивидуальном предпринимателе</d>
+        <d l="en"></d>
+    </id>-->
+    
+    <id name="UserIndividualEntrepreneur">
+        <d l="ru">Сведения о пользователе - индивидуальном предпринимателе</d>
+        <d l="en"></d>
+    </id>
+    
+    <id name="UserLegalEntity">
+        <d l="ru">Сведения о пользователе - юридическом лице</d>
+        <d l="en"></d>
+    </id>
+    
+    <id name="PSRNIP">
+        <d l="ru">ОГРНИП Клиента (пользователя)</d>
+        <d l="en">PSRN of an individual entrepreneur</d>
+    </id>
+    
+    <!--<id name="RequestDate">
+        <d l="ru">Дата запроса</d>
+        <d l="en">Request date</d>
+    </id> -->  
+    
+    <id name="Caption" path="/District/">
+        <d l="ru">Название района</d>
+        <d l="en">Area name</d>
+    </id>
+    <id name="Text" path="/Region/" listId="address-1">
+        <d l="ru">Название региона</d>
+        <d l="en">Region name</d>
+    </id>
+    <id name="Caption" path="/Street/">
+        <d l="ru">Название улицы</d>
+        <d l="en">Street name</d>
+    </id>
+    <id name="DocDelivInstName">
+        <d l="ru">Наименование органа, выдавшего документ, удостоверяющий личность физического лица</d>
+        <d l="en">Name of a body-issuer of an identification document of a natural person</d>
+    </id>
+    <id name="Name" path="/Title/">
+        <d l="ru">Наименование юридического лица</d>
+        <d l="en">Name of a legal person</d>
+    </id>
+    <id name="EngName">
+        <d l="ru">Наименование на иностранном языке</d>
+        <d l="en">Name of a legal person in foreign language</d>
+    </id>
+    <id name="NationalName">
+        <d l="ru">Наименование на национальном языке</d>
+        <d l="en">Name of a legal person in national language</d>
+    </id>
+  <id name="ForeignID">
+    <d l="ru">Регистрационный номер, присвоенный иностранным налоговым органом</d>
+    <d l="en">Legal person ID for non-resident</d>
+  </id>
+    <id name="Village">
+        <d l="ru">Населенный пункт (территориальное деление 4-го уровня)</d>
+        <d l="en">Inhabited locality (territorial division of 4th level)</d>
+    </id>
+    <id name="DocNum">
+        <d l="ru">Номер документа, удостоверяющего личность</d>
+        <d l="en">Number of identification document</d>
+    </id>
+    <id name="HouseNum">
+        <d l="ru">Номер дома</d>
+        <d l="en">House number</d>
+    </id>
+    <id name="FlatNum" path="/NaturalPersonSubject/Address/StreetAddress/">
+        <d l="ru">Номер квартиры</d>
+        <d l="en">Flat number</d>
+    </id>
+    <id name="BuildingNum">
+        <d l="ru">Номер корпуса</d>
+        <d l="en">Building number</d>
+    </id>
+    <id name="FlatNum" path="/Employer/Address/StreetAddress/">
+        <d l="ru">Номер офиса</d>
+        <d l="en">Office number</d>
+    </id>
+    <id name="FlatNum" path="/LegalPersonSubject/Address/StreetAddress/">
+        <d l="ru">Номер офиса</d>
+        <d l="en">Office number</d>
+    </id>
+
+	<id name="FlatNum" path="/BODY/Address/StreetAddress/">
+		<d l="ru">Номер квартиры / офиса</d>
+		<d l="en">Flat / office number</d>
+	</id>
+	
+	<id name="TaxpayerNumber">
+		<d l="ru">Регистрационный номер, присвоенный иностранным налоговым органом</d>
+		<d l="en"></d>
+	</id>
+	<id name="PensionNumber">
+		<d l="ru">Номер страхового свидетельства обязательного пенсионного страхования</d>
+		<d l="en">Number of mandatory pension insurance</d>
+	</id>
+	<id name="Number" path="/NaturalPersonSubject/Phone/">
+		<d l="ru">Номер телефона физического лица</d>
+		<d l="en">Telephone number of a natural person</d>
+	</id>
+	<id name="Number" path="/Employer/Phone/">
+		<d l="ru">Номер телефона юридического лица</d>
+		<d l="en">Telephone number of a legal person</d>
+	</id>
+    <id name="Number" path="/BODY/Phone/">
+        <d l="ru">Номер телефона</d>
+        <d l="en">Telephone number</d>
+    </id>
+    <id name="Number" path="/LegalPersonSubject/Phone/">
+        <d l="ru">Номер телефона юридического лица</d>
+        <d l="en">Telephone number of a legal person</d>
+    </id>
+    <id name="PrimaryStateRegistrationNumber" path="/Title/">
+        <d l="ru">Регистрационный номер, присвоенный уполномоченным органом в РФ (ОГРН)</d>
+        <d l="en">PSRN of a legal person</d>
+    </id>
+    <id name="RegistrationNumber" path="/Title/">
+        <d l="ru">Регистрационный номер, присвоенный иностранным уполномоченным органом</d>
+        <d l="en">Registration number of a legal person</d>
+    </id>
+    <id name="DocTypeText">
+        <d l="ru">Описание типа документа, удостоверяющего личность физического лица</d>
+        <d l="en">Desription of identification document of a natural person</d>
+    </id>
+    <id name="Text" path="/Reason/">
+        <d l="ru">Описание типа кредита из заявки субъекта</d>
+        <d l="en">Description of credit type from request of a subject</d>
+    </id>
+    <id name="BODY">
+        <d l="ru">Основная часть запроса</d>
+        <d l="en">Main body of request</d>
+    </id>
+    <id name="MiddleName">
+        <d l="ru">Отчество</d>
+        <d l="en">Patronymic of a natural person</d>
+    </id>
+    <id name="isOldName">
+        <d l="ru">Признак того, что ФИО для субъекта являются устаревшими (до изменения)</d>
+        <d l="en">These names are not actual, there are old names (before changes)</d>
+    </id>
+    <id name="ActualityDate" path="/Title/">
+        <d l="ru">Дата актуальности старых ФИО (если @isOldName = true)</d>
+        <d l="en">The date on which these old names where actual (if @isOldName = true)</d>
+    </id>
+    <id name="ResponseCapabilities">
+        <d l="ru">Параметры ответа</d>
+        <d l="en">Parameters of an answer</d>
+    </id>
+    <id name="Gender" listId="gender">
+        <d l="ru">Пол заемщика</d>
+        <d l="en">Gender of a borrower</d>
+    </id>
+    <id name="FullName">
+        <d l="ru">Полное наименование</d>
+        <d l="en">Full name of a legal person</d>
+    </id>
+    <id name="getRating3">
+        <d l="ru">Запрос совокупного рейтинга в строковом представлении</d>
+        <d l="en"></d>
+    </id>
+    <id name="District">
+        <d l="ru">Район (территориальное деление 2-го уровня)</d>
+        <d l="en">Area (territorial division of 2nd level)</d>
+    </id>
+    <id name="Region">
+        <d l="ru">Регион (территориальное деление 1-го уровня)</d>
+        <d l="en">Region (territorial division of 1st level)</d>
+    </id>
+    <id name="Title" path="/NaturalPersonSubject/">
+        <d l="ru">Реквизиты физического лица</d>
+        <d l="en">Bank details of a natural person</d>
+    </id>
+    <id name="Title" path="/Employer/">
+        <d l="ru">Реквизиты юридического лица</d>
+        <d l="en">Bank details of a legal person</d>
+    </id>
+    <id name="Title" path="/LegalPersonSubject/">
+        <d l="ru">Реквизиты юридического лица</d>
+        <d l="en">Bank details of a legal person</d>
+    </id>
+    <id name="Reason">
+        <d l="ru">Сведения из заявки, в результате которой был выполнен данный запрос</d>
+        <d l="en">Data from inquiry on the back of which the request was done</d>
+    </id>
+    <id name="NaturalPersonSubject" path="/BODY/">
+        <d l="ru">Сведения о заемщике - физическом лице</d>
+        <d l="en">Data upon the borrower - natural person</d>
+    </id>
+    <id name="NaturalPersonSubject" path="/Consent/">
+        <d l="ru">Сведения о субъекте кредитной истории - физическом лице</d>
+        <d l="en"></d>
+<!--        <add l="ru">Если признак наличия согласия "1", то параметр обязательный</add>-->
+    </id>
+    <id name="LegalPersonSubject" path="/BODY/">
+        <d l="ru">Сведения о заемщике - юридическом лице</d>
+        <d l="en">Data upon the borrower - legal person</d>
+    </id>
+    <id name="LegalPersonSubject" path="/Consent/">
+        <d l="ru">Сведения о субъекте кредитной истории - юридическом лице</d>
+        <d l="en">Data upon the borrower - legal person</d>
+<!--        <add l="ru">Если признак наличия согласия "1", то параметр обязательный</add>-->
+    </id>
+    <id name="IndividualEntrepreneur">
+        <d l="ru">Сведения о регистрации физического лица в качестве индивидуального предпринимателя</d>
+        <d l="en">Data upon registration of a natural person as individual entrepreneur</d>
+    </id>
+    <id name="RestructuredTitle">		<!--path="/BODY/LegalPersonSubject/"-->
+        <d l="ru">Сведения о смене наименования и (или) реорганизации юридического лица</d>
+        <d l="en">Data upon of restructuring (reorganization) of a legal person</d>
+    </id>
+<!--    <id name="RestructuredTitle" path="/Consent/LegalPersonSubject/">
+        <d l="ru">Сведения о смене наименования и (или) реорганизации юридического лица</d>
+        <d l="en">Data upon of restructuring (reorganization) of a legal person</d>
+    </id>-->
+    <id name="Name" path="/RestructuredTitle/">
+        <d l="ru">Сведения о наименовании юридического лица до реорганизации или смены наименования</d>
+        <d l="en"></d>
+    </id>
+    
+    <id name="PrimaryStateRegistrationNumber" path="/RestructuredTitle/">
+        <d l="ru">Регистрационный номер, присвоенный уполномоченным органом в РФ (ОГРН) до реорганизации юридического лица</d>
+        <d l="en"></d>
+    </id>
+    <id name="RegistrationNumber" path="/RestructuredTitle/">
+        <d l="ru">Регистрационный номер, присвоенный иностранным уполномоченным органом до реорганизации юридического лица</d>
+        <d l="en">Registration number of a legal person before reorganization</d>
+    </id>
+    <id name="Employer">
+        <d l="ru">Сведения о юридическом лице - работодателе физического лица</d>
+        <d l="en">Data upon legal person - employer of a natural person</d>
+    </id>
+    <id name="MaritalStatus" listId="marital-status">
+        <d l="ru">Семейное положение</d>
+        <d l="en">Marital status</d>
+    </id>
+    <id name="DocSer">
+        <d l="ru">Серия документа, удостоверяющего личность</d>
+        <d l="en">Series of identification document of a natural person</d>
+    </id>
+    <id name="BuildingSymbol">
+        <d l="ru">Символьное обозначение (номер) строения</d>
+        <d l="en">Character (number) of building</d>
+    </id>
+    <id name="Ext" path="/District/" listId="address-2">
+        <d l="ru">Сокращенное обозначение</d>
+        <d l="en">Short name</d>
+    </id>
+    <id name="Ext" path="/City/" listId="address-3">
+        <d l="ru">Сокращенное обозначение</d>
+        <d l="en">Short name</d>
+    </id>
+    <id name="Ext" path="/Village/" listId="address-4">
+        <d l="ru">Сокращенное обозначение</d>
+        <d l="en">Short name</d>
+    </id>
+    <id name="Ext" path="/Street/" listId="address-5">
+        <d l="ru">Сокращенное обозначение</d>
+        <d l="en">Short name</d>
+    </id>
+    <id name="CustomerClaimCreditLimit">
+        <d l="ru">Сумма заявки на кредит (лимит карты)</d>
+        <d l="en">Amount of loan inquiry (card limit)</d>
+    </id>
+    <id name="Text" path="/NaturalPersonSubject/Address/Caption/">
+        <d l="ru">Текстовое описание типа адреса физического лица</d>
+        <d l="en">Text description of address type of a natural person</d>
+    </id>
+    <id name="Text" path="/Employer/Address/Caption/">
+        <d l="ru">Текстовое описание типа адреса юридического лица</d>
+        <d l="en">Text description of address type of a legal person</d>
+    </id>
+    <id name="Text" path="/BODY/Address/Caption/">
+        <d l="ru">Текстовое описание типа адреса</d>
+        <d l="en">Text description of address type</d>
+    </id>
+    <id name="Text" path="/LegalPersonSubject/Address/Caption/">
+        <d l="ru">Текстовое описание типа адреса юридического лица</d>
+        <d l="en">Text description of address type of a legal person</d>
+    </id>
+    <id name="Text" path="/NaturalPersonSubject/Phone/">
+        <d l="ru">Текстовое описание типа номера телефона физического лица</d>
+        <d l="en">Text description of telephone number of a natural person</d>
+    </id>
+    <id name="Text" path="/Employer/Phone/">
+        <d l="ru">Текстовое описание типа номера телефона юридического лица</d>
+        <d l="en">Text description of telephone number of a legal person</d>
+    </id>
+    <id name="Text" path="/LegalPersonSubject/Phone/">
+        <d l="ru">Текстовое описание типа номера телефона юридического лица</d>
+        <d l="en">Text description of telephone number of a legal person</d>
+    </id>
+    <id name="Text" path="/BODY/Phone/">
+        <d l="ru">Текстовое описание типа номера телефона</d>
+        <d l="en">Text description of telephone number</d>
+    </id>
+    <id name="Phone" path="/NaturalPersonSubject/">
+        <d l="ru">Телефон физического лица</d>
+        <d l="en">Telephone number of a natural person</d>
+    </id>
+    <id name="Phone" path="/Employer/">
+        <d l="ru">Телефон юридического лица</d>
+        <d l="en">Telephone number of a legal person</d>
+    </id>
+    <id name="Phone" path="/LegalPersonSubject/">
+        <d l="ru">Телефон юридического лица</d>
+        <d l="en">Telephone number of a legal person</d>
+    </id>
+    <id name="Phone" path="/BODY/">
+        <d l="ru">Телефон для запроса</d>
+        <d l="en">Request telephone number</d>
+    </id>
+    <id name="Caption" path="/NaturalPersonSubject/Address/">
+        <d l="ru">Тип адреса физического лица</d>
+        <d l="en">Type of address of a natural person</d>
+    </id>
+    <id name="Caption" path="/Employer/Address/">
+        <d l="ru">Тип адреса юридического лица</d>
+        <d l="en">Type of address of a legal person</d>
+    </id>
+    <id name="Caption" path="/LegalPersonSubject/Address/">
+        <d l="ru">Тип адреса юридического лица</d>
+        <d l="en">Type of address of a legal person</d>
+    </id>
+    <id name="Caption" path="/BODY/Address/">
+        <d l="ru">Тип адреса</d>
+        <d l="en">Type of address of a natural person</d>
+    </id>
+    <id name="DocTypeID" listId="document">
+        <d l="ru">Тип документа, удостоверяющего личность</d>
+        <d l="en">Type of identification document of a natural person</d>
+    </id>
+    <id name="Street">
+        <d l="ru">Улица (территориальное деление 5-го уровня)</d>
+        <d l="en">Street (territorial division of a 5th level)</d>
+    </id>
+    <id name="LastName">
+        <d l="ru">Фамилия</d>
+        <d l="en">Surname of a natural person</d>
+    </id>
+    <id name="FirmName">
+        <d l="ru">Фирменное наименование</d>
+        <d l="en">Firm name of a legal person</d>
+    </id>
+    <id name="CurrencyID">
+        <d l="ru">Цифровой код валюты</d>
+        <d l="en">Currency code number</d>
+    </id>
+    <id name="www">
+        <d l="ru">Электронный адрес</d>
+        <d l="en">E-mail</d>
+    </id>
+
+	<id name="MontlyPaymentAmount" path="/Reason/">
+		<d l="ru">Сумма ежемесячного платежа по кредиту, по которому делается заявка (в валюте кредитного договора)</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="SalesChannel" path="/Reason/">
+		<d l="ru">Канал продаж. Содержит информацию о канале продажи кредитного договора</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="type" path="/Reason/SalesChannel/" listId="sales-channel">
+		<d l="ru">Цифровой код канала продаж</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="ApplicationType" path="/Reason/">
+		<d l="ru">Тип кредитной заявки</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="type" path="/Reason/ApplicationType/" listId="application-type">
+		<d l="ru">Код типа кредитной заявки</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="ApplicationOrigin" path="/Reason/">
+		<d l="ru">Инициатор кредитной заявки</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="type" path="/Reason/ApplicationOrigin/" listId="application-origin">
+		<d l="ru">Код инициатора кредитной заявки</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="ApplicationCollateral" path="/Reason/">
+		<d l="ru">Обеспечение по заявке заемщика</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="Income" path="/ApplicationCollateral/">
+		<d l="ru">Информация о доходе заемщика</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="Amount" path="/Income/">
+		<d l="ru">Сумма дохода заемщика за период</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="Period" path="/Income/">
+		<d l="ru">Период оценки дохода заемщика</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="type" path="/Income/Period/" listId="income-period">
+		<d l="ru">Цифровой код периода оценки дохода</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="ConfirmationDocument" path="/Income/">
+		<d l="ru">Документ, подтверждающий доход заемщика</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="type" path="/Income/ConfirmationDocument/" listId="income-confirm-doc">
+		<d l="ru">Код документа для подтверждения дохода</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="Property" path="/ApplicationCollateral/">
+		<d l="ru">Информация о собственности заемщика</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="Car" path="/Property/">
+		<d l="ru">Автомобиль в собственности у заемщика</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="BrandAndModel" path="/Property/Car/">
+		<d l="ru">Марка и модель автотранспортного средства</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="CreationYear" path="/Property/Car/">
+		<d l="ru">Год выпуска автотранспортного средства</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="VIN" path="/Property/Car/">
+		<d l="ru">VIN автотранспортного средства (идентификационный номер)</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="RegistrationNumber" path="/Property/Car/">
+		<d l="ru">Государственный регистрационный номер автотранспортного средства</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="ConfirmationDocument" path="/Property/Car/">
+		<d l="ru">Документ, подтверждающий наличие автомобиля у заемщика</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="type" path="/Property/Car/ConfirmationDocument/" listId="car-property-confirm-doc">
+		<d l="ru">Код типа подтверждения наличия автомобиля у заемщика</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="Realty" path="/Property/">
+		<d l="ru">Недвижимость в собственности у заемщика</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="type" path="/Realty/" listId="realty-type">
+		<d l="ru">Код типа недвижимости в собственности</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="description" path="/Realty/" listId="realty-type">
+		<d l="ru">Описание типа недвижимости в собственности</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="ConfirmationDocument" path="/Realty/">
+		<d l="ru">Документ, подтверждающий владение недвижимостью</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="type" path="/Realty/ConfirmationDocument/" listId="realty-property-confirm-doc">
+		<d l="ru">Код типа подтверждения владения недвижимостью</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="WorkExperience">
+		<d l="ru">Стаж работы на последнем месте</d>
+		<d l="en">Work experience, last employment</d>
+	</id>
+	
+	<id name="NumberOfYears">
+		<d l="ru">Количество лет</d>
+		<d l="en">Number Of Years</d>
+	</id>
+	
+	<id name="Education" path="/NaturalPersonSubject/" listId="education-type">
+		<d l="ru">Образование</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="Children" path="/NaturalPersonSubject/" listId="сhildren-count">
+		<d l="ru">Сведения о количестве детей</d>
+		<d l="en"></d>
+	</id>
+  
+    <id name="isOldDocument" path="/IdentificationDocument/">
+        <d l="ru">Документ заменен более новым (использовался ранее и уже недействителен на момент предоставления сведений)</d>
+        <d l="en"></d>
+    </id>
+
+	<id name="isOldDocument" path="/Document/">
+		<d l="ru">Документ заменен более новым (использовался ранее и уже недействителен на момент предоставления сведений)</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="PSRN" path="/IndividualEntrepreneur/">
+        <d l="ru">ОГРНИП</d>
+        <d l="en">PSRN of an individual entrepreneur</d>
+    </id>
+  
+    <id name="RegDate" path="/IndividualEntrepreneur/">
+        <d l="ru">Дата выдачи свидетельства о регистрации индивидуального предпринимателя</d>
+        <d l="en"></d>
+    </id>
+  
+    <id name="UseDuration" path="/Address/" listId="address-use-duration">
+        <d l="ru">Время регистрации по указаному адресу</d>
+        <d l="en"></d>
+    </id>
+
+	<id name="ConfirmationType" path="/Phone/" listId="phone-confirm-type">
+		<d l="ru">Код признака подтверждения номера телефона. Показывает, каким способом был подтвержден номер телефона при оформлении заявки на кредит</d>
+		<d l="en"></d>
+	</id>
+  
+    <id name="PersonalInternetPage" path="/NaturalPersonSubject/">
+        <d l="ru">Индивидуальная страница в интернете (или станица, выделеннная в соцсети)</d>
+        <d l="en"></d>
+    </id>
+
+	<id name="address" path="/PersonalInternetPage/">
+		<d l="ru">URL-адрес страницы</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="EMail" path="/NaturalPersonSubject/">
+		<d l="ru">Электронная почта</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="address" path="/EMail/">
+		<d l="ru">Адрес электронной почты</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="version" path="REQUEST/">
+		<d l="ru">Версия формата (платформы) запроса и ответа (необходимо использовать значение «<b>08.01</b>»)</d>
+		<d l="en"></d>
+	</id>
+  
+    <id name="getScoringParameters" path="/ResponseCapabilities/">
+        <d l="ru">Запрос скоринговых параметров</d>
+        <d l="en"></d>
+    </id>
+  
+    <id name="buildScoring" path="/ResponseCapabilities/" listId="build-scoring">
+        <d l="ru">Запрос pd-скоринга</d>
+        <d l="en"></d>
+    </id>
+
+	<id name="getIdentification" path="/ResponseCapabilities/" listId="get-identification">
+		<d l="ru">Запрос сервиса идентификации субъекта</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="getOldReport" path="/ResponseCapabilities/">
+		<d l="ru">Признак запроса кредитного отчета в формате "06.01" до вступления в силу Указания ЦБ № 6551-У</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="getReportWithAmp" path="/ResponseCapabilities/">
+		<d l="ru">Запрос кредитного отчета, содержащего сведения о среднемесячных платежах</d>
+		<d l="en"></d>
+	</id>
+  
+    <id name="getReportFormat" path="/ResponseCapabilities/" listId="ReportFormat">
+        <d l="ru">Формат запрашиваемого кредитного отчета</d>
+        <d l="en"></d>
+    </id>
+
+<!--  <id name="UserType" path="/UserID/" listId="user-type">
+    <d l="ru">Тип организации</d>
+    <d l="en"></d>
+  </id>-->
+
+	<id name="RequestPurpose" path="/RequestAttributes/">
+		<d l="ru">Цель запроса</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="type" path="/RequestPurpose/" listId="RequestPurpose">
+		<d l="ru">Код цели запроса</d>
+		<d l="en"></d>
+		<add l="ru">Если код цели запроса "99", то конкретные сведения об иной цели запроса указываются в параметре "RequestPurpose"</add>
+	</id>
+	
+	<id name="Consent" path="/RequestAttributes/">
+		<d l="ru">Информация о согласии субъекта кредитной истории</d>
+		<d l="en"></d>
+	</id>
+
+<!--  <id name="type" path="/Consent/" listId="consent">
+    <d l="ru">Признак наличия согласия</d>
+    <d l="en"></d>
+  </id>-->
+  
+	<id name="Purpose" listId="RequestPurpose">
+		<d l="ru">Цель (цели) выдачи согласия</d>
+		<d l="en"></d>
+<!--    <add l="ru">Если признак наличия согласия "1", то параметр обязательный</add>-->
+	</id>
+  
+	<id name="OtherPurposeAsText">
+		<d l="ru">Иная цель (цели) выдачи согласия</d>
+		<d l="en"></d>
+		<add l="ru">Если код цели выдачи согласия "99", то параметр обязательный</add>
+	</id>
+	
+	<id name="IssueDate" path="/Consent/">
+		<d l="ru">Дата выдачи согласия</d>
+		<d l="en">Start date of the consent</d>
+<!--    <add l="ru">Если признак наличия согласия "1", то параметр обязательный</add>
+    <add l="en">Is required in the case of consent</add>-->
+	</id>
+  
+	<id name="DateOfContract">
+		<d l="ru">Дата заключения договора</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="ReasonForConsentTransfer" listId="ReasonForConsentTransfer">
+		<d l="ru">Основание передачи согласия</d>
+		<d l="en"></d>
+		<!-- <add l="ru">Если признак наличия согласия "1", то параметр обязательный</add> -->
+	</id>
+	
+	<id name="ConsentExpiration" listId="ConsentExpiration">
+		<d l="ru">Срок действия согласия</d>
+		<d l="en"></d>
+<!--    <add l="ru">Если признак наличия согласия "1", то параметр обязательный</add>-->
+	</id>
+  
+	<id name="ConsentEForm">
+		<d l="ru">Признак получения согласия субъекта в электронной форме</d>
+		<d l="en"></d>
+<!--    <add l="ru">Если признак наличия согласия "1", то параметр обязательный</add>-->
+	</id>
+  
+	<id name="HashCode">
+		<d l="ru">Хэш-код согласия субъекта, полученный пользователем кредитной истории</d>
+		<d l="en"></d>
+		<add l="ru">Если согласие субъекта кредитной истории получено в электронной форме, то параметр обязательный</add>
+	</id>
+	
+	<id name="ExpiryDate" path="/Consent/">
+		<d l="ru">Дата окончания действия согласия</d>
+		<d l="en">End date of the consent</d>
+	</id>
+	
+	<id name="noPensionNumber" path="/Consent/">
+		<d l="ru">Субъект запроса относится к категории лиц, у которых нет СНИЛС</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="Pdf" path="/Consent/">
+		<d l="ru">Заявление в виде PDF, кодированное в формате base64, субъекта кредитной истории (на получение кредитного отчета)</d>
+		<d l="en">Application of the subject of credit history for getting credit report as Pdf-base64</d>
+	</id>
+	
+	<id name="RequestorResponsibility">
+		<d l="ru">Запрашивающий ознакомлен с административной ответственностью, устанавливаемой статьями 5.53 и 14.29 КоАП</d>
+		<d l="en">Requestor is aware about his responsibility described in chapters 5.53 and 14.29 CoAO</d>
+	</id>
+
+ <!-- <id name="RequestorName">
+    <d l="ru">Наименование пользователя кредитной истории, получившего согласие субъекта кредитной истории</d>
+    <d l="en">Name of a credit history's user who received consent of a subject of credit history</d>
+    <add l="ru">Является обязательным в случае если наименование пользователя кредитной истории, получившего согласие, отличается от пользователя, выполняющего запрос</add>
+    <add l="en">Is required in the case if the name of the user's credit history, to obtain the consent differs from the user making the request</add>
+  </id>-->
+  
+	<id name="Name" path="/Consent/NaturalPersonSubject/">
+		<d l="ru">Сведения об имени физического лица</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="Name" path="/Consent/LegalPersonSubject/">
+		<d l="ru">Сведения о наименовании юридического лица</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="PhoneNumber" path="/Consent/LegalPersonSubject/">
+		<d l="ru">Номер телефона</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="PrimaryStateRegistrationNumber" path="/Consent/LegalPersonSubject/">
+		<d l="ru">Регистрационный номер, присвоенный уполномоченным органом в РФ (ОГРН)</d>
+		<d l="en"></d>
+	</id>
+	<id name="PrimaryStateRegistrationNumber" path="/Consent/UserIndividualEntrepreneur/">
+		<d l="ru">Регистрационный номер, присвоенный уполномоченным органом в РФ (ОГРН)</d>
+		<d l="en"></d>
+	</id>
+	<id name="PrimaryStateRegistrationNumber" path="/Consent/UserLegalEntity/">
+		<d l="ru">Регистрационный номер, присвоенный уполномоченным органом в РФ (ОГРН)</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="RegistrationNumber" path="/Consent/LegalPersonSubject/">
+		<d l="ru">Регистрационный номер, присвоенный иностранным уполномоченным органом</d>
+		<d l="en"></d>
+	</id>
+	<id name="RegistrationNumber" path="/Consent/UserIndividualEntrepreneur/">
+		<d l="ru">Регистрационный номер, присвоенный иностранным уполномоченным органом</d>
+		<d l="en"></d>
+	</id>
+	<id name="RegistrationNumber" path="/Consent/UserLegalEntity/">
+		<d l="ru">Регистрационный номер, присвоенный иностранным уполномоченным органом</d>
+		<d l="en"></d>
+	</id>
+
+    <id name="BailiffsServiceScores">
+        <d l="ru">Запрос сервиса скоринга ФССП</d>
+        <d l="en">Request to FSSP scoring</d>
+    </id>
+    <id name="Score">
+        <d l="ru">Тип скоринга</d>
+        <d l="en">Scoring type</d>
+    </id>
+    <id name="Id" path="/Score/">
+        <d l="ru">Уникальный идентификатор версии скоринга</d>
+        <d l="en">Unique identificator of scoring's version</d>
+    </id>
+	
+	<id name="getAmpFromAllQcb" listId="getAmpWay">
+		<d l="ru">Запрос сведений о среднемесячных платежах от всех КБКИ (в режиме одного окна)</d>
+		<d l="en"></d>
+	</id>
+	
+	<id name="Receipt">
+		<d l="ru">Квитанция для запроса</d>
+	</id>
+	
+	<id name="AmpReceiptId">
+		<d l="ru">Идентификатор ответа, содержащийся в квитанции</d>
+	</id>
+	
+	<id name="innChecked">
+		<d l="ru">Признак проверки ИНН в ФНС</d>
+		<add l="ru">Если указан ИНН, то параметр обязательный</add>
+	</id>
+    
+  
+  
+  
+
+    <!--Справочники-->
+    
+    <list id="1" name="report-detalization">
+        <d l="ru">Степень детализации кредитного отчета</d><d l="en">Level of report detail</d>
+        <h><c centered="true"><d l="ru">Идентификатор<br/>(CreditReportDetalization)</d><d l="en">Identifier<br/>(CreditReportDetalization)</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+        <r><c><d>0</d></c><c><d l="ru">Кредитный отчет, содержащий титульную, основную и информационную часть кредитной истории</d><d l="en">Credit report for a user containing the title, the main and the informational parts of a credit history</d></c></r>
+        <r><c><d>1</d></c><c><d l="ru">Кредитный отчет, содержащий титульную и основную часть кредитной истории</d><d l="en">Credit report that contains only the title and the main parts of a credit history</d></c></r>
+        <r><c><d>2</d></c><c><d l="ru">Кредитный отчет, содержащий титульную и информационную часть кредитной истории</d><d l="en">Credit report that contains only the title and the informational parts of a credit history</d></c></r>
+        <r><c><d>3</d></c><c><d l="ru">Не запрашивать кредитный отчет - значение может быть использовано, например, для получения только рейтингов</d><d l="en">Empty credit report - value can be used for rating obtainment</d></c></r>
+        
+        <!--<r><c><d>-1</d></c><c><d l="ru">Кредитный отчёт для субъекта</d><d l="en">Credit report for subject</d></c></r>
+        <r><c><d>-10</d></c><c><d l="ru">Кредитный отчёт для источника</d></c></r>
+        <r><c><d>-100</d></c><c><d l="ru">Кредитный отчёт для субъекта через пользователя с формированием аккаунта для субъекта в личном кабинете Бюро</d><d l="en">Сredit report for subject by user</d></c></r>
+        <r><c><d>-101</d></c><c><d l="ru">Проверка наличия кредитной истории</d><d l="en"></d></c></r>
+        <r><c><d>-102</d></c><c><d l="ru">Направление кредитной организацией запроса от имени субъекта с целью получения кредитного отчета. Отчет в ответе не предоставляется, но формируется в личном кабинете физического лица (https://lk.rs-cb.ru) при условии, что субъект кредитной истории получил менее двух бесплатных отчетов за последний год</d><d l="en">Request from credit organization from behalf of natural person. Response doesn't contain credit report, but it is formed at https://lk.rs-cb.ru.</d></c></r>
+        <r><c><d>-500</d></c><c><d l="ru">Кредитный отчёт для пользователя в формате pdf</d></c></r>
+        <r><c><d>-1000</d></c><c><d l="ru">Кредитный отчёт для финансового управляющего</d><d l="en">Сredit report for financial manager</d></c></r>
+        <r><c><d>-1001</d></c><c><d l="ru">Проверка наличия кредитной истории (для финансового управляющего)</d><d l="en">Check for credit report presence (for financial manager)</d></c>      </r>
+        <r><c><d>-10001</d></c><c><d l="ru">Кредитный отчёт для госорганов через пользователя с титульной, основной, информационной, закрытой частями</d><d l="en">Credit report for state organizations by user with title, main, informational, additional parts</d></c></r>
+        <r><c><d>-10002</d></c><c><d l="ru">Кредитный отчёт для госорганов через пользователя с титульной, основной, информационной частями</d><d l="en">Credit report for state organizations by user with title, main, informational parts</d></c></r>
+        <r><c><d>-10003</d></c><c><d l="ru">Кредитный отчёт для госорганов через пользователя с титульной, основной, закрытой частями</d><d l="en">Credit report for state organizations by user with title, main, additional parts</d></c></r>
+        <r><c><d>-10004</d></c><c><d l="ru">Кредитный отчёт для госорганов через пользователя с титульной, основной частями</d><d l="en">Credit report for state organizations by user with title, main parts</d></c></r>
+        <r><c><d>-10005</d></c><c><d l="ru">Кредитный отчёт для госорганов через пользователя только с закрытой частью</d><d l="en">Credit report for state organizations by user with additional part only</d></c></r>
+        <r><c><d>-10006</d></c><c><d l="ru">Кредитный отчёт для госорганов через пользователя с титульной, закрытой частью</d><d l="en">Credit report for state organizations by user with title, additional part</d></c></r>-->
+        <r><c><d>4</d></c><c><d l="ru">Кредитный отчёт, содержащий титульную, основную, информационную и закрытую часть кредитной истории</d><d l="en"></d></c></r>
+        <r><c><d>5</d></c><c><d l="ru">Кредитный отчёт, содержащий титульную, основную и закрытую часть кредитной истории</d><d l="en"></d></c></r>
+        <r><c><d>6</d></c><c><d l="ru">Кредитный отчёт, содержащий только закрытую часть кредитной истории</d><d l="en"></d></c></r>
+        <r><c><d>7</d></c><c><d l="ru">Кредитный отчёт, содержащий титульную и закрытую часть кредитной истории</d><d l="en"></d></c></r>
+        <!--<r><c><d>8</d></c><c><d l="ru">Проверка наличия кредитной истории</d><d l="en"></d></c></r>-->
+    </list>
+  
+    <!--<list id="2" name="currency">
+        <d l="ru">Названия, обозначения и идентификаторы мировых валют</d>
+        <d l="en">Titles, signs and codes of world currencies</d>
+        <h><c centered="true"><d l="ru">Код</d><d l="en">Code</d></c><c centered="true"><d l="ru">Обозначение (ISO)</d><d l="en">Sign (ISO)</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+		<r><c><d l="ru">20</d><d l="en">20</d></c><c><d l="ru">ADP</d><d l="en">ADP</d></c><c><d l="ru">Андорская песета</d><d l="en">Andorran peseta</d></c> </r>
+        <r><c><d l="ru">784</d><d l="en">784</d></c><c><d l="ru">AED</d><d l="en">AED</d></c><c><d l="ru">Дирхам (ОАЭ)</d><d l="en">Dirham (UAE)</d></c></r>
+        <r><c><d l="ru">4</d><d l="en">4</d></c><c><d l="ru">AFA</d><d l="en">AFA</d></c><c><d l="ru">Афгани</d><d l="en">Afgani</d></c></r>
+        <r><c><d l="ru">8</d><d l="en">8</d></c><c><d l="ru">ALL</d><d l="en">ALL</d></c><c><d l="ru">Лек</d><d l="en">Lek</d></c></r>
+        <r><c><d l="ru">51</d><d l="en">51</d></c><c><d l="ru">AMD</d><d l="en">AMD</d></c><c><d l="ru">Армянский драм</d><d l="en">Armenian dram</d></c></r>
+        <r><c><d l="ru">532</d><d l="en">532</d></c><c><d l="ru">ANG</d><d l="en">ANG</d></c><c><d l="ru">Нидерландский антильский гульден</d><d l="en">Netherlands Antillean guilder</d></c></r>
+        <r><c><d l="ru">973</d><d l="en">973</d></c><c><d l="ru">AOA</d><d l="en">AOA</d></c><c><d l="ru">Кванза</d><d l="en">Kwanza</d></c></r>
+        <r><c><d l="ru">32</d><d l="en">32</d></c><c><d l="ru">ARS</d><d l="en">ARS</d></c><c><d l="ru">Аргентинское песо</d><d l="en">Argentine peso</d></c></r>
+        <r><c><d l="ru">36</d><d l="en">36</d></c><c><d l="ru">AUD</d><d l="en">AUD</d></c><c><d l="ru">Австралийский доллар</d><d l="en">Australian dollar</d></c></r>
+        <r><c><d l="ru">533</d><d l="en">533</d></c><c><d l="ru">AWG</d><d l="en">AWG</d></c><c><d l="ru">Арубанский флорин</d><d l="en">Aruban florin</d></c></r>
+        <r><c><d l="ru">31</d><d l="en">31</d></c><c><d l="ru">AZM</d><d l="en">AZM</d></c><c><d l="ru">Азербайджанский манат</d><d l="en">Azerbaijan manat</d></c></r>
+        <r><c><d l="ru">52</d><d l="en">52</d></c><c><d l="ru">BBD</d><d l="en">BBD</d></c><c><d l="ru">Барбадосский доллар</d><d l="en">Barbadian dollar</d></c></r>
+        <r><c><d l="ru">50</d><d l="en">50</d></c><c><d l="ru">BDT</d><d l="en">BDT</d></c><c><d l="ru">Така</d><d l="en">Taka</d></c></r>
+        <r><c><d l="ru">100</d><d l="en">100</d></c><c><d l="ru">BGL</d><d l="en">BGL</d></c><c><d l="ru">Лев</d><d l="en">Lev</d></c></r>
+        <r><c><d l="ru">975</d><d l="en">975</d></c><c><d l="ru">BGN</d><d l="en">BGN</d></c><c><d l="ru">Болгарский лев</d><d l="en">Bulgarian lev</d></c></r>
+        <r><c><d l="ru">48</d><d l="en">48</d></c><c><d l="ru">BHD</d><d l="en">BHD</d></c><c><d l="ru">Бахрейнский динар</d><d l="en">Bahraini Dinar</d></c></r>
+        <r><c><d l="ru">108</d><d l="en">108</d></c><c><d l="ru">BIF</d><d l="en">BIF</d></c><c><d l="ru">Бурундийский франк</d><d l="en">Burundi Frank</d></c></r>
+        <r><c><d l="ru">60</d> <d l="en">60</d></c><c><d l="ru">BMD</d><d l="en">BMD</d></c><c><d l="ru">Бермудский доллар</d><d l="en">Bermudian dollar</d></c></r>
+        <r><c><d l="ru">96</d> <d l="en">96</d></c><c><d l="ru">BND</d><d l="en">BND</d></c><c><d l="ru">Брунейский доллар</d><d l="en">Brunei dollar</d></c></r>
+        <r><c><d l="ru">68</d> <d l="en">68</d></c><c><d l="ru">BOB</d><d l="en">BOB</d></c><c><d l="ru">Боливиано</d><d l="en">Boliviano</d></c></r>
+        <r><c><d l="ru">986</d> <d l="en">986</d></c><c><d l="ru">BRL</d><d l="en">BRL</d></c><c><d l="ru">Бразильский реал</d><d l="en">Brazil real</d></c></r>
+        <r><c><d l="ru">44</d> <d l="en">44</d></c><c><d l="ru">BSD</d><d l="en">BSD</d></c><c><d l="ru">Багамский доллар</d><d l="en">Brunei dollar</d></c></r>
+        <r><c><d l="ru">64</d> <d l="en">64</d></c><c><d l="ru">BTN</d><d l="en">BTN</d></c><c><d l="ru">Нгултрум</d><d l="en">Ngultrum</d></c></r>
+        <r><c><d l="ru">72</d> <d l="en">72</d></c><c><d l="ru">BWP</d><d l="en">BWP</d></c><c><d l="ru">Пула</d><d l="en">Pula</d></c></r>
+        <r><c><d l="ru">974</d> <d l="en">974</d></c><c><d l="ru">BYR</d><d l="en">BYR</d></c><c><d l="ru">Белорусский рубль (устар.)</d><d l="en">Belarussian ruble (old ver.)</d></c></r>
+		<r><c><d l="ru">933</d><d l="en">933</d></c><c><d l="ru">BYN</d><d l="en">BYN</d></c><c><d l="ru">Белорусский рубль</d><d l="en">Belarussian ruble</d></c></r>
+        <r><c><d l="ru">84</d><d l="en">84</d></c><c><d l="ru">BZD</d><d l="en">BZD</d></c><c><d l="ru">Белизский доллар</d><d l="en">Belize dollar</d></c></r>
+        <r><c><d l="ru">124</d><d l="en">124</d></c><c><d l="ru">CAD</d><d l="en">CAD</d></c><c><d l="ru">Канадский доллар</d><d l="en">Canadian dollar</d></c></r>
+        <r><c><d l="ru">976</d><d l="en">976</d></c><c><d l="ru">CDF</d><d l="en">CDF</d></c><c><d l="ru">Конголезский франк</d><d l="en">Congolese franc</d></c></r>
+        <r><c><d l="ru">756</d><d l="en">756</d></c><c><d l="ru">CHF</d><d l="en">CHF</d></c><c><d l="ru">Швейцарский франк</d><d l="en">Swiss franc</d></c></r>
+        <r><c><d l="ru">152</d><d l="en">152</d></c><c><d l="ru">CLP</d><d l="en">CLP</d></c><c><d l="ru">Чилийское песо</d><d l="en">Chilean peso</d></c></r>
+        <r><c><d l="ru">156</d><d l="en">156</d></c><c><d l="ru">CNY</d><d l="en">CNY</d></c><c><d l="ru">Юань Ренминби</d><d l="en">Chinese yuan</d></c></r>
+        <r><c><d l="ru">170</d><d l="en">170</d></c><c><d l="ru">COP</d><d l="en">COP</d></c><c><d l="ru">Колумбийское песо</d><d l="en">Colombian peso</d></c></r>
+        <r><c><d l="ru">188</d><d l="en">188</d></c><c><d l="ru">CRC</d><d l="en">CRC</d></c><c><d l="ru">Костариканский колон</d><d l="en">Costa Rican colon</d></c></r>
+        <r><c><d l="ru">192</d><d l="en">192</d></c><c><d l="ru">CUP</d><d l="en">CUP</d></c><c><d l="ru">Кубинское песо</d><d l="en">Cuban peso</d></c></r>
+        <r><c><d l="ru">132</d><d l="en">132</d></c><c><d l="ru">CVE</d><d l="en">CVE</d></c><c><d l="ru">Эскудо Кабо-Верде</d><d l="en">Cape Verdean escudo</d></c></r>        <r><c><d l="ru">196</d><d l="en">196</d></c><c><d l="ru">CYP</d><d l="en">CYP</d></c><c><d l="ru">Кипрский фунт</d><d l="en">Cypriot pound</d></c></r>
+        <r><c><d l="ru">203</d><d l="en">203</d></c><c><d l="ru">CZK</d><d l="en">CZK</d></c><c><d l="ru">Чешская крона</d><d l="en">Czech koruna</d></c></r>
+        <r><c><d l="ru">262</d><d l="en">262</d></c><c><d l="ru">DJF</d><d l="en">DJF</d></c><c><d l="ru">Франк Джибути</d><d l="en">Djobouti franc</d></c></r>
+        <r><c><d l="ru">208</d><d l="en">208</d></c><c><d l="ru">DKK</d><d l="en">DKK</d></c><c><d l="ru">Датская крона</d><d l="en">Danush krone</d></c></r>
+        <r><c><d l="ru">214</d><d l="en">214</d></c><c><d l="ru">DOP</d><d l="en">DOP</d></c><c><d l="ru">Доминиканское песо</d><d l="en">Dominican peso</d></c></r>
+        <r><c><d l="ru">12</d> <d l="en">12</d></c><c><d l="ru">DZD</d><d l="en">DZD</d></c><c><d l="ru">Алжирский динар</d><d l="en">Algerian dinar</d></c></r>
+        <r><c><d l="ru">818</d><d l="en">818</d></c><c><d l="ru">EGP</d><d l="en">EGP</d></c><c><d l="ru">Египетский фунт</d><d l="en">Egyptian pound</d></c></r>
+        <r><c><d l="ru">232</d><d l="en">232</d></c><c><d l="ru">ERN</d><d l="en">ERN</d></c><c><d l="ru">Накфа</d><d l="en">Nakfa</d></c></r>
+        <r><c><d l="ru">978</d><d l="en">978</d></c><c><d l="ru">EUR</d><d l="en">EUR</d></c><c><d l="ru">Евро</d><d l="en">Euro</d></c></r>
+        <r><c><d l="ru">242</d><d l="en">242</d></c><c><d l="ru">FJD</d><d l="en">FJD</d></c><c><d l="ru">Доллар Фиджи</d><d l="en">Fijian dollar</d></c></r>
+        <r><c><d l="ru">238</d><d l="en">238</d></c><c><d l="ru">FKP</d><d l="en">FKP</d></c><c><d l="ru">Фунт Фолклендских островов</d><d l="en">Falkland Islands pound</d></c></r>
+        <r><c><d l="ru">826</d><d l="en">826</d></c><c><d l="ru">GBP</d><d l="en">GBP</d></c><c><d l="ru">Фунт стерлингов</d><d l="en">British pound sterling</d></c></r>
+        <r><c><d l="ru">288</d><d l="en">288</d></c><c><d l="ru">GHC</d><d l="en">GHC</d></c><c><d l="ru">Седи</d><d l="en">Cedi</d></c></r>
+        <r><c><d l="ru">292</d><d l="en">292</d></c><c><d l="ru">GIP</d><d l="en">GIP</d></c><c><d l="ru">Гибралтарский фунт</d><d l="en">Gibraltar pound</d></c></r>
+        <r><c><d l="ru">270</d><d l="en">270</d></c><c><d l="ru">GMD</d><d l="en">GMD</d></c><c><d l="ru">Даласи</d><d l="en">Dalasi</d></c></r>
+        <r><c><d l="ru">324</d><d l="en">324</d></c><c><d l="ru">GNF</d><d l="en">GNF</d></c><c><d l="ru">Гвинейский франк</d><d l="en">Guinea franc</d></c></r>
+        <r><c><d l="ru">320</d><d l="en">320</d></c><c><d l="ru">GTQ</d><d l="en">GTQ</d></c><c><d l="ru">Кетсаль</d><d l="en">Quetzal</d></c></r>
+        <r><c><d l="ru">624</d><d l="en">624</d></c><c><d l="ru">GWP</d><d l="en">GWP</d></c><c><d l="ru">Песо Гвинеи-Бисау</d><d l="en">Guinea-Bissau peso</d></c></r>
+        <r><c><d l="ru">328</d><d l="en">328</d></c><c><d l="ru">GYD</d><d l="en">GYD</d></c><c><d l="ru">Гайанский доллар</d><d l="en">Guyanese dollar</d></c></r>
+        <r><c><d l="ru">344</d><d l="en">344</d></c><c><d l="ru">HKD</d><d l="en">HKD</d></c><c><d l="ru">Гонконгский доллар</d><d l="en">Hong Kong dollar</d></c></r>
+        <r><c><d l="ru">340</d><d l="en">340</d></c><c><d l="ru">HNL</d><d l="en">HNL</d></c><c><d l="ru">Лемпира</d><d l="en">Lempira</d></c></r>
+        <r><c><d l="ru">191</d><d l="en">191</d></c><c><d l="ru">HRK</d><d l="en">HRK</d></c><c><d l="ru">Куна</d><d l="en">Kuna</d></c></r>
+        <r><c><d l="ru">332</d><d l="en">332</d></c><c><d l="ru">HTG</d><d l="en">HTG</d></c><c><d l="ru">Гурд</d><d l="en">Gourde</d></c></r>
+        <r><c><d l="ru">348</d><d l="en">348</d></c><c><d l="ru">HUF</d><d l="en">HUF</d></c><c><d l="ru">Форинт</d><d l="en">Forint</d></c></r>
+        <r><c><d l="ru">360</d><d l="en">360</d></c><c><d l="ru">IDR</d><d l="en">IDR</d></c><c><d l="ru">Рупия</d><d l="en">Rupee</d></c></r>
+        <r><c><d l="ru">376</d><d l="en">376</d></c><c><d l="ru">ILS</d><d l="en">ILS</d></c><c><d l="ru">Новый израильский шекель</d><d l="en">Izraeli shekel</d></c></r>
+        <r><c><d l="ru">356</d><d l="en">356</d></c><c><d l="ru">INR</d><d l="en">INR</d></c><c><d l="ru">Индийская рупия</d><d l="en">Indian rupee</d></c></r>
+        <r><c><d l="ru">368</d><d l="en">368</d></c><c><d l="ru">IQD</d><d l="en">IQD</d></c><c><d l="ru">Иракский динар</d><d l="en">Iraqi dinar</d></c></r>
+        <r><c><d l="ru">364</d><d l="en">364</d></c><c><d l="ru">IRR</d><d l="en">IRR</d></c><c><d l="ru">Иранский риал</d><d l="en">Iranian rial</d></c></r>
+        <r><c><d l="ru">352</d><d l="en">352</d></c><c><d l="ru">ISK</d><d l="en">ISK</d></c><c><d l="ru">Исландская крона</d><d l="en">Iceland krona</d></c></r>
+        <r><c><d l="ru">388</d><d l="en">388</d></c><c><d l="ru">JMD</d><d l="en">JMD</d></c><c><d l="ru">Ямайский доллар</d><d l="en">Jamaican dollar</d></c></r>
+        <r><c><d l="ru">400</d><d l="en">400</d></c><c><d l="ru">JOD</d><d l="en">JOD</d></c><c><d l="ru">Иорданский динар</d><d l="en">Jordanian dinar</d></c></r>
+        <r><c><d l="ru">392</d><d l="en">392</d></c><c><d l="ru">JPY</d><d l="en">JPY</d></c><c><d l="ru">Йена</d><d l="en">Yen</d></c></r>
+        <r><c><d l="ru">404</d><d l="en">404</d></c><c><d l="ru">KES</d><d l="en">KES</d></c><c><d l="ru">Кенийский шиллинг</d><d l="en">Kenyan shilling</d></c></r>
+        <r><c><d l="ru">417</d><d l="en">417</d></c><c><d l="ru">KGS</d><d l="en">KGS</d></c><c><d l="ru">Сом</d><d l="en">Som</d></c></r>
+        <r><c><d l="ru">116</d><d l="en">116</d></c><c><d l="ru">KHR</d><d l="en">KHR</d></c><c><d l="ru">Риель</d><d l="en">Riel</d></c></r>
+        <r><c><d l="ru">174</d><d l="en">174</d></c><c><d l="ru">KMF</d><d l="en">KMF</d></c><c><d l="ru">Франк Коморских островов</d><d l="en">Comorian franc</d></c></r>
+        <r><c><d l="ru">408</d><d l="en">408</d></c><c><d l="ru">KPW</d><d l="en">KPW</d></c><c><d l="ru">Северо-корейская вона</d><d l="en">North Korean Won</d></c></r>
+        <r><c><d l="ru">410</d><d l="en">410</d></c><c><d l="ru">KRW</d><d l="en">KRW</d></c><c><d l="ru">Вона</d><d l="en">Won</d></c></r>
+        <r><c><d l="ru">414</d><d l="en">414</d></c><c><d l="ru">KWD</d><d l="en">KWD</d></c><c><d l="ru">Кувейтский динар</d><d l="en">Kuwaiti Dinar</d></c></r>
+        <r><c><d l="ru">136</d><d l="en">136</d></c><c><d l="ru">KYD</d><d l="en">KYD</d></c><c><d l="ru">Доллар Каймановых островов</d><d l="en">Cayman Islands dollar</d></c></r>
+        <r><c><d l="ru">398</d><d l="en">398</d></c><c><d l="ru">KZT</d><d l="en">KZT</d></c><c><d l="ru">Тенге</d><d l="en">Tange</d></c></r>
+        <r><c><d l="ru">418</d><d l="en">418</d></c><c><d l="ru">LAK</d><d l="en">LAK</d></c><c><d l="ru">Кип</d><d l="en">Kip</d></c></r>
+        <r><c><d l="ru">422</d><d l="en">422</d></c><c><d l="ru">LBP</d><d l="en">LBP</d></c><c><d l="ru">Ливанский фунт</d><d l="en">Lebanese pound</d></c></r>
+        <r><c><d l="ru">144</d><d l="en">144</d></c><c><d l="ru">LKR</d><d l="en">LKR</d></c><c><d l="ru">Шри-Ланкийская рупия</d><d l="en">Sri Lankan rupee</d></c></r>
+        <r><c><d l="ru">430</d><d l="en">430</d></c><c><d l="ru">LRD</d><d l="en">LRD</d></c><c><d l="ru">Либерийский доллар</d><d l="en">Liberian dollar</d></c></r>
+        <r><c><d l="ru">426</d><d l="en">426</d></c><c><d l="ru">LSL</d><d l="en">LSL</d></c><c><d l="ru">Лоти</d><d l="en">Loti</d></c></r>
+        <r><c><d l="ru">440</d><d l="en">440</d></c><c><d l="ru">LTL</d><d l="en">LTL</d></c><c><d l="ru">Литовский лит</d><d l="en">Lithuanian lita</d></c></r>
+        <r><c><d l="ru">428</d><d l="en">428</d></c><c><d l="ru">LVL</d><d l="en">LVL</d></c><c><d l="ru">Латвийский лат</d><d l="en">Latvian lat</d></c></r>
+        <r><c><d l="ru">434</d><d l="en">434</d></c><c><d l="ru">LYD</d><d l="en">LYD</d></c><c><d l="ru">Ливийский динар</d><d l="en">Libyan dinar</d></c></r>
+        <r><c><d l="ru">504</d><d l="en">504</d></c><c><d l="ru">MAD</d><d l="en">MAD</d></c><c><d l="ru">Марокканский дирхам</d><d l="en">Moroccan dinar</d></c></r>
+        <r><c><d l="ru">498</d><d l="en">498</d></c><c><d l="ru">MDL</d><d l="en">MDL</d></c><c><d l="ru">Молдавский лей</d><d l="en">Moldova lei</d></c></r>
+        <r><c><d l="ru">450</d><d l="en">450</d></c><c><d l="ru">MGF</d><d l="en">MGF</d></c><c><d l="ru">Малагасийский франк</d><d l="en">Malagacy franc</d></c></r>
+        <r><c><d l="ru">807</d><d l="en">807</d></c><c><d l="ru">MKD</d><d l="en">MKD</d></c><c><d l="ru">Динар</d><d l="en">Dinar</d></c></r>
+        <r><c><d l="ru">104</d><d l="en">104</d></c><c><d l="ru">MMK</d><d l="en">MMK</d></c><c><d l="ru">Кьят</d><d l="en">Kyat</d></c></r>
+        <r><c><d l="ru">496</d><d l="en">496</d></c><c><d l="ru">MNT</d><d l="en">MNT</d></c><c><d l="ru">Тугрик</d><d l="en">Tugrik</d></c></r>
+        <r><c><d l="ru">446</d><d l="en">446</d></c><c><d l="ru">MOP</d><d l="en">MOP</d></c><c><d l="ru">Патака</d><d l="en">Pataka</d></c></r>
+        <r><c><d l="ru">478</d><d l="en">478</d></c><c><d l="ru">MRO</d><d l="en">MRO</d></c><c><d l="ru">Угия</d><d l="en">Ougiya</d></c></r>
+        <r><c><d l="ru">470</d><d l="en">470</d></c><c><d l="ru">MTL</d><d l="en">MTL</d></c><c><d l="ru">Мальтийская лира</d><d l="en">Maltese lira</d></c></r>
+        <r><c><d l="ru">480</d><d l="en">480</d></c><c><d l="ru">MUR</d><d l="en">MUR</d></c><c><d l="ru">Маврикийская рупия</d><d l="en">Mauritius rupee</d></c></r>
+        <r><c><d l="ru">462</d><d l="en">462</d></c><c><d l="ru">MVR</d><d l="en">MVR</d></c><c><d l="ru">Руфия</d><d l="en">Rufiyaa</d></c></r>
+        <r><c><d l="ru">454</d><d l="en">454</d></c><c><d l="ru">MWK</d><d l="en">MWK</d></c><c><d l="ru">Квача</d><d l="en">Kwacha</d></c></r>
+        <r><c><d l="ru">484</d><d l="en">484</d></c><c><d l="ru">MXN</d><d l="en">MXN</d></c><c><d l="ru">Мексиканское песо</d><d l="en">Mexican peso</d></c></r>
+        <r><c><d l="ru">458</d><d l="en">458</d></c><c><d l="ru">MYR</d><d l="en">MYR</d></c><c><d l="ru">Малайзийский рингтит</d><d l="en">Malaysian Ringgit</d></c></r>
+        <r><c><d l="ru">508</d><d l="en">508</d></c><c><d l="ru">MZM</d><d l="en">MZM</d></c><c><d l="ru">Метикал</d><d l="en">Metical</d></c></r>
+        <r><c><d l="ru">516</d><d l="en">516</d></c><c><d l="ru">NAD</d><d l="en">NAD</d></c><c><d l="ru">Доллар Намибии</d><d l="en">Namibian dollar</d></c></r>
+        <r><c><d l="ru">566</d><d l="en">566</d></c><c><d l="ru">NGN</d><d l="en">NGN</d></c><c><d l="ru">Найра</d><d l="en">Naira</d></c></r>
+        <r><c><d l="ru">558</d><d l="en">558</d></c><c><d l="ru">NIO</d><d l="en">NIO</d></c><c><d l="ru">Золотая кордоба</d><d l="en">Nicaragua cordoba</d></c></r>
+        <r><c><d l="ru">578</d><d l="en">578</d></c><c><d l="ru">NOK</d><d l="en">NOK</d></c><c><d l="ru">Норвежская крона</d><d l="en">Norwegian krone</d></c></r>
+        <r><c><d l="ru">524</d><d l="en">524</d></c><c><d l="ru">NPR</d><d l="en">NPR</d></c><c><d l="ru">Непальская рупия</d><d l="en">Nepal rupee</d></c></r>
+        <r><c><d l="ru">554</d><d l="en">554</d></c><c><d l="ru">NZD</d><d l="en">NZD</d></c><c><d l="ru">Новозеландский доллар</d><d l="en">New Zealand dollar</d></c></r>
+        <r><c><d l="ru">981</d><d l="en">981</d></c><c><d l="ru">OEL</d><d l="en">OEL</d></c><c><d l="ru">Лари</d><d l="en">Lari</d></c></r>
+        <r><c><d l="ru">512</d><d l="en">512</d></c><c><d l="ru">OMR</d><d l="en">OMR</d></c><c><d l="ru">Оманский риал</d><d l="en">Omani rial</d></c></r>
+        <r><c><d l="ru">590</d><d l="en">590</d></c><c><d l="ru">PAB</d><d l="en">PAB</d></c><c><d l="ru">Бальбоа</d><d l="en">Balboa</d></c></r>
+        <r><c><d l="ru">604</d><d l="en">604</d></c><c><d l="ru">PEN</d><d l="en">PEN</d></c><c><d l="ru">Новый соль</d><d l="en">Peruvian new sol</d></c></r>
+        <r><c><d l="ru">598</d><d l="en">598</d></c><c><d l="ru">PGK</d><d l="en">PGK</d></c><c><d l="ru">Кина</d><d l="en">Kina</d></c></r>
+        <r><c><d l="ru">608</d><d l="en">608</d></c><c><d l="ru">PHP</d><d l="en">PHP</d></c><c><d l="ru">Филиппинское песо</d><d l="en">Philippines peso</d></c></r>
+        <r><c><d l="ru">586</d><d l="en">586</d></c><c><d l="ru">PKR</d><d l="en">PKR</d></c><c><d l="ru">Пакистанская рупия</d><d l="en">Pakistani rupee</d></c></r>
+        <r><c><d l="ru">985</d><d l="en">985</d></c><c><d l="ru">PLN</d><d l="en">PLN</d></c><c><d l="ru">Злотый</d><d l="en">Zloty</d></c></r>
+        <r><c><d l="ru">600</d><d l="en">600</d></c><c><d l="ru">PYG</d><d l="en">PYG</d></c><c><d l="ru">Гуарани</d><d l="en">Guarani</d></c></r>
+        <r><c><d l="ru">634</d><d l="en">634</d></c><c><d l="ru">QAR</d><d l="en">QAR</d></c><c><d l="ru">Катарский риал</d><d l="en">Qatari riyal</d></c></r>
+        <r><c><d l="ru">642</d><d l="en">642</d></c><c><d l="ru">ROL</d><d l="en">ROL</d></c><c><d l="ru">Лей</d><d l="en">Leu</d></c></r>
+        <r><c><d l="ru">643</d><d l="en">643</d></c><c><d l="ru">RUB</d><d l="en">RUB</d></c><c><d l="ru">Российский рубль (деноминированный)</d><d l="en">Russian ruble (before 1997)</d></c></r>
+        <r><c><d l="ru">810</d><d l="en">810</d></c><c><d l="ru">RUR</d><d l="en">RUR</d></c><c><d l="ru">Российский рубль</d><d l="en">Russian ruble</d></c></r>
+        <r><c><d l="ru">646</d><d l="en">646</d></c><c><d l="ru">RWF</d><d l="en">RWF</d></c><c><d l="ru">Франк Руанды</d><d l="en">Rwandan franc</d></c></r>
+        <r><c><d l="ru">682</d><d l="en">682</d></c><c><d l="ru">SAR</d><d l="en">SAR</d></c><c><d l="ru">Саудовский риял</d><d l="en">Saudi riyal</d></c></r>
+        <r><c><d l="ru">90</d><d l="en">90</d></c><c><d l="ru">SBD</d><d l="en">SBD</d></c><c><d l="ru">Доллар Соломоновых островов</d><d l="en">Solomon Islands dollar</d></c></r>
+        <r><c><d l="ru">690</d><d l="en">690</d></c><c><d l="ru">SCR</d><d l="en">SCR</d></c><c><d l="ru">Сейшельская рупия</d><d l="en">Seychelles rupee</d></c>         </r>
+        <r><c><d l="ru">736</d><d l="en">736</d></c><c><d l="ru">SDD</d><d l="en">SDD</d></c><c><d l="ru">Суданский динар</d><d l="en">Sudanese dinar</d></c></r>
+        <r><c><d l="ru">752</d><d l="en">752</d></c><c><d l="ru">SEK</d><d l="en">SEK</d></c><c><d l="ru">Шведская крона</d><d l="en">Swedish krona</d></c></r>
+        <r><c><d l="ru">702</d><d l="en">702</d></c><c><d l="ru">SGD</d><d l="en">SGD</d></c><c><d l="ru">Сингапурский доллар</d><d l="en">Singapore dollar</d></c></r>
+        <r><c><d l="ru">654</d><d l="en">654</d></c><c><d l="ru">SHP</d><d l="en">SHP</d></c><c><d l="ru">Фунт Острова Святой Елены</d><d l="en">Saint Helena pound</d></c></r>
+        <r><c><d l="ru">705</d><d l="en">705</d></c><c><d l="ru">SIT</d><d l="en">SIT</d></c><c><d l="ru">Толар</d><d l="en">Tolar</d></c></r>
+        <r><c><d l="ru">703</d><d l="en">703</d></c><c><d l="ru">SKK</d><d l="en">SKK</d></c><c><d l="ru">Словацкая крона</d><d l="en">Slovakia koruna</d></c></r>
+        <r><c><d l="ru">694</d><d l="en">694</d></c><c><d l="ru">SLL</d><d l="en">SLL</d></c><c><d l="ru">Леоне</d><d l="en">Leone</d></c></r>
+        <r><c><d l="ru">706</d><d l="en">706</d></c><c><d l="ru">SOS</d><d l="en">SOS</d></c><c><d l="ru">Сомалийский шиллинг</d><d l="en">Somali schilling</d></c></r>
+        <r><c><d l="ru">740</d><d l="en">740</d></c><c><d l="ru">SRG</d><d l="en">SRG</d></c><c><d l="ru">Суринамский гульден</d><d l="en">Surinam guilder</d></c></r>
+        <r><c><d l="ru">678</d><d l="en">678</d></c><c><d l="ru">STD</d><d l="en">STD</d></c><c><d l="ru">Добра</d><d l="en">Dobra</d></c></r>
+        <r><c><d l="ru">222</d><d l="en">222</d></c><c><d l="ru">SVC</d><d l="en">SVC</d></c><c><d l="ru">Сальвадорский колон</d><d l="en">Salvadoran colon</d></c></r>
+        <r><c><d l="ru">760</d><d l="en">760</d></c><c><d l="ru">SYP</d><d l="en">SYP</d></c><c><d l="ru">Сирийский фунт</d><d l="en">Syrian pound</d></c></r>
+        <r><c><d l="ru">748</d><d l="en">748</d></c><c><d l="ru">SZL</d><d l="en">SZL</d></c><c><d l="ru">Лилангени</d><d l="en">Lilangeni</d></c></r>
+        <r><c><d l="ru">764</d><d l="en">764</d></c><c><d l="ru">THB</d><d l="en">THB</d></c><c><d l="ru">Бат</d><d l="en">Baht</d></c></r>
+        <r><c><d l="ru">972</d><d l="en">972</d></c><c><d l="ru">TJS</d><d l="en">TJS</d></c><c><d l="ru">Сомони</d><d l="en">Tajikistan ruble</d></c></r>
+        <r><c><d l="ru">795</d><d l="en">795</d></c><c><d l="ru">TMM</d><d l="en">TMM</d></c><c><d l="ru">Манат</d><d l="en">Manat</d></c></r>
+        <r><c><d l="ru">788</d><d l="en">788</d></c><c><d l="ru">TND</d><d l="en">TND</d></c><c><d l="ru">Тунисский динар</d><d l="en">Tunisian dinar</d></c></r>
+        <r><c><d l="ru">776</d><d l="en">776</d></c><c><d l="ru">TOP</d><d l="en">TOP</d></c><c><d l="ru">Паанга</d><d l="en">Pa'anga</d></c></r>
+        <r><c><d l="ru">626</d><d l="en">626</d></c><c><d l="ru">TPE</d><d l="en">TPE</d></c><c><d l="ru">Тиморское эскудо</d><d l="en">Timorese escudo</d></c></r>
+        <r><c><d l="ru">792</d><d l="en">792</d></c><c><d l="ru">TRL</d><d l="en">TRL</d></c><c><d l="ru">Турецкая лира</d><d l="en">Turkish lira</d></c></r>
+        <r><c><d l="ru">780</d><d l="en">780</d></c><c><d l="ru">TTD</d><d l="en">TTD</d></c><c><d l="ru">Доллар Тринидада и Тобаго</d><d l="en">Trinidad and Tobago dollar</d></c></r>
+        <r><c><d l="ru">901</d><d l="en">901</d></c><c><d l="ru">TWD</d><d l="en">TWD</d></c><c><d l="ru">Новый тайваньский доллар</d><d l="en">Taiwan dollar</d></c></r>
+        <r><c><d l="ru">834</d><d l="en">834</d></c><c><d l="ru">TZS</d><d l="en">TZS</d></c><c><d l="ru">Танзанийский шиллинг</d><d l="en">Tanzanian shilling</d></c></r>
+        <r><c><d l="ru">980</d><d l="en">980</d></c><c><d l="ru">UAH</d><d l="en">UAH</d></c><c><d l="ru">Гривна</d><d l="en">Hryvnia</d></c></r>
+        <r><c><d l="ru">800</d><d l="en">800</d></c><c><d l="ru">UGX</d><d l="en">UGX</d></c><c><d l="ru">Угандийский шиллинг</d><d l="en">Ugandan shilling</d></c></r>
+        <r><c><d l="ru">840</d><d l="en">840</d></c><c><d l="ru">USD</d><d l="en">USD</d></c><c><d l="ru">Доллар США</d><d l="en">US dollar</d></c></r>
+        <r><c><d l="ru">858</d><d l="en">858</d></c><c><d l="ru">UYU</d><d l="en">UYU</d></c><c><d l="ru">Уругвайское песо</d><d l="en">Uruguay peso</d></c></r>
+        <r><c><d l="ru">860</d><d l="en">860</d></c><c><d l="ru">UZS</d><d l="en">UZS</d></c><c><d l="ru">Узбекский сум</d><d l="en">Uzbekistan sum</d></c></r>
+        <r><c><d l="ru">862</d><d l="en">862</d></c><c><d l="ru">VEB</d><d l="en">VEB</d></c><c><d l="ru">Боливар</d><d l="en">Bolivar</d></c></r>
+        <r><c><d l="ru">704</d><d l="en">704</d></c><c><d l="ru">VND</d><d l="en">VND</d></c><c><d l="ru">Донг</d><d l="en">Dong</d></c></r>
+        <r><c><d l="ru">548</d><d l="en">548</d></c><c><d l="ru">VUV</d><d l="en">VUV</d></c><c><d l="ru">Вату</d><d l="en">Vatu</d></c></r>
+        <r><c><d l="ru">882</d><d l="en">882</d></c><c><d l="ru">WST</d><d l="en">WST</d></c><c><d l="ru">Тала</d><d l="en">Tala</d></c></r>
+        <r><c><d l="ru">950</d><d l="en">950</d></c><c><d l="ru">XAF</d><d l="en">XAF</d></c><c><d l="ru">Франк КФА ВЕАС (денежная единица Банка государств Центральной Африки)</d><d l="en">CFA frank BEAC</d></c></r>
+        <r><c><d l="ru">951</d><d l="en">951</d></c><c><d l="ru">XCD</d><d l="en">XCD</d></c><c><d l="ru">Восточно-карибский доллар</d><d l="en">East Carribean dollar</d></c></r>
+        <r><c><d l="ru">960</d><d l="en">960</d></c><c><d l="ru">XDR</d><d l="en">XDR</d></c><c><d l="ru">СДР (специальные права заимствования)</d><d l="en">SDR</d></c></r>
+        <r><c><d l="ru">952</d><d l="en">952</d></c><c><d l="ru">XOF</d><d l="en">XOF</d></c><c><d l="ru">Франк КФА ВСЕАО (денежная единица Центрального Банка государств Западной Африки)</d><d l="en">CFA frank BCEAO</d></c></r>
+        <r><c><d l="ru">953</d><d l="en">953</d></c><c><d l="ru">XPF</d><d l="en">XPF</d></c><c><d l="ru">Франк КФП</d><d l="en">CFP franc</d></c></r>
+        <r><c><d l="ru">886</d><d l="en">886</d></c><c><d l="ru">YER</d><d l="en">YER</d></c><c><d l="ru">Йеменский риал</d><d l="en">Yemeni rial</d></c></r>
+        <r><c><d l="ru">891</d><d l="en">891</d></c><c><d l="ru">YUM</d><d l="en">YUM</d></c><c><d l="ru">Югославский динар</d><d l="en">Yugoslavian dinar</d></c></r>
+        <r><c><d l="ru">710</d><d l="en">710</d></c><c><d l="ru">ZAR</d><d l="en">ZAR</d></c><c><d l="ru">Рэнд</d><d l="en">Rand</d></c></r>
+        <r><c><d l="ru">894</d><d l="en">894</d></c><c><d l="ru">ZMK</d><d l="en">ZMK</d></c><c><d l="ru">Квача (замбийская)</d><d l="en">Zambian kwacha</d></c></r>
+        <r><c><d l="ru">716</d><d l="en">716</d></c><c><d l="ru">ZWD</d><d l="en">ZWD</d></c><c><d l="ru">Доллар Зимбабве</d><d l="en">Zimbabwe dollar</d></c></r>
+        <r><c><d l="ru">977</d><d l="en">977</d></c><c><d l="ru">ВАМ</d><d l="en">ВАМ</d></c><c><d l="ru">Конвертируемая марка</d><d l="en">Bosnia and Herzegovina convertible mark</d></c></r>
+        <r><c><d l="ru">233</d><d l="en">233</d></c><c><d l="ru">ЕЕК</d><d l="en">ЕЕК</d></c><c><d l="ru">Крона</d><d l="en">Kroon</d></c></r>
+        <r><c><d l="ru">230</d><d l="en">230</d></c><c><d l="ru">ЕТВ</d><d l="en">ЕТВ</d></c><c><d l="ru">Эфиопский быр</d><d l="en">Ethiopian birr</d></c></r>
+    </list>-->
+  
+    <list id="3" name="credit-type">
+        <d l="ru">Тип кредита</d>
+        <d l="en">Type of loan</d>
+        <h><c centered="true"><d l="ru">Идентификатор<br/>(ID)</d><d l="en">Identifier<br/>(ID)</d></c><c><d l="ru">Описание<br/>(Text)</d><d l="en">Description<br/>(Text)</d></c></h>
+      <!--  <r><c><d>0</d></c><c><d l="ru">Нет данных</d><d l="en">No data</d></c></r>
+        <r><c><d>1</d></c><c><d l="ru">Кредит на автомобиль</d><d l="en">Car loan</d></c></r>
+        <r><c><d>2</d></c><c><d l="ru">Лизинг</d><d l="en">Leasing</d></c></r>
+        <r><c><d>3</d></c><c><d l="ru">Ипотечный кредит</d><d l="en">Mortgage loan</d></c></r>
+        <r><c><d>4</d></c><c><d l="ru">Карта с разрешенным овердрафтом (клиент оплачивает всю задолженность в конце расчетного периода)</d><d l="en"></d></c></r>
+        <r><c><d>5</d></c><c><d l="ru">Потребительский кредит (целевой кредит  на приобретение товаров, услуг и т.д.)</d><d l="en"></d></c></r>
+        <r><c><d>6</d></c><c><d l="ru">Кредит на развитие бизнеса</d><d l="en">Business development loan</d></c></r>
+        <r><c><d>7</d></c><c><d l="ru">Кредит на пополнение оборотных средств</d><d l="en">Loan for working capital financing</d></c></r>
+        <r><c><d>8</d></c><c><d l="ru">Кредит на покупку оборудования</d><d l="en">Loan for equipment purchase</d></c></r>
+        <r><c><d>9</d></c><c><d l="ru">Кредит на строительство недвижимости</d><d l="en">Building and mortgage loan</d></c></r>
+        <r><c><d>10</d></c><c><d l="ru">Кредит на покупку акций (маржинальное кредитование)</d><d l="en">Loan for purchase of shares (marginal loans)</d></c></r>
+        <r><c><d>11</d></c><c><d l="ru">Межбанковский кредит</d><d l="en">Interbank loan</d></c></r>
+        <r><c><d>12</d></c><c><d l="ru">Кредит мобильного оператора</d><d l="en">Loan of mobile operator</d></c></r>
+        <r><c><d>13</d></c><c><d l="ru">Другой тип кредита</d><d l="en">Other type</d></c></r>
+		<r><c><d>14</d></c><c><d l="ru">Кредит наличными (клиент может использовать денежные средства по своему усмотрению)</d><d l="en"></d></c></r>
+		<r><c><d>15</d></c><c><d l="ru">Револьверная кредитная карта (клиент может оплачивать задолженность минимальными платежами)</d><d l="en"></d></c></r>-->
+		<r><c><d>7</d></c><c><d l="ru">Кредит "овердрафт" (кредитование счета)</d></c></r>
+        <r><c><d>8</d></c><c><d l="ru">Синдицированный заем (кредит)</d></c></r>
+        <r><c><d>9</d></c><c><d l="ru">Жилищный кредит (кроме кредита с ипотекой)</d></c></r>
+        <r><c><d>10</d></c><c><d l="ru">Кредит с ипотекой</d></c></r>
+        <r><c><d>11</d></c><c><d l="ru">Кредит на приобретение автотранспортного средства</d></c></r>
+        <r><c><d>12</d></c><c><d l="ru">Кредит на приобретение транспортного средства за исключением кредита на приобретение автотранспортного средства</d></c></r>
+        <r><c><d>13</d></c><c><d l="ru">Необеспеченный микрозаем</d></c></r>
+		<r><c><d>14</d></c><c><d l="ru">Иной необеспеченный заем</d></c></r>
+		<r><c><d>15</d></c><c><d l="ru">Жилищный заем (кроме займа с ипотекой)</d></c></r>
+		<r><c><d>16</d></c><c><d l="ru">Заем с ипотекой</d></c></r>
+		<r><c><d>17</d></c><c><d l="ru">Заем на приобретение автомобиля</d></c></r>
+		<r><c><d>99</d></c><c><d l="ru">Иной заем (кредит)</d></c></r>
+	</list>
+  
+    <list id="4" name="gender">
+        <d l="ru">Пол заемщика</d>
+        <d l="en">Gender of a borrower</d>
+        <h><c centered="true"><d l="ru">Идентификатор<br/>(Gender)</d><d l="en">Identifier<br/>(Gender)</d></c><c><d l="ru">Значение</d><d l="en">Value</d></c></h>
+        <r><c><d l="ru">0</d><d l="en">0</d></c><c><d l="ru">нет данных</d><d l="en">no data</d></c></r>
+        <r><c><d l="ru">1</d><d l="en">1</d></c><c><d l="ru">мужской</d><d l="en">male</d></c></r>
+        <r><c><d l="ru">2</d><d l="en">2</d></c><c><d l="ru">женский</d><d l="en">female</d></c></r>
+    </list>
+	
+    <list id="5" name="marital-status">
+        <d l="ru">Семейное положение</d>
+        <d l="en">Marital status</d>
+        <h><c centered="true"><d l="ru">Идентификатор<br/>(MaritalStatus)</d><d l="en">Identifier<br/>(MaritalStatus)</d></c><c><d l="ru">Значение</d><d l="en">Value</d></c></h>
+        <r><c><d l="ru">0</d><d l="en">0</d></c><c><d l="ru">нет данных</d><d l="en">no data</d></c></r>
+        <r><c><d l="ru">1</d><d l="en">1</d></c><c><d l="ru">холост/не замужем</d><d l="en">single</d></c></r>
+        <r><c><d l="ru">2</d><d l="en">2</d></c><c><d l="ru">женат/замужем</d><d l="en">married</d></c></r>
+        <r><c><d l="ru">3</d><d l="en">3</d></c><c><d l="ru">гражданский брак</d><d l="en">civil marriage</d></c></r>
+        <r><c><d l="ru">4</d><d l="en">4</d></c><c><d l="ru">проживает отдельно</d><d l="en">living separately</d></c></r>
+        <r><c><d l="ru">5</d><d l="en">5</d></c><c><d l="ru">разведен(-а)</d><d l="en">divorced</d></c></r>
+        <r><c><d l="ru">6</d><d l="en">6</d></c><c><d l="ru">вдовец(-а)</d><d l="en">widow(er)</d></c></r>
+        <r><c><d l="ru">7</d><d l="en">7</d></c><c><d l="ru">помолвлен(-а)</d><d l="en">engaged</d></c></r>
+        <r><c><d l="ru">8</d><d l="en">8</d></c><c><d l="ru">другое</d><d l="en">other</d></c></r>
+    </list>
+    
+    <list id="6" name="document">
+        <!-- Указание № 1611-У Банка России -->
+        <d l="ru">Типы документов, удостоверяющих личность</d>
+        <d l="en">Types of identity documents</d>
+        <h><c centered="true"><d l="ru">Значение<br/>(DocTypeID)</d><d l="en">Value<br/>(DocTypeID)</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+        <r><c><d l="ru">21</d></c><c><d l="ru">Паспорт гражданина Российской Федерации</d></c></r>
+        <r><c><d l="ru">22.1</d></c><c><d l="ru">Паспорт гражданина Российской Федерации, удостоверяющий его личность за пределами территории Российской Федерации</d></c></r>
+        <r><c><d l="ru">22.2</d></c><c><d l="ru">Дипломатический паспорт, удостоверяющий личность гражданина Российской Федерации за пределами территории Российской Федерации</d></c></r>
+        <r><c><d l="ru">22.3</d></c><c><d l="ru">Служебный паспорт, удостоверяющий личность гражданина Российской Федерации за пределами территории Российской Федерации </d></c></r>
+        <r><c><d l="ru">23</d></c><c><d l="ru">Удостоверение личности моряка</d></c></r>
+        <r><c><d l="ru">24</d></c><c><d l="ru">Удостоверение личности военнослужащего</d></c></r>
+        <r><c><d l="ru">25</d></c><c><d l="ru">Военный билет военнослужащего</d></c></r>
+        <r><c><d l="ru">26</d></c><c><d l="ru">Временное удостоверение личности гражданина Российской Федерации, выдаваемое на период оформления паспорта гражданина Российской Федерации</d></c></r>
+        <r><c><d l="ru">27</d></c><c><d l="ru">Свидетельство о рождении гражданина Российской Федерации</d></c></r>
+        <r><c><d l="ru">28</d></c><c><d l="ru">Иной документ, удостоверяющий личность гражданина Российской Федерации в соответствии с законодательством Российской Федерации</d></c></r>
+        <r><c><d l="ru">31</d></c><c><d l="ru">Паспорт иностранного гражданина либо иной документ, установленный федеральным законом или признаваемый в соответствии с международным договором Российской Федерации в качестве документа, удостоверяющего личность иностранного гражданина</d></c></r>
+        <r><c><d l="ru">32</d></c><c><d l="ru">Документ, выданный иностранным государством и признаваемый в соответствии с международным договором Российской Федерации в качестве документа, удостоверяющего личность лица без гражданства</d></c></r>
+        <r><c><d l="ru">35</d></c><c><d l="ru">Иной документ, признаваемый документом, удостоверяющим личность лица без гражданства в соответствии с законодательством Российской Федерации и международным договором Российской Федерации</d></c></r>
+        <r><c><d l="ru">37</d></c><c><d l="ru">Удостоверение беженца</d></c></r>
+        <r><c><d l="ru">38</d></c><c><d l="ru">Удостоверение вынужденного переселенца</d></c></r>
+		<!--<r><c><d>39</d></c><c><d l="ru">Водительское удостоверение</d><d l="en"></d></c></r>-->
+		<r><c><d>39</d></c><c><d l="ru">Свидетельство о предоставлении временного убежища на территории Российской Федерации</d><d l="en"></d></c></r>
+        <r><c><d l="ru">999</d></c><c><d l="ru">Иной документ</d></c></r>
+    </list>
+    
+    <list id="7" name="address-type">
+        <d l="ru">Тип адреса</d>
+        <d l="en">Address type</d>
+        <h><c centered="true"><d l="ru">Идентификатор<br/>(ID)</d><d l="en">Identifier<br/>(ID)</d></c><c><d l="ru">Описание<br/>(Text)</d><d l="en">Description<br/>(Text)</d></c></h>
+        <r><c><d l="ru">1</d><d l="en">1</d></c><c><d l="ru">Адрес регистрации</d><d l="en">Registration address</d></c></r>
+        <r><c><d l="ru">2</d><d l="en">2</d></c><c><d l="ru">Адрес фактического проживания</d><d l="en">Residential address</d></c></r>
+        <r><c><d l="ru">3</d><d l="en">3</d></c><c><d l="ru">Почтовый адрес</d><d l="en">Postal address</d></c></r>
+        <r><c><d l="ru">4</d><d l="en">4</d></c><c><d l="ru">Юридический адрес</d><d l="en">Legal address</d></c></r>
+        <r><c><d l="ru">5</d><d l="en">5</d></c><c><d l="ru">Адрес местонахождения</d><d l="en">Location address</d></c></r>
+        <r><c><d l="ru">10</d><d l="en">10</d></c><c><d l="ru">Другой тип адреса</d><d l="en">Other</d></c></r>
+    </list>
+	
+    <list id="8" name="address-1">
+        <d l="ru">Список регионов 1 уровень КЛАДР</d>
+        <d l="en">List of regions 1st level of CLADR</d>
+        <h><c centered="true"><d l="ru">Идентификатор<br/>(ID)</d><d l="en">Identifier<br/>(ID)</d></c><c><d l="ru">Название региона<br/>(Text)</d><d l="en">Region name<br/>(Text)</d></c></h>
+        <r><c><d l="ru">1</d><d l="en">1</d></c><c><d l="ru">Адыгея Респ</d><d l="en">Adygei rep</d></c></r>
+        <r><c><d l="ru">2</d><d l="en">2</d></c><c><d l="ru">Башкортостан Респ</d><d l="en">Bashkortostan rep</d></c></r>
+        <r><c><d l="ru">3</d><d l="en">3</d></c><c><d l="ru">Бурятия Респ</d><d l="en">Buryat rep</d></c></r>
+        <r><c><d l="ru">4</d><d l="en">4</d></c><c><d l="ru">Алтай Респ</d><d l="en">Altay  rep</d></c></r>
+        <r><c><d l="ru">5</d><d l="en">5</d></c><c><d l="ru">Дагестан Респ</d><d l="en">Dagestan rep</d></c></r>
+        <r><c><d l="ru">6</d><d l="en">6</d></c><c><d l="ru">Ингушетия Респ</d><d l="en">Ingush rep</d></c></r>
+        <r><c><d l="ru">7</d><d l="en">7</d></c><c><d l="ru">Кабардино-Балкарская Респ</d><d l="en">Kabardino-Balkaria rep</d></c></r>
+        <r><c><d l="ru">8</d><d l="en">8</d></c><c><d l="ru">Калмыкия Респ</d><d l="en">Kalmykia rep</d></c></r>
+        <r><c><d l="ru">9</d><d l="en">9</d></c><c><d l="ru">Карачаево-Черкесская Респ</d><d l="en">Kara rep</d></c></r>
+        <r><c><d l="ru">10</d><d l="en">10</d></c><c><d l="ru">Карелия Респ</d><d l="en">Karelia rep</d></c></r>
+        <r><c><d l="ru">11</d><d l="en">11</d></c><c><d l="ru">Коми Респ</d><d l="en">Komi rep</d></c></r>
+        <r><c><d l="ru">12</d><d l="en">12</d></c><c><d l="ru">Марий Эл Респ</d><d l="en">Mari El rep</d></c></r>
+        <r><c><d l="ru">13</d><d l="en">13</d></c><c><d l="ru">Мордовия Респ</d><d l="en">Mordovia rep</d></c></r>
+        <r><c><d l="ru">14</d><d l="en">14</d></c><c><d l="ru">Саха /Якутия/ Респ</d><d l="en">Sakha /Yakutia/ rep</d></c></r>
+        <r><c><d l="ru">15</d><d l="en">15</d></c><c><d l="ru">Северная Осетия - Алания Респ</d><d l="en">North Ossetia - Alania rep</d></c></r>
+        <r><c><d l="ru">16</d><d l="en">16</d></c><c><d l="ru">Татарстан Респ</d><d l="en">Tatarstan rep</d></c></r>
+        <r><c><d l="ru">17</d><d l="en">17</d></c><c><d l="ru">Тыва Респ</d><d l="en">Tyva rep</d></c></r>
+        <r><c><d l="ru">18</d><d l="en">18</d></c><c><d l="ru">Удмуртская Респ</d><d l="en">Udmurtia rep</d></c></r>
+        <r><c><d l="ru">19</d><d l="en">19</d></c><c><d l="ru">Хакасия Респ</d><d l="en">Hakasia rep</d></c></r>
+        <r><c><d l="ru">20</d><d l="en">20</d></c><c><d l="ru">Чеченская Респ</d><d l="en">Chechen rep</d></c></r>
+        <r><c><d l="ru">21</d><d l="en">21</d></c><c><d l="ru">Чувашская - Чувашия Респ</d><d l="en">Chuvashia rep</d></c></r>
+        <r><c><d l="ru">22</d><d l="en">22</d></c><c><d l="ru">Алтайский край</d><d l="en">Altay territory</d></c></r>
+        <r><c><d l="ru">23</d><d l="en">23</d></c><c><d l="ru">Краснодарский край</d><d l="en">Krasnodar territory</d></c></r>
+        <r><c><d l="ru">24</d><d l="en">24</d></c><c><d l="ru">Красноярский край</d><d l="en">Krasnoyarsk territory</d></c></r>
+        <r><c><d l="ru">25</d><d l="en">25</d></c><c><d l="ru">Приморский край</d><d l="en">Prymorye territory</d></c></r>
+        <r><c><d l="ru">26</d><d l="en">26</d></c><c><d l="ru">Ставропольский край</d><d l="en">Stavropol territory</d></c></r>
+        <r><c><d l="ru">27</d><d l="en">27</d></c><c><d l="ru">Хабаровский край</d><d l="en">Khabarovsk territory</d></c></r>
+        <r><c><d l="ru">28</d><d l="en">28</d></c><c><d l="ru">Амурская обл</d><d l="en">Amur region</d></c></r>
+        <r><c><d l="ru">29</d><d l="en">29</d></c><c><d l="ru">Архангельская обл</d><d l="en">Arkhangelsk region</d></c></r>
+        <r><c><d l="ru">30</d><d l="en">30</d></c><c><d l="ru">Астраханская обл</d><d l="en">Astrahan region</d></c></r>
+        <r><c><d l="ru">31</d><d l="en">31</d></c><c><d l="ru">Белгородская обл</d><d l="en">Belgorod region</d></c></r>
+        <r><c><d l="ru">32</d><d l="en">32</d></c><c><d l="ru">Брянская обл</d><d l="en">Bryansk region</d></c></r>
+        <r><c><d l="ru">33</d><d l="en">33</d></c><c><d l="ru">Владимирская обл</d><d l="en">Vldimir region</d></c></r>
+        <r><c><d l="ru">34</d><d l="en">34</d></c><c><d l="ru">Волгоградская обл</d><d l="en">Volgograd region</d></c></r>
+        <r><c><d l="ru">35</d><d l="en">35</d></c><c><d l="ru">Вологодская обл</d><d l="en">Vologda region</d></c></r>
+        <r><c><d l="ru">36</d><d l="en">36</d></c><c><d l="ru">Воронежская обл</d><d l="en">Voronezh region</d></c></r>
+        <r><c><d l="ru">37</d><d l="en">37</d></c><c><d l="ru">Ивановская обл</d><d l="en">Ivanovo region</d></c></r>
+        <r><c><d l="ru">38</d><d l="en">38</d></c><c><d l="ru">Иркутская обл</d><d l="en">Irkutsk region</d></c></r>
+        <r><c><d l="ru">39</d><d l="en">39</d></c><c><d l="ru">Калининградская обл</d><d l="en">Kaliningrad region</d></c></r>
+        <r><c><d l="ru">40</d><d l="en">40</d></c><c><d l="ru">Калужская обл</d><d l="en">Kaluga region</d></c></r>
+        <r><c><d l="ru">41</d><d l="en">41</d></c><c><d l="ru">Камчатский край</d><d l="en">Kamchatka region</d></c></r>
+        <r><c><d l="ru">42</d><d l="en">42</d></c><c><d l="ru">Кемеровская обл</d><d l="en">Kemerovo region</d></c></r>
+        <r><c><d l="ru">43</d><d l="en">43</d></c><c><d l="ru">Кировская обл</d><d l="en">Kirov region</d></c></r>
+        <r><c><d l="ru">44</d><d l="en">44</d></c><c><d l="ru">Костромская обл</d><d l="en">Kostroma region</d></c></r>
+        <r><c><d l="ru">45</d><d l="en">45</d></c><c><d l="ru">Курганская обл</d><d l="en">Kurgan region</d></c></r>
+        <r><c><d l="ru">46</d><d l="en">46</d></c><c><d l="ru">Курская обл</d><d l="en">Kursk region</d></c></r>
+        <r><c><d l="ru">47</d><d l="en">47</d></c><c><d l="ru">Ленинградская обл</d><d l="en">Leningrad region</d></c></r>
+        <r><c><d l="ru">48</d><d l="en">48</d></c><c><d l="ru">Липецкая обл</d><d l="en">Lipetsk region</d></c></r>
+        <r><c><d l="ru">49</d><d l="en">49</d></c><c><d l="ru">Магаданская обл</d><d l="en">Magadan region</d></c></r>
+        <r><c><d l="ru">50</d><d l="en">50</d></c><c><d l="ru">Московская обл</d><d l="en">Moscow region</d></c></r>
+        <r><c><d l="ru">51</d><d l="en">51</d></c><c><d l="ru">Мурманская обл</d><d l="en">Murmansk region</d></c></r>
+        <r><c><d l="ru">52</d><d l="en">52</d></c><c><d l="ru">Нижегородская обл</d><d l="en">Nizhni Novgorod region</d></c></r>
+        <r><c><d l="ru">53</d><d l="en">53</d></c><c><d l="ru">Новгородская обл</d><d l="en">Novgorod region</d></c></r>
+        <r><c><d l="ru">54</d><d l="en">54</d></c><c><d l="ru">Новосибирская обл</d><d l="en">Novosibirsk region</d></c></r>
+        <r><c><d l="ru">55</d><d l="en">55</d></c><c><d l="ru">Омская обл</d><d l="en">Omsk region</d></c></r>
+        <r><c><d l="ru">56</d><d l="en">56</d></c><c><d l="ru">Оренбургская обл</d><d l="en">Orenburg region</d></c></r>
+        <r><c><d l="ru">57</d><d l="en">57</d></c><c><d l="ru">Орловская обл</d><d l="en">Oryol region</d></c></r>
+        <r><c><d l="ru">58</d><d l="en">58</d></c><c><d l="ru">Пензенская обл</d><d l="en">Penza region</d></c></r>
+        <r><c><d l="ru">59</d><d l="en">59</d></c><c><d l="ru">Пермский край</d><d l="en">Perm region</d></c></r>
+        <r><c><d l="ru">60</d><d l="en">60</d></c><c><d l="ru">Псковская обл</d><d l="en">Pskov region</d></c></r>
+        <r><c><d l="ru">61</d><d l="en">61</d></c><c><d l="ru">Ростовская обл</d><d l="en">Rostov region</d></c></r>
+        <r><c><d l="ru">62</d><d l="en">62</d></c><c><d l="ru">Рязанская обл</d><d l="en">Ryazan region</d></c></r>
+        <r><c><d l="ru">63</d><d l="en">63</d></c><c><d l="ru">Самарская обл</d><d l="en">Samara region</d></c></r>
+        <r><c><d l="ru">64</d><d l="en">64</d></c><c><d l="ru">Саратовская обл</d><d l="en">Saratov region</d></c></r>
+        <r><c><d l="ru">65</d><d l="en">65</d></c><c><d l="ru">Сахалинская обл</d><d l="en">Sakhalin region</d></c></r>
+        <r><c><d l="ru">66</d><d l="en">66</d></c><c><d l="ru">Свердловская обл</d><d l="en">Sverdlovsk region</d></c></r>
+        <r><c><d l="ru">67</d><d l="en">67</d></c><c><d l="ru">Смоленская обл</d><d l="en">Smolensk region</d></c></r>
+        <r><c><d l="ru">68</d><d l="en">68</d></c><c><d l="ru">Тамбовская обл</d><d l="en">Tambov region</d></c></r>
+        <r><c><d l="ru">69</d><d l="en">69</d></c><c><d l="ru">Тверская обл</d><d l="en">Tver region</d></c></r>
+        <r><c><d l="ru">70</d><d l="en">70</d></c><c><d l="ru">Томская обл</d><d l="en">Tomsk region</d></c></r>
+        <r><c><d l="ru">71</d><d l="en">71</d></c><c><d l="ru">Тульская обл</d><d l="en">Tula region</d></c></r>
+        <r><c><d l="ru">72</d><d l="en">72</d></c><c><d l="ru">Тюменская обл</d><d l="en">Tyumen region</d></c></r>
+        <r><c><d l="ru">73</d><d l="en">73</d></c><c><d l="ru">Ульяновская обл</d><d l="en">Ulianovsk region</d></c></r>
+        <r><c><d l="ru">74</d><d l="en">74</d></c><c><d l="ru">Челябинская обл</d><d l="en">Cheliabinsk region</d></c></r>
+        <r><c><d l="ru">75</d><d l="en">75</d></c><c><d l="ru">Забайкальский край</d><d l="en">Transbaikal territory</d></c></r>
+        <r><c><d l="ru">76</d><d l="en">76</d></c><c><d l="ru">Ярославская обл</d><d l="en">Yaroslavl region</d></c></r>
+        <r><c><d l="ru">77</d><d l="en">77</d></c><c><d l="ru">Москва г</d><d l="en">Moscow region</d></c></r>
+        <r><c><d l="ru">78</d><d l="en">78</d></c><c><d l="ru">Санкт-Петербург г</d><d l="en">Saint-Petersburg</d></c></r>
+        <r><c><d l="ru">79</d><d l="en">79</d></c><c><d l="ru">Еврейская Аобл</d><d l="en">Jewish autonomous region</d></c></r>
+        <r><c><d l="ru">80</d><d l="en">80</d></c><c><d l="ru">Забайкальский край Агинский Бурятский округ (неактуально)</d><d l="en">Zabaikalye territory Agin-Buryat autonomous area</d></c></r>
+        <r><c><d l="ru">83</d><d l="en">83</d></c><c><d l="ru">Ненецкий АО</d><d l="en">Nenets autonomous area</d></c></r>
+        <r><c><d l="ru">85</d><d l="en">85</d></c><c><d l="ru">Иркутская обл Усть-Ордынский Бурятский округ (неактуально)</d><d l="en">Ust-Ordyn territory Buryat autonomous area</d></c></r>
+        <r><c><d l="ru">86</d><d l="en">86</d></c><c><d l="ru">Ханты-Мансийский Автономный округ - Югра АО</d><d l="en">Khanty-Mansiisk autonomous area Yugra</d></c></r>
+        <r><c><d l="ru">87</d><d l="en">87</d></c><c><d l="ru">Чукотский АО</d><d l="en">Chukchi autonomous area</d></c></r>
+        <r><c><d l="ru">89</d><d l="en">89</d></c><c><d l="ru">Ямало-Ненецкий АО</d><d l="en">Yamal-Nenets autonomous area</d></c></r>
+		<r><c><d l="ru">91</d><d l="en">91</d></c><c><d l="ru">Крым Респ</d><d l="en"></d></c></r>
+		<r><c><d l="ru">92</d><d l="en">92</d></c><c><d l="ru">Севастополь г</d><d l="en"></d></c></r>
+		<r><c><d l="ru">93</d><d l="en">93</d></c><c><d l="ru">Донецкая Народная Респ</d><d l="en"></d></c></r>
+		<r><c><d l="ru">94</d><d l="en">94</d></c><c><d l="ru">Херсонская обл</d><d l="en"></d></c></r>
+		<r><c><d l="ru">95</d><d l="en">95</d></c><c><d l="ru">Луганская Народная Респ</d><d l="en"></d></c></r>
+		<r><c><d l="ru">96</d><d l="en">96</d></c><c><d l="ru">Запорожская обл</d><d l="en"></d></c></r>
+        <r><c><d l="ru">99</d><d l="en">99</d></c><c><d l="ru">Байконур г</d><d l="en">Baykonur</d></c></r>
+    </list>
+
+    <list id="9" name="address-2">
+        <d l="ru">Территориальное деление 2-го уровня по КЛАДР</d>
+        <d l="en">Territorial division of the 2-rd level of CLADR</d>
+        <h><c centered="true"><d l="ru">Обозначение<br/>(District\Ext)</d><d l="en">Sign<br/>(District\Ext)</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+        <r><c><d l="ru">АО</d><d l="en">AA</d></c><c><d l="ru">Автономный округ (неактуально)</d><d l="en">Autonomous area</d></c></r>
+        <!--<r><c><d l="ru">кожуун</d><d l="en">kozhuun</d></c><c><d l="ru">Кожуун</d><d l="en">kozhuun</d></c></r>-->
+        <r><c><d l="ru">г</d><d l="en">city</d></c><c><d l="ru">Город</d><d l="en">City</d></c></r>
+		<r><c><d l="ru">г.о.</d><d l="en"></d></c><c><d l="ru">Городской округ (неактуально)</d><d l="en">City</d></c></r>
+		 <r><c><d l="ru">п</d><d l="en">s</d></c><c><d l="ru">Поселение</d><d l="en">Settlement</d></c></r>
+		<r><c><d l="ru">р-н</d><d l="en">distr</d></c><c><d l="ru">Район</d><d l="en">district</d></c></r>
+        <!--<r><c><d l="ru">тер</d><d l="en">ter</d></c><c><d l="ru">Территория</d><d l="en">territory</d></c></r>-->
+        <r><c><d l="ru">у</d><d l="en">u</d></c><c><d l="ru">Улус</d><d l="en">ulus</d></c></r>
+    </list>
+	
+    <list id="10" name="address-3">
+        <d l="ru">Территориальное деление 3-го уровня по КЛАДР</d>
+        <d l="en">Territorial division of the 3-rd level of CLADR</d>
+        <h><c centered="true"><d l="ru">Обозначение<br/>(City\Ext)</d><d l="en">Sign<br/>(City\Ext)</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+        <r><c><d l="ru">волость</d><d l="en">volost</d></c><c><d l="ru">Волость (неактуально)</d><d l="en">Volost</d></c></r>
+        <r><c><d l="ru">г</d><d l="en">city</d></c><c><d l="ru">Город</d><d l="en">City</d></c></r>
+		<r><c><d l="ru">дп</d><d l="en">dc</d></c><c><d l="ru">Дачный поселок (неактуально)</d><d l="en">Dacha community</d></c></r>
+		<r><c><d l="ru">массив</d><d l="en"></d></c><c><d l="ru">Массив</d><d l="en"></d></c></r>
+        <!--<r><c><d l="ru">кп</d><d l="en">rc</d> </c><c><d l="ru">Курортный поселок</d><d l="en">Resort community</d></c></r>-->
+         <r><c><d l="ru">п</d><d l="en">s</d></c><c><d l="ru">Поселение</d><d l="en">Settlement</d></c></r>
+		<r><c><d l="ru">п/о</d><d l="en">p/o</d></c><c><d l="ru">Почтовое отделение (неактуально)</d><d l="en">Post office</d></c></r>
+        <r><c><d l="ru">пгт</d><d l="en">uts</d></c><c><d l="ru">Поселок городского типа</d><d l="en">Urban-type settlement</d></c></r>
+        <r><c><d l="ru">рп</d><d l="en">is</d></c><c><d l="ru">Рабочий поселок</d><d l="en">Industrial settlement</d></c></r>
+        <r><c><d l="ru">с</d><d l="en">s</d></c><c><d l="ru">Село</d><d l="en">Settlement</d></c></r>
+		<r><c><d l="ru">с/а</d><d l="en">r/a</d></c><c><d l="ru">Сельская администрация</d><d l="en">Rural administration</d></c></r>
+        <r><c><d l="ru">с/мо</d><d l="en">r/me</d></c><c><d l="ru">Сельское муниципальное образование</d><d l="en">Rural municipal entity</d></c></r>
+        <r><c><d l="ru">с/о</d><d l="en">r/d</d></c><c><d l="ru">Сельский округ</d><d l="en">Rural district</d></c></r>
+        <r><c><d l="ru">с/п</d><d l="en">r/s</d></c><c><d l="ru">Сельское поселение</d><d l="en">Rural settlement</d></c></r>
+        <r><c><d l="ru">с/с</d><d l="en">s/s</d></c><c><d l="ru">Сельсовет</d><d l="en">Soviet of the settlement</d></c></r>
+        <!--<r><c><d l="ru">сумон</d><d l="en">sumon</d></c><c><d l="ru">Сумон</d><d l="en">Sumon</d></c></r>-->
+        <r><c><d l="ru">тер</d><d l="en">ter</d></c><c><d l="ru">Территория</d><d l="en">Territory</d></c></r>
+    </list>
+	
+    <list id="11" name="address-4">
+        <d l="ru">Территориальное деление 4-го уровня по КЛАДР</d>
+        <d l="en">Territorial division of the 4th level of CLADR</d>
+        <h><c centered="true"><d l="ru">Обозначение<br/>(Village\Ext)</d><d l="en">Sign<br/>(Village\Ext)</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+        <r><c><d l="ru">аал</d><d l="en">aal</d></c><c><d l="ru">Аал</d><d l="en">Aal</d></c></r>
+        <r><c><d l="ru">автодорога</d><d l="en">highway</d></c><c><d l="ru">Автодорога</d><d l="en">Highway</d></c></r>
+        <r><c><d l="ru">арбан</d><d l="en">arban</d></c><c><d l="ru">Арбан</d><d l="en">Arban</d></c></r>
+        <r><c><d l="ru">аул</d><d l="en">aul</d></c><c><d l="ru">Аул</d><d l="en">Aul</d></c></r>
+        <!--<r><c><d l="ru">волость</d><d l="en">volost</d></c><c><d l="ru">Волость</d><d l="en">Volost</d></c></r>-->
+        <r><c><d l="ru">в-ки</d><d l="en"></d></c><c><d l="ru">Выселки</d><d l="en"></d></c></r>
+		<r><c><d l="ru">высел</d><d l="en">sttlmnt</d></c><c><d l="ru">Выселки(ок)</d><d l="en">Settlement(s)</d></c></r>
+        <r><c><d l="ru">г</d><d l="en">c</d></c><c><d l="ru">Город</d><d l="en">City</d></c></r>
+        <r><c><d l="ru">г-к</d><d l="en">town</d></c><c><d l="ru">Городок</d><d l="en">Town</d></c></r>
+		<r><c><d l="ru">гп</d><d l="en">uv</d></c><c><d l="ru">Городской поселок</d><d l="en">Urban village</d></c></r>
+        <r><c><d l="ru">д</d><d l="en">v </d></c><c><d l="ru">Деревня</d><d l="en">Village</d></c></r>
+		<r><c><d l="ru">д.</d><d l="en">v.</d></c><c><d l="ru">Деревня</d><d l="en">Village</d></c></r>
+        <r><c><d l="ru">дп</d><d l="en">dc</d></c><c><d l="ru">Дачный поселок</d><d l="en">Dacha community</d></c></r>
+        <r><c><d l="ru">ж/д бл-ст</d><d l="en"></d></c><c><d l="ru">Железнодорожный блокпост</d><d l="en"></d></c></r>
+		<r><c><d l="ru">ж/д о.п.</d><d l="en"></d></c><c><d l="ru">Железнодорожный остановочный пункт</d><d l="en"></d></c></r>
+		<r><c><d l="ru">ж/д п.п.</d><d l="en"></d></c><c><d l="ru">Железнодорожный путевой пост</d><d l="en"></d></c></r>
+		<r><c><d l="ru">ж/д пл-ка</d><d l="en"></d></c><c><d l="ru">Железнодорожная площадка</d><d l="en"></d></c></r>
+		<r><c><d l="ru">ж/д рзд</d><d l="en"></d></c><c><d l="ru">Железнодорожный разъезд</d><d l="en"></d></c></r>
+		<r><c><d l="ru">ж/д ст</d><d l="en"></d></c><c><d l="ru">Железнодорожная станция</d><d l="en"></d></c></r>
+		<r><c><d l="ru">ж/д_будка</d><d l="en">r/w_hut</d></c><c><d l="ru">Железнодорожная будка</d><d l="en">Railway hut</d></c></r>
+        <r><c><d l="ru">ж/д_казарм</d><d l="en">r/w_barracks</d></c><c><d l="ru">Железнодорожная казарма</d><d l="en">Railway barracks</d></c></r>
+		<r><c><d l="ru">ж/д_оп</d><d l="en">r/w_fs/ps</d></c><c><d l="ru">ж/д останов. (обгонный) пункт</d><d l="en">Railway flag/passing station</d></c></r>
+        <r><c><d l="ru">ж/д_платф</d><d l="en">r/w_platf</d></c><c><d l="ru">Железнодорожная платформа</d><d l="en">Railway platform</d></c></r>
+        <r><c><d l="ru">ж/д_пост</d><d l="en">r/w_office</d></c><c><d l="ru">Железнодорожный пост</d><d l="en">Railway office</d></c></r>
+        <r><c><d l="ru">ж/д_рзд</d><d l="en">r/w_jnctn</d></c><c><d l="ru">Железнодорожный разъезд</d><d l="en">Railway junction</d></c></r>
+        <r><c><d l="ru">ж/д_ст</d> <d l="en">r/w_st</d></c><c><d l="ru">Железнодорожная станция</d><d l="en">Railway station</d></c></r>
+        <r><c><d l="ru">жилзона</d><d l="en"></d></c><c><d l="ru">Жилая зона (неактуально)</d><d l="en"></d></c></r>
+		<r><c><d l="ru">жилрайон</d><d l="en"></d></c><c><d l="ru">Жилой район</d><d l="en"></d></c></r>
+		<r><c><d l="ru">заимка</d><d l="en">small settlement</d></c><c><d l="ru">Заимка</d><d l="en">Small settlement</d></c></r>
+        <r><c><d l="ru">казарма</d><d l="en">barrack</d></c><c><d l="ru">Казарма</d><d l="en">Barrack</d></c></r>
+        <r><c><d l="ru">кв-л</d><d l="en">block</d></c><c><d l="ru">Квартал</d><d l="en">Block</d></c></r>
+        <r><c><d l="ru">кордон</d><d l="en">cordon</d></c><c><d l="ru">Кордон</d><d l="en">Cordon</d></c></r>
+        <r><c><d l="ru">кп</d><d l="en">rs</d></c><c><d l="ru">Курортный поселок</d><d l="en">Resort settlement</d></c></r>
+        <r><c><d l="ru">лпх</d><d l="en">le</d></c><c><d l="ru">Леспромхоз</d><d l="en">Logging enterprise</d></c></r>
+        <r><c><d l="ru">м</d><d l="en">b</d></c><c><d l="ru">Местечко</d><d l="en">borough</d></c></r>
+        <r><c><d l="ru">массив</d><d l="en"></d></c><c><d l="ru">Массив</d><d l="en"></d></c></r>
+		<r><c><d l="ru">мкр</d><d l="en">mdt</d></c><c><d l="ru">Микрорайон</d><d l="en">micro-district</d></c></r>
+        <r><c><d l="ru">нп</d><d l="en">il</d></c><c><d l="ru">Населенный пункт</d><d l="en">Inhabited locality</d></c></r>
+		<r><c><d l="ru">нп.</d><d l="en">il.</d></c><c><d l="ru">Населенный пункт</d><d l="en">Inhabited locality</d></c></r>
+        <r><c><d l="ru">остров</d><d l="en">island</d></c><c><d l="ru">Остров</d><d l="en">Island</d></c></r>
+        <r><c><d l="ru">п</d><d l="en"></d></c><c><d l="ru">Поселение</d><d l="en"></d></c></r>
+		<r><c><d l="ru">п.</d><d l="en">s</d></c><c><d l="ru">Поселок</d><d l="en">Settlement</d></c></r>
+        <r><c><d l="ru">п.ж/д ст.</d><d l="en"></d></c><c><d l="ru">Поселок при железнодорожной станции</d><d l="en"></d></c></r>
+		<r><c><d l="ru">п.ст.</d><d l="en"></d></c><c><d l="ru">Поселок при станции</d><d l="en"></d></c></r>
+		<r><c><d l="ru">п/о</d><d l="en">p/o</d></c><c><d l="ru">Почтовое отделение</d><d l="en">Post office</d></c></r>
+        <!--<r><c><d l="ru">п/р</d><d l="en">p/r</d></c><c><d l="ru">Планировочный район</d><d l="en">Planning region</d></c></r>-->
+        <r><c><d l="ru">п/ст</d><d l="en">s/st</d></c><c><d l="ru">Поселок и(при) станция(и)</d><d l="en">Settlement and (at) station</d></c></r>
+        <r><c><d l="ru">пгт</d><d l="en">uts</d></c><c><d l="ru">Поселок городского типа</d><d l="en">Urban type settlement</d></c></r>
+        <r><c><d l="ru">п-к</d><d l="en"></d></c><c><d l="ru">Починок</d><d l="en"></d></c></r>
+	    <r><c><d l="ru">пл.р-н</d><d l="en"></d></c><c><d l="ru">Планировочный район</d><d l="en"></d></c></r>
+		<r><c><d l="ru">погост</d><d l="en">churchyard</d></c><c><d l="ru">Погост</d><d l="en">Churchyard</d></c></r>
+		<r><c><d l="ru">пос.рзд</d><d l="en"></d></c><c><d l="ru">Поселок разъезда</d><d l="en"></d></c></r>
+		<r><c><d l="ru">пос.рзд.</d><d l="en"></d></c><c><d l="ru">Поселок разъезда</d><d l="en"></d></c></r>
+        <r><c><d l="ru">починок</d><d l="en">pochinok</d></c><c><d l="ru">Починок</d><d l="en">Pochinok</d></c></r>
+        <r><c><d l="ru">промзона</d><d l="en">ind/a</d></c><c><d l="ru">Промышленная зона</d><d l="en">Industrial area</d></c></r>
+        <r><c><d l="ru">рзд</d><d l="en">jnctn</d></c><c><d l="ru">Разъезд</d><d l="en">Junction</d></c></r>
+		<r><c><d l="ru">рзд.</d><d l="en">jnctn</d></c><c><d l="ru">Разъезд</d><d l="en">Junction</d></c></r>
+        <r><c><d l="ru">р-н</d><d l="en">distr</d></c><c><d l="ru">Район</d><d l="en">District</d></c></r>
+		<r><c><d l="ru">рп</d><d l="en">island</d></c><c><d l="ru">Рабочий поселок</d><d l="en">Industrial settlement</d></c></r>
+		<r><c><d l="ru">рп.</d><d l="en">island</d></c><c><d l="ru">Рабочий поселок</d><d l="en">Industrial settlement</d></c></r>
+        <r><c><d l="ru">с</d><d l="en">s</d></c><c><d l="ru">Село</d><d l="en">Settlement</d></c></r>
+		<r><c><d l="ru">с.</d><d l="en">s</d></c><c><d l="ru">Село</d><d l="en">Settlement</d></c></r>
+        <r><c><d l="ru">сл</d><d l="en">ss</d></c><c><d l="ru">Слобода</d><d l="en">suburn settlement</d></c></r>
+        <r><c><d l="ru">снт</d><d l="en">n-cgp</d></c><c><d l="ru">Садовое неком-е товарищество</d><d l="en">Non-commersial gardening partnership</d></c></r>
+        <r><c><d l="ru">сп</d><d l="en"></d></c><c><d l="ru">Сельский поселок</d><d l="en"></d></c></r>
+		<r><c><d l="ru">сп.</d><d l="en"></d></c><c><d l="ru">Сельский поселок</d><d l="en"></d></c></r>
+		<r><c><d l="ru">ст</d><d l="en">st</d></c><c><d l="ru">Станция</d><d l="en">station</d></c></r>
+		<r><c><d l="ru">ст.</d><d l="en">st</d></c><c><d l="ru">Станция</d><d l="en">station</d></c></r>
+        <r><c><d l="ru">ст-ца</d><d l="en">stnts</d></c><c><d l="ru">Станица</d><d l="en">Cossack village (stanitsa)</d></c></r>
+        <r><c><d l="ru">тер</d><d l="en">ter</d></c><c><d l="ru">Территория</d><d l="en">territory</d></c></r>
+		<r><c><d l="ru">тер. СНТ</d><d l="en">ter</d></c><c><d l="ru">Территория садоводческого некоммерческого товарищества (неактуально)</d><d l="en"></d></c></r>
+        <r><c><d l="ru">у</d><d l="en">u </d></c><c><d l="ru">Улус</d><d l="en">Ulus</d></c></r>
+        <r><c><d l="ru">х</d><d l="en">kh</d></c><c><d l="ru">Хутор</d><d l="en">Khutor</d></c></r>
+		<r><c><d l="ru">х.</d><d l="en">kh</d></c><c><d l="ru">Хутор</d><d l="en">Khutor</d></c></r>
+    </list>
+	
+    <list id="12" name="address-5">
+        <d l="ru">Территориальное деление 5-го уровня по КЛАДР</d>
+        <d l="en">Territorial division of the 5-rd level of CLADR</d>
+        <h><c centered="true"><d l="ru">Обозначение<br/>(Street\Ext)</d><d l="en">Sign<br/>(Street\Ext)</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+        <r><c><d l="ru">а/я</d><d l="en"></d></c><c><d l="ru">а/я</d><d l="en"></d></c></r>
+		<r><c><d l="ru">аал</d><d l="en">aal</d></c><c><d l="ru">Аал</d><d l="en">Aal</d></c></r>
+		<r><c><d l="ru">аллея</d><d l="en">alley</d></c><c><d l="ru">Аллея</d><d l="en">Alley</d></c></r>
+		<r><c><d l="ru">берег</d><d l="en"></d></c><c><d l="ru">Берег</d><d l="en"></d></c></r>
+		<!--<r><c><d l="ru">арбан</d><d l="en">arban</d></c><c><d l="ru">Арбан</d><d l="en">Arban</d></c></r>-->
+		<!--<r><c><d l="ru">аул</d><d l="en">aul</d></c><c><d l="ru">Аул</d><d l="en">Aul</d></c></r>-->
+		<r><c><d l="ru">б-р</d><d l="en">b-d</d></c><c><d l="ru">Бульвар</d><d l="en">Boulevard</d></c></r>
+		<r><c><d l="ru">вал</d><d l="en">bar</d></c><c><d l="ru">Вал</d><d l="en">Bar</d></c></r>
+		<r><c><d l="ru">въезд</d><d l="en">entry</d></c><c><d l="ru">Въезд</d><d l="en">Entry</d></c></r>
+		<!--<r><c><d l="ru">высел</d><d l="en">sttlmnt</d></c><c><d l="ru">Выселки(ок)</d><d l="en">Settlement(s)</d></c></r>-->
+		<r><c><d l="ru">городок</d><d l="en">town</d></c><c><d l="ru">Городок</d><d l="en">Town</d></c></r>
+		<r><c><d l="ru">гск</d><d l="en">gsc</d></c><c><d l="ru">Гаражно-строительный кооперат</d><d l="en">Garage construction co-operative</d></c></r>
+		<r><c><d l="ru">д</d><d l="en">v</d></c><c><d l="ru">Деревня</d><d l="en">Village</d></c></r>
+		<r><c><d l="ru">днп</d><d l="en"></d></c><c><d l="ru">Дорога</d><d l="en">Road</d></c></r>
+		<r><c><d l="ru">дор</d><d l="en">r</d></c><c><d l="ru">Дорога</d><d l="en">Road</d></c></r>
+		<r><c><d l="ru">ж/д_будка</d><d l="en">r/w_hut</d></c><c><d l="ru">Железнодорожная будка</d><d l="en">Railway hut</d></c></r>
+		<r><c><d l="ru">ж/д_казарм</d><d l="en">r/w_barracks</d></c><c><d l="ru">Железнодорожная казарма</d><d l="en">Railway barracks</d></c></r>
+		<r><c><d l="ru">ж/д_оп</d><d l="en">r/w_fs/ps</d></c><c><d l="ru">ж/д останов. (обгонный) пункт</d><d l="en">Railway flag/passing station</d></c></r>
+		<!--<r><c><d l="ru">ж/д_платф</d><d l="en">r/w_platf</d></c><c><d l="ru">Железнодорожная платформа</d><d l="en">Railway platform</d></c></r>-->
+		<r><c><d l="ru">ж/д_пост</d><d l="en">r/w_office</d></c><c><d l="ru">Железнодорожный пост</d><d l="en">Railway office</d></c></r>
+		<r><c><d l="ru">ж/д_рзд</d><d l="en">r/w_jnctn</d></c><c><d l="ru">Железнодорожный разъезд</d><d l="en">Railway junction</d></c></r>
+		<r><c><d l="ru">ж/д_ст</d><d l="en">r/w_st</d></c><c><d l="ru">Железнодорожная станция</d><d l="en">Railway station</d></c></r>
+		<r><c><d l="ru">ж/р</d><d l="en"></d></c><c><d l="ru">Жилой район</d><d l="en"></d></c></r>
+		<r><c><d l="ru">жт</d><d l="en">s/p</d></c><c><d l="ru">Животноводческая точка</d><d l="en">Stockraising point</d></c></r>
+		<r><c><d l="ru">заезд</d><d l="en">stpvr</d></c><c><d l="ru">Заезд</d><d l="en">Stopover</d></c></r>
+		<r><c><d l="ru">зона</d><d l="en"></d></c><c><d l="ru">Зона</d><d l="en"></d></c></r>
+		<r><c><d l="ru">казарма</d><d l="en">barracks</d></c><c><d l="ru">Казарма</d><d l="en">Barracks</d></c></r>
+		<!--<r><c><d l="ru">канал</d><d l="en">chnnl</d></c><c><d l="ru">Канал</d><d l="en">Channel</d></c></r>-->
+		<r><c><d l="ru">кв-л</d><d l="en">block</d></c><c><d l="ru">Квартал</d><d l="en">Block</d></c></r>
+		<r><c><d l="ru">км</d><d l="en">km</d></c><c><d l="ru">Километр</d><d l="en">kilometer</d></c></r>
+		<r><c><d l="ru">кольцо</d><d l="en">rng</d></c><c><d l="ru">Кольцо</d><d l="en">Ring</d></c></r>
+		<!--<r><c><d l="ru">коса</d><d l="en">spit</d></c><c><d l="ru">Коса</d><d l="en">Spit</d></c></r>-->
+		<r><c><d l="ru">линия</d><d l="en">line</d></c><c><d l="ru">Линия</d><d l="en">Line</d></c></r>
+		<!--<r><c><d l="ru">лпх</d><d l="en">le</d></c><c><d l="ru">Леспромхоз</d><d l="en">Logging enterprise</d></c></r>-->
+		<r><c><d l="ru">м</d><d l="en">b</d></c><c><d l="ru">Местечко</d><d l="en">borough</d></c></r>
+		<r><c><d l="ru">мгстр.</d><d l="en"></d></c><c><d l="ru">Магистраль</d><d l="en"></d></c></r>
+		<r><c><d l="ru">местность</d><d l="en"></d></c><c><d l="ru">Местность</d><d l="en"></d></c></r>
+		<r><c><d l="ru">месторожд.</d><d l="en"></d></c><c><d l="ru">Месторождение</d><d l="en"></d></c></r>
+		<r><c><d l="ru">мкр</d><d l="en">mdt</d></c><c><d l="ru">Микрорайон</d><d l="en">micro-district</d></c></r>
+		<r><c><d l="ru">мост</d><d l="en">brdg</d></c><c><d l="ru">Мост</d><d l="en">Bridge</d></c></r>
+		<r><c><d l="ru">н/п</d><d l="en"></d></c><c><d l="ru">Некоммерческое партнерство</d><d l="en"></d></c></r>
+		<r><c><d l="ru">наб</d><d l="en">bank</d></c><c><d l="ru">Набережная</d><d l="en">Bank</d></c></r>
+		<r><c><d l="ru">нп</d><d l="en">il</d></c><c><d l="ru">Населенный пункт</d><d l="en">Inhabited locality</d></c></r>
+		<r><c><d l="ru">остров</d><d l="en">island</d></c><c><d l="ru">Остров</d><d l="en">Island</d></c></r>
+		<r><c><d l="ru">п</d><d l="en">s</d></c><c><d l="ru">Поселок</d><d l="en">Settlement</d></c></r>
+		<r><c><d l="ru">п/о</d><d l="en">p/o</d></c><c><d l="ru">Почтовое отделение</d><d l="en">Post office</d></c></r>
+		<r><c><d l="ru">п/р</d><d l="en">п/р</d></c><c><d l="ru">Планировочный район</d><d l="en">Planning district</d></c></r>
+		<r><c><d l="ru">п/ст</d><d l="en">s/st</d></c><c><d l="ru">Поселок и(при) станция(и)</d><d l="en">Settlement and (at) station</d></c></r>
+		<r><c><d l="ru">парк</d><d l="en">park</d></c><c><d l="ru">Парк</d><d l="en">Park</d></c></r>
+		<r><c><d l="ru">пер</d><d l="en">sd str</d></c><c><d l="ru">Переулок</d><d l="en">Side street</d></c></r>
+		<r><c><d l="ru">переезд</d><d l="en">crssng</d></c><c><d l="ru">Переезд</d><d l="en">Crossing</d></c></r>
+		<r><c><d l="ru">пл</d><d l="en">sq</d></c><c><d l="ru">Площадь</d><d l="en">Square</d></c></r>
+		<r><c><d l="ru">платф</d><d l="en">pltf</d></c><c><d l="ru">Платформа</d><d l="en">Platform</d></c></r>
+		<r><c><d l="ru">пл-ка</d><d l="en">grnd</d></c><c><d l="ru">Площадка</d><d l="en">Ground</d></c></r>
+		<r><c><d l="ru">порт</d><d l="en">port</d></c><c><d l="ru">Порт</d><d l="en">Port</d></c></r>
+		<!--<r><c><d l="ru">полустанок</d><d l="en">halt</d></c><c><d l="ru">Полустанок</d><d l="en">Halt</d></c></r>-->
+		<!--<r><c><d l="ru">починок</d><d l="en">pochinok</d></c><c><d l="ru">Починок</d><d l="en">Pochinok</d></c></r>-->
+		<r><c><d l="ru">пр-кт</d><d l="en">av</d></c><c><d l="ru">Проспект</d><d l="en">Avenue</d></c></r>
+		<r><c><d l="ru">проезд</d><d l="en">pssg</d></c><c><d l="ru">Проезд</d><d l="en">Passage</d></c></r>
+		<r><c><d l="ru">промзона</d><d l="en"></d></c><c><d l="ru">Промышленная зона</d><d l="en"></d></c></r>
+		<r><c><d l="ru">просек</d><d l="en">thr/c</d></c><c><d l="ru">Просек</d><d l="en">Throughcut</d></c></r>
+		<r><c><d l="ru">проселок</d><d l="en">cr </d></c><c><d l="ru">Проселок (неактуально)</d><d l="en">Country road</d></c></r>
+		<!--<r><c><d l="ru">проток</d><d l="en">chnnl</d></c><c><d l="ru">Проток</d><d l="en">Channel</d></c></r>-->
+		<r><c><d l="ru">проулок</d><d l="en">lane</d></c><c><d l="ru">Проулок</d><d l="en">Lane</d></c></r>
+		<r><c><d l="ru">рзд</d><d l="en">jnctn</d></c><c><d l="ru">Разъезд</d><d l="en">Junction</d></c></r>
+		<r><c><d l="ru">р-н</d><d l="en">distr</d></c><c><d l="ru">Район</d><d l="en">District</d></c></r>
+		<r><c><d l="ru">ряд</d><d l="en">array</d></c><c><d l="ru">Ряд</d><d l="en">Array</d></c></r>
+		<r><c><d l="ru">ряды</d><d l="en">arrays</d></c><c><d l="ru">Ряды</d><d l="en">Arrays</d></c></r>
+		<r><c><d l="ru">с</d><d l="en">s</d></c><c><d l="ru">Село</d><d l="en">Settlement</d></c></r>
+		<r><c><d l="ru">с/т</d><d l="en">gp</d></c><c><d l="ru">Садовое товарищество</d><d l="en">gardening partnership</d></c></r>
+		<r><c><d l="ru">сад</d><d l="en">garden</d></c><c><d l="ru">Сад</d><d l="en">Garden</d></c></r>
+		<r><c><d l="ru">сзд.</d><d l="en"></d></c><c><d l="ru">Съезд</d><d l="en"></d></c></r>
+		<r><c><d l="ru">сквер</d><d l="en">pg</d></c><c><d l="ru">Сквер</d><d l="en">Public garden</d></c></r>
+		<r><c><d l="ru">сл</d><d l="en">ss</d></c><c><d l="ru">Слобода</d><d l="en">suburn settlement</d></c></r>
+		<r><c><d l="ru">снт</d><d l="en">n-cgp</d></c><c><d l="ru">Садовое некоммерческое товарищество</d><d l="en">Non-commersial gardening partnership</d></c></r>
+		<r><c><d l="ru">спуск</d><d l="en">slope</d></c><c><d l="ru">Спуск</d><d l="en">Slope</d></c></r>
+		<r><c><d l="ru">ст</d><d l="en">st</d></c><c><d l="ru">Станция</d><d l="en">Station</d></c></r>
+		<r><c><d l="ru">стр</d><d l="en">strctr</d></c><c><d l="ru">Строение</d><d l="en">Structure</d></c></r>
+		<r><c><d l="ru">тер</d><d l="en">terr</d></c><c><d l="ru">Территория</d><d l="en">territory</d></c></r>
+		<r><c><d l="ru">тер. ГСК</d><d l="en"></d></c><c><d l="ru">Территория гаражно-строительного кооператива</d><d l="en"></d></c></r>
+		<r><c><d l="ru">тер. ДНО</d><d l="en"></d></c><c><d l="ru">Территория дачного некоммерческого объединения</d><d l="en"></d></c></r>
+		<r><c><d l="ru">тер. ДНП</d><d l="en"></d></c><c><d l="ru">Территория дачного некоммерческого партнерства</d><d l="en"></d></c></r>
+		<r><c><d l="ru">тер. ДНТ</d><d l="en"></d></c><c><d l="ru">Территория дачного некоммерческого товарищества</d><d l="en"></d></c></r>
+		<r><c><d l="ru">тер. ДПК</d><d l="en"></d></c><c><d l="ru">Территория дачного потребительского кооператива</d><d l="en"></d></c></r>
+		<r><c><d l="ru">тер. ОНО</d><d l="en"></d></c><c><d l="ru">Территория огороднического некоммерческого объединения</d><d l="en"></d></c></r>
+		<r><c><d l="ru">тер. ОНП</d><d l="en"></d></c><c><d l="ru">Территория огороднического некоммерческого партнерства</d><d l="en"></d></c></r>
+		<r><c><d l="ru">тер. ОНТ</d><d l="en"></d></c><c><d l="ru">Территория огороднического некоммерческого товарищества</d><d l="en"></d></c></r>
+		<r><c><d l="ru">тер. ОПК</d><d l="en"></d></c><c><d l="ru">Территория огороднического потребительского кооператива (неактуально)</d><d l="en"></d></c></r>
+		<r><c><d l="ru">тер. ПК</d><d l="en"></d></c><c><d l="ru">Территория природного комплекса</d><d l="en"></d></c></r>
+		<r><c><d l="ru">тер. СНО</d><d l="en"></d></c><c><d l="ru">Территория садоводческого некоммерческого объединения</d><d l="en"></d></c></r>
+		<r><c><d l="ru">тер. СНП</d><d l="en"></d></c><c><d l="ru">Территория садоводческого некоммерческого партнерства</d><d l="en"></d></c></r>
+		<r><c><d l="ru">тер. СНТ</d><d l="en"></d></c><c><d l="ru">Территория садоводческого некоммерческого товарищества</d><d l="en"></d></c></r>
+		<r><c><d l="ru">тер. СПК</d><d l="en"></d></c><c><d l="ru">Территория сельскохозяйственного производственного кооператива</d><d l="en"></d></c></r>
+		<r><c><d l="ru">тер. ТСЖ</d><d l="en"></d></c><c><d l="ru">Территория товарищества собственников жилья</d><d l="en"></d></c></r>
+		<r><c><d l="ru">тер. ТСН</d><d l="en"></d></c><c><d l="ru">Территория товарищества собственников недвижимости</d><d l="en"></d></c></r>
+		<r><c><d l="ru">тер. СОСН</d><d l="en"></d></c><c><d l="ru">Территория ведения гражданами садоводства или огородничества для собственных нужд </d><d l="en"></d></c></r>
+		<r><c><d l="ru">тер.ф.х.</d><d l="en"></d></c><c><d l="ru">Территория фермерского хозяйства</d><d l="en"></d></c></r>
+		<r><c><d l="ru">тракт</d><d l="en">h/r</d></c><c><d l="ru">Тракт</d><d l="en">High road</d></c></r>
+		<r><c><d l="ru">туп</d><d l="en">d/e</d></c><c><d l="ru">Тупик</d><d l="en">Dead end</d></c></r>
+		<r><c><d l="ru">ул</d><d l="en">str</d></c><c><d l="ru">Улица</d><d l="en">Street</d></c></r>
+		<r><c><d l="ru">ус.</d><d l="en">str</d></c><c><d l="ru">Усадьба</d><d l="en">Street</d></c></r>
+		<r><c><d l="ru">уч-к</d><d l="en">sctn</d></c><c><d l="ru">Участок</d><d l="en">Section</d></c></r>
+		<r><c><d l="ru">ф/х</d><d l="en"></d></c><c><d l="ru">Фермерское хозяйство</d><d l="en">Street</d></c></r>
+		<r><c><d l="ru">ферма</d><d l="en">farm</d></c><c><d l="ru">Ферма</d><d l="en">Farm</d></c></r>
+		<r><c><d l="ru">х</d><d l="en">kh</d></c><c><d l="ru">Хутор</d><d l="en">Khutor</d></c></r>
+		<r><c><d l="ru">ш</d><d l="en">hw</d></c><c><d l="ru">Шоссе</d><d l="en">Highway</d></c></r>
+    </list>
+	
+    <list id="13" name="phone-type">
+        <d l="ru">Тип номера телефона</d>
+        <d l="en">Type of phone number</d>
+        <h><c centered="true"><d l="ru">Идентификатор<br/>(ID)</d><d l="en">Identifier<br/>(ID)</d></c><c><d l="ru">Описание<br/>(Text)</d><d l="en">Description<br/>(Text)</d></c></h>
+        <r><c><d l="ru">1</d><d l="en">1</d></c><c><d l="ru">Мобильный телефон</d><d l="en">Cell phone number</d></c></r>
+        <r><c><d l="ru">2</d><d l="en">2</d></c><c><d l="ru">Домашний телефон</d><d l="en">Home phone number</d></c></r>
+        <r><c><d l="ru">3</d><d l="en">3</d></c><c><d l="ru">Рабочий телефон</d><d l="en">Office phone number</d></c></r>
+        <r><c><d l="ru">4</d><d l="en">4</d></c><c><d l="ru">Телефон организации</d><d l="en">Organization phone number</d></c></r>
+        <r><c><d l="ru">10</d><d l="en">10</d></c><c><d l="ru">Другой</d><d l="en">Other</d></c></r>
+    </list>
+
+    <list id="14" name="getTaxServiceLPInfoCaps">
+        <d l="ru">Параметры подзапроса в ФНС России сведений ЕГРЮЛ</d>
+        <d l="en">Parameters of a subrequest to FTS of Russia of USRLE data</d>
+        <r>
+            <c>
+                <d l="ru">
+                    <br/>Параметры подзапроса в ФНС устанавливаются строкой формата: <b>X</b><sub>1</sub><b>X</b><sub>2</sub><b>X</b><sub>3</sub><b>X</b><sub>4</sub><b>X</b><sub>5</sub><b>X</b><sub>6</sub><b>X</b><sub>7</sub><b>X</b><sub>8</sub><b>X</b><sub>9</sub><b>X</b><sub>10</sub><b>X</b><sub>11</sub><b>X</b><sub>12</sub><b>X</b><sub>13</sub><b>X</b><sub>14</sub><b>X</b><sub>15</sub><b>X</b><sub>16</sub><b>X</b><sub>17</sub><b>X</b><sub>18</sub><b>X</b><sub>19</sub><b>X</b><sub>20</sub><b>X</b><sub>21</sub><b>X</b><sub>22</sub><b>X</b><sub>23</sub><b>X</b><sub>24</sub><b>X</b><sub>25</sub><b>X</b><sub>26</sub><b>X</b><sub>27</sub><b>X</b><sub>28</sub><b>X</b><sub>29</sub><b>X</b><sub>30</sub><b>X</b><sub>31</sub><b>X</b><sub>32</sub><b>X</b><sub>33</sub><b>X</b><sub>34</sub><b>X</b><sub>35</sub><b>X</b><sub>36</sub>, где <b>X</b> указывает на получение сведений: 
+                  <br/><b class="l">X</b><sub>1</sub> - Основные сведения о ЮЛ<br/><b class="l">X</b><sub>2</sub> - Адрес (место нахождения) ЮЛ<br/><b class="l">X</b><sub>3</sub> - Сведения об уставном капитале<br/><b class="l">X</b><sub>4</sub> - Сведения о состоянии юридического лица<br/><b class="l">X</b><sub>5</sub> - Сведения об образовании ЮЛ<br/><b class="l">X</b><sub>6</sub> - Сведения о прекращении деятельности<br/><b class="l">X</b><sub>7</sub> - Сведения об учредителях – Российских ЮЛ<br/><b class="l">X</b><sub>8</sub> - Сведения об учредителях – Иностранных ЮЛ<br/><b class="l">X</b><sub>9</sub> - Сведения об учредителях – физических лицах<br/><b class="l">X</b><sub>10</sub> - Сведения об учредителях – Российская Федерация (ЮЛ управляющее долей собственника)<br/><b class="l">X</b><sub>11</sub> - Сведения об учредителях – Российская Федерация (ФЛ управляющее долей собственника)<br/><b class="l">X</b><sub>12</sub> - Сведения об учредителях – Субъект Российской Федерации (ЮЛ управляющее долей собственника)<br/><b class="l">X</b><sub>13</sub> - Сведения об учредителях – Субъект Российской Федерации (ФЛ управляющее долей собственника)<br/><b class="l">X</b><sub>14</sub> - Сведения об учредителях – Муниципальное образование (ЮЛ управляющее долей собственника)<br/><b class="l">X</b><sub>15</sub> - Сведения об учредителях – Муниципальное образование (ФЛ управляющее долей собственника)<br/><b class="l">X</b><sub>16</sub> - Сведения об учредителях – Паевой инвестиционный фонд (ЮЛ управляющее долей собственника)<br/><b class="l">X</b><sub>17</sub> - Сведения об учредителях – Паевой инвестиционный фонд (ФЛ управляющее долей собственника)<br/><b class="l">X</b><sub>18</sub> - Сведения о держателе реестра акционеров<br/><b class="l">X</b><sub>19</sub> - Сведения о ЮЛх – предшественниках при реорганизации<br/><b class="l">X</b><sub>20</sub> - Сведения о ЮЛх – преемниках при реорганизации<br/><b class="l">X</b><sub>21</sub> - Сведения о физ.лицах, имеющих право действовать без доверенности<br/><b class="l">X</b><sub>22</sub> - Сведения об управляющей компании<br/><b class="l">X</b><sub>23</sub> - Сведения о филиалах юридического лица<br/><b class="l">X</b><sub>24</sub> - Сведения о представительствах ЮЛ<br/><b class="l">X</b><sub>25</sub> - Сведения о видах экономической деятельности<br/><b class="l">X</b><sub>26</sub> - Сведения о постановке на учет в налоговом органе<br/><b class="l">X</b><sub>27</sub> - Сведения о регистрации в ПФ России<br/><b class="l">X</b><sub>28</sub> - Сведения о регистрации в ФСС России<br/><b class="l">X</b><sub>29</sub> - Сведения о регистрации в ФОМС России<br/><b class="l">X</b><sub>30</sub> - Сведения о лицензиях<br/><b class="l">X</b><sub>31</sub> - Сведения о записях в ЕГРЮЛ<br/><b class="l">X</b><sub>32</sub> - Сведения о выданных свидетельствах<br/><b class="l">X</b><sub>33</sub> - Сведения о долях в уставном капитале OOO, принадлежащих обществу<br/><b class="l">X</b><sub>34</sub> - Сведения о стоимости чистых активов акционерного общества<br/><b class="l">X</b><sub>35</sub> - Сведения о том, что общество находится в процессе уменьшения уставного капитала<br/><b class="l">X</b><sub>36</sub> - Сведения о начале процедуры реорганизации<br/>
+                    <br/>При этом каждый символ <b>X</b> может принимать следующие значения:
+                            <br/>
+                    <b class="l">0</b> - не выполнять запрос сведений
+                            <br/>
+                    <b class="l">1</b> - выполнить запрос информации по юридическому лицу - работодателю субъекта (физического лица), представленному в первом по порядку следования теге <b>Employer</b>
+                    <br/>
+                    <b class="l">2</b> - выполнить запрос информации по всем юридическим лицам - работодателям субъекта (физического лица)
+                            <br/>
+                    <b class="l">3</b> - выполнить запрос информации по субъекту - юридическому лицу
+                    </d>
+            </c>
+        </r>
+    </list>
+
+    
+    <list id="15" name="payment-history-caps">
+        <d l="ru">Тип запроса на получение платежной истории</d>
+        <d l="en"></d>
+        <h><c centered="true"><d l="ru">Код</d><d l="en">Code</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+        <r><c><d>0</d></c><c><d l="ru">Не запрашивать платежную историю (по умолчанию)</d><d l="en">No payment history request (default)</d></c></r>
+        <r><c><d>1</d></c><c><d l="ru">Запрашивать платежную историю у операторов последовательно в порядке убывания hit-rate до первого нахождения информации (на выходе данные по платежной истории только одного оператора - первого, у которого нашлась информация). Предоставлять исходные данные, а также сводные данные по платежам помесячно.</d><d l="en"></d></c></r>
+        <r><c><d>2</d></c><c><d l="ru">Запрашивать платежную историю у всех операторов. Предоставлять исходные данные, полученные от операторов.</d><d l="en"></d></c></r>
+        <r><c><d>3</d></c><c><d l="ru">Запрашивать платежную историю у всех операторов. Предоставлять исходные данные, а также сводные данные по платежам помесячно, полученные после объединения информации операторов.</d><d l="en"></d></c></r>
+    </list>
+
+  <list id="16" name="getTaxServiceIEInfoCaps">
+    <d l="ru">Параметры подзапроса в ФНС России сведений ЕГРИП</d>
+    <d l="en">Parameters of a subrequest to FTS of Russia of USRIE data</d>
+    <r>
+      <c>
+        <d l="ru">
+          <br/>Параметры подзапроса в ФНС устанавливаются строкой формата: <b>X</b><sub>1</sub><b>X</b><sub>2</sub><b>X</b><sub>3</sub><b>X</b><sub>4</sub><b>X</b><sub>5</sub><b>X</b><sub>6</sub><b>X</b><sub>7</sub><b>X</b><sub>8</sub><b>X</b><sub>9</sub><b>X</b><sub>10</sub><b>X</b><sub>11</sub><b>X</b><sub>12</sub><b>X</b><sub>13</sub><b>X</b><sub>14</sub>, где <b>X</b> указывает на получение сведений:
+          <br/><b class="l">X</b><sub>1</sub> - Основные сведения<br/><b class="l">X</b><sub>2</sub> - Регистрационные данные<br/><b class="l">X</b><sub>3</sub> - Сведения, идентифицирующие ФЛ<br/><b class="l">X</b><sub>4</sub> - Сведения о гражданстве<br/><b class="l">X</b><sub>5</sub> - Документ, подтверждающий приобретение дееспособности несовершеннолетним<br/><b class="l">X</b><sub>6</sub> - Сведения о видах экономической деятельности<br/><b class="l">X</b><sub>7</sub> - Сведения о постановке на учет в налоговом органе<br/><b class="l">X</b><sub>8</sub> - Сведения о регистрации в ПФ РФ<br/><b class="l">X</b><sub>9</sub> - Сведения о регистрации в ФСС РФ<br/><b class="l">X</b><sub>10</sub> - Сведения о регистрации в ФОМС<br/><b class="l">X</b><sub>11</sub> - Сведения о лицензиях<br/><b class="l">X</b><sub>12</sub> - Сведения о регистрации до 01.01.2004 г.<br/><b class="l">X</b><sub>13</sub> - Сведения о записях в ЕГРИП (внесенных по представленным документам)<br/><b class="l">X</b><sub>14</sub> - Сведения о выданных свидетельствах<br/>
+          <br/>При этом каждый символ <b>X</b> может принимать следующие значения:
+          <br/>
+          <b class="l">0</b> - не выполнять запрос сведений
+          <br/>
+          <b class="l">1</b> - выполнить запрос
+        </d>
+      </c>
+    </r>
+  </list>
+
+	<list id="17" name="sales-channel">
+        <d l="ru">Типы каналов продажи кредитного продукта</d><d l="en"></d>
+		<h><c centered="true"><d l="ru">Код</d><d l="en">Code</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+        <r><c><d>1</d></c><c><d l="ru">POS-точка</d><d l="en"></d></c></r>
+        <r><c><d>2</d></c><c><d l="ru">Отделение банка</d><d l="en"></d></c></r>
+        <r><c><d>3</d></c><c><d l="ru">Мини-офис банка</d><d l="en"></d></c></r>
+        <r><c><d>4</d></c><c><d l="ru">Интернет-сайт</d><d l="en"></d></c></r>
+        <r><c><d>5</d></c><c><d l="ru">Интернет-банк</d><d l="en"></d></c></r>
+        <r><c><d>6</d></c><c><d l="ru">Мобильный-банк</d><d l="en"></d></c></r>
+        <r><c><d>7</d></c><c><d l="ru">Телемаркетинг / Call – центр</d><d l="en"></d></c></r>
+        <r><c><d>8</d></c><c><d l="ru">Почта России</d><d l="en"></d></c></r>
+        <r><c><d>9</d></c><c><d l="ru">Аэропорт</d><d l="en"></d></c></r>
+        <r><c><d>10</d></c><c><d l="ru">Точки продаж партнеров Банка (Евросеть, ЦУМ и пр.)</d><d l="en"></d></c></r>    
+        <r><c><d>11</d></c><c><d l="ru">Интернет магазины партнеров</d><d l="en"></d></c></r>     
+        <r><c><d>102</d></c><c><d l="ru">Иное</d><d l="en"></d></c></r>
+    </list>
+
+	<list id="18" name="application-type">
+		<d l="ru">Типы кредитных заявок</d><d l="en"></d>
+		<h><c centered="true"><d l="ru">Код</d><d l="en">Code</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+		<r><c><d>1</d></c><c><d l="ru">Новый продукт</d><d l="en"></d></c></r>
+		<r><c><d>2</d></c><c><d l="ru">Увеличение кредитной линии по существующему продукту клиента</d><d l="en"></d></c></r>
+		<r><c><d>102</d></c><c><d l="ru">Иное</d><d l="en"></d></c></r>
+	</list>
+
+	<list id="19" name="application-origin">
+		<d l="ru">Инициатор кредитной заявки</d><d l="en"></d>
+		<h><c centered="true"><d l="ru">Код</d><d l="en">Code</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+		<r><c><d>1</d></c><c><d l="ru">Обращение клиента</d><d l="en"></d></c></r>
+		<r><c><d>2</d></c><c><d l="ru">Предложение банка</d><d l="en"></d></c></r>
+		<r><c><d>102</d></c><c><d l="ru">Иное</d><d l="en"></d></c></r>
+	</list>  
+
+	<list id="20" name="income-period">
+		<d l="ru">Типы периодов оценки дохода</d><d l="en"></d>
+		<h><c centered="true"><d l="ru">Код</d><d l="en">Code</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+		<r><c><d>1</d></c><c><d l="ru">Ежемесячный доход</d><d l="en"></d></c></r>
+		<r><c><d>2</d></c><c><d l="ru">Годовой доход</d><d l="en"></d></c></r>
+		<r><c><d>102</d></c><c><d l="ru">Иное</d><d l="en"></d></c></r>
+	</list>
+
+	<list id="21" name="income-confirm-doc">
+		<d l="ru">Типы подтверждения дохода заемщика</d><d l="en"></d>
+		<h><c centered="true"><d l="ru">Код</d><d l="en">Code</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+        <r><c><d>0</d></c><c><d l="ru">Подтверждающий документ не предоставлен</d><d l="en"></d></c></r>
+        <r><c><d>1</d></c><c><d l="ru">Справка 2-НДФЛ</d><d l="en"></d></c></r>
+        <r><c><d>2</d></c><c><d l="ru">Выписка по зарплатному счету</d><d l="en"></d></c></r>
+        <r><c><d>3</d></c><c><d l="ru">Доход подтвержден запросом работодателю</d><d l="en"></d></c></r>
+        <r><c><d>4</d></c><c><d l="ru">Трудовой договор</d><d l="en"></d></c></r>
+        <r><c><d>5</d></c><c><d l="ru">Доход подтвержден косвенно (выписка по счету, свидетельство о регистрации ТС и т.д.)</d><d l="en"></d></c></r>
+        <r><c><d>102</d></c><c><d l="ru">Иное</d><d l="en"></d></c></r>
+	</list>  
+  
+	<list id="22" name="car-property-confirm-doc">
+		<d l="ru">Типы подтверждения наличия автомобиля у заемщика</d>
+		<d l="en"></d>
+		<h><c centered="true"><d l="ru">Код</d><d l="en">Code</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+        <r><c><d>0</d></c><c><d l="ru">Подтверждающий документ не предоставлен</d><d l="en"></d></c></r>
+        <r><c><d>1</d></c><c><d l="ru">Паспорт технического средства (ПТС) или свидетельство о регистрации транспортного средства</d><d l="en"></d></c></r>
+        <r><c><d>2</d></c><c><d l="ru">Сведения об автотранспортном средстве заемщика подтверждены запросом в госорганы</d><d l="en"></d></c></r>
+        <r><c><d>102</d></c><c><d l="ru">Иное</d><d l="en"></d></c></r>
+	</list>  
+    
+	<list id="23" name="realty-property-confirm-doc">
+		<d l="ru">Типы подтверждения владения недвижимостью</d>
+		<d l="en"></d>
+		<h><c centered="true"><d l="ru">Код</d><d l="en">Code</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+        <r><c><d>0</d></c><c><d l="ru">Подтверждающий документ не предоставлен</d><d l="en"></d></c></r>
+        <r><c><d>1</d></c><c><d l="ru">Свидетельство государственной регистрации права собственности на жилую/нежилую недвижимость</d><d l="en"></d></c></r>
+        <r><c><d>2</d></c><c><d l="ru">Сведения о недвижимости в собственности подтверждены запросом в госорганы</d><d l="en"></d></c></r>
+        <r><c><d>102</d></c><c><d l="ru">Иное</d><d l="en"></d></c></r>
+	</list>   
+  
+	<list id="24" name="realty-type">
+		<d l="ru">Типы недвижимости в собственности</d>
+		<d l="en"></d>
+		<h><c centered="true"><d l="ru">Код</d><d l="en">Code</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+        <r><c><d>0</d></c><c><d l="ru">Индивидуальный дом для постоянного проживания (особняк/коттедж)</d><d l="en"></d></c></r>
+        <r><c><d>1</d></c><c><d l="ru">Квартира в многоквартирном доме</d><d l="en"></d></c></r>
+        <r><c><d>2</d></c><c><d l="ru">Земельный участок без строений</d><d l="en"></d></c></r>
+        <r><c><d>3</d></c><c><d l="ru">Земельный участок со строением (дача, деревенский дом)</d><d l="en"></d></c></r>
+        <r><c><d>4</d></c><c><d l="ru">Гараж</d><d l="en"></d></c></r>
+        <r><c><d>102</d></c><c><d l="ru">Иное</d><d l="en"></d></c></r>    
+	</list> 
+  
+	<list id="25" name="education-type">
+		<d l="ru">Типы образования</d>
+		<d l="en"></d>
+		<h><c centered="true"><d l="ru">Код</d><d l="en">Code</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+        <r><c><d>0</d></c><c><d l="ru">Без образования</d><d l="en"></d></c></r>
+        <r><c><d>1</d></c><c><d l="ru">Начальное, неполное среднее</d><d l="en"></d></c></r>
+        <r><c><d>2</d></c><c><d l="ru">Среднее</d><d l="en"></d></c></r>
+        <r><c><d>3</d></c><c><d l="ru">Неполное высшее</d><d l="en"></d></c></r>
+        <r><c><d>4</d></c><c><d l="ru">Высшее</d><d l="en"></d></c></r>
+        <r><c><d>5</d></c><c><d l="ru">2 и более высших</d><d l="en"></d></c></r>
+        <r><c><d>6</d></c><c><d l="ru">Ученая степень</d><d l="en"></d></c></r>
+        <r><c><d>100</d></c><c><d l="ru">Нет информации</d><d l="en"></d></c></r>
+        <r><c><d>101</d></c><c><d l="ru">Клиент отказался предоставить данные</d><d l="en"></d></c></r>
+	</list>   
+
+	<list id="26" name="сhildren-count">
+		<d l="ru">Коды количества детей</d>
+		<d l="en"></d>
+		<h><c centered="true"><d l="ru">Код</d><d l="en">Code</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+		<r><c><d>0</d></c><c><d l="ru">Нет детей</d><d l="en"></d></c></r>
+		<r><c><d>1</d></c><c><d l="ru">1</d><d l="en"></d></c></r>
+		<r><c><d>2</d></c><c><d l="ru">2</d><d l="en"></d></c></r>
+		<r><c><d>3</d></c><c><d l="ru">3</d><d l="en"></d></c></r>
+		<r><c><d>4</d></c><c><d l="ru">4</d><d l="en"></d></c></r>
+		<r><c><d>5</d></c><c><d l="ru">5 и более</d><d l="en"></d></c></r>
+		<r><c><d>100</d></c><c><d l="ru">Нет информации</d><d l="en"></d></c></r>
+		<r><c><d>101</d></c><c><d l="ru">Клиент отказался предоставить данные</d><d l="en"></d></c></r>
+	</list>
+
+	<list id="27" name="address-use-duration">
+		<d l="ru">Время регистрации по указаному адресу</d>
+		<d l="en"></d>
+		<h><c centered="true"><d l="ru">Код</d><d l="en">Code</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+        <r><c><d>1</d></c><c><d l="ru">до 1-ого года</d><d l="en"></d></c></r>
+        <r><c><d>2</d></c><c><d l="ru">1 – 3 года</d><d l="en"></d></c></r>
+        <r><c><d>3</d></c><c><d l="ru">3 –  5 лет</d><d l="en"></d></c></r>
+        <r><c><d>4</d></c><c><d l="ru">5 и более лет</d><d l="en"></d></c></r>
+        <r><c><d>100</d></c><c><d l="ru">Нет информации</d><d l="en"></d></c></r>
+        <r><c><d>101</d></c><c><d l="ru">Клиент отказался предоставить данные</d><d l="en"></d></c></r>
+	</list>  
+  
+	<list id="28" name="phone-confirm-type">
+		<d l="ru">Коды типов подтверждения телефона</d>
+		<d l="en"></d>
+		<h><c centered="true"><d l="ru">Код</d><d l="en">Code</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+        <r><c><d>0</d></c><c><d l="ru">Номер телефона не подтвержден</d><d l="en"></d></c></r>
+		<r><c><d>1</d></c><c><d l="ru">Номер мобильного телефона подтвержден посредством СМС верификации</d><d l="en"></d></c></r>
+        <r><c><d>2</d></c><c><d l="ru">Номер телефона подтвержден сотрудником кредитной организации посредством контакта по указанному номеру телефона</d><d l="en"></d></c></r>
+        <r><c><d>102</d></c><c><d l="ru">Иной способ подтверждения номера телефона</d><d l="en"></d></c></r>
+	</list>  
+  
+    <list id="29" name="bureau-rating">
+		<d l="ru">Параметры запроса рейтинга Бюро</d>
+		<d l="en"></d>
+		<h><c centered="true"><d l="ru">Код</d><d l="en">Code</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+		<r><c><d>0</d></c><c><d l="ru">Не запрашивать рейтинг Бюро</d><d l="en"></d></c></r>
+		<r><c><d>1</d></c><c><d l="ru">Запрашивать только основную часть рейтинга Бюро. (Статистическая информация о кредитах)</d><d l="en"></d></c></r>
+		<r><c><d>2</d></c><c><d l="ru">Запрашивать основную часть рейтинга Бюро и часть рейтинга по федеральным службам (ФМС, ФССП)</d><d l="en"></d></c></r>
+		<r><c><d>3</d></c><c><d l="ru">Запрашивать полный рейтинг Бюро.</d><d l="en"></d></c></r>
+	</list>
+
+
+	<list id="30" name="build-scoring">
+		<d l="ru">Параметры запроса pd-скоринга</d>
+		<d l="en"></d>
+		<h><c centered="true"><d l="ru">Код</d><d l="en">Code</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+		<r><c><d>-100</d></c><c><d l="ru">Получить кредитный скоринг для субъекта через пользователя (в формате PDF)</d><d l="en"></d></c></r>
+		<r><c><d>0</d></c><c><d l="ru">Не запрашивать pd-скоринг (по умолчанию)</d><d l="en"></d></c></r>
+		<r><c><d>1</d></c><c><d l="ru">Использовать сервис "кредитный отчет" для формирования скоринга</d><d l="en"></d></c></r>
+		<r><c><d>2</d></c><c><d l="ru">Использовать сервис "верификация" для формирования скоринга</d><d l="en"></d></c></r>
+		<r><c><d>3</d></c><c><d l="ru">Использовать сервисы "кредитный отчет" и "верификация" для формирования скоринга</d><d l="en"></d></c></r>
+		<r><c><d>4</d></c><c><d l="ru">Использовать сервис "платежные истории" для формирования скоринга</d><d l="en"></d></c></r>
+		<r><c><d>5</d></c><c><d l="ru">Использовать сервисы "кредитный отчет" и "платежные истории" для формирования скоринга</d><d l="en"></d></c></r>
+		<r><c><d>6</d></c><c><d l="ru">Использовать сервисы "верификация" и "платежные истории" для формирования скоринга</d><d l="en"></d></c></r>
+		<r><c><d>7</d></c><c><d l="ru">Использовать сервисы "кредитный отчет", "верификация" и "платежные истории" для формирования скоринга</d><d l="en"></d></c></r>
+	</list>
+
+
+	<list id="31" name="get-identification">
+		<d l="ru">Параметры запроса сервиса идентификации субъекта</d>
+		<d l="en"></d>
+		<h><c centered="true"><d l="ru">Код</d><d l="en">Code</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+		<r><c><d>0</d></c><c><d l="ru">Не запрашивать сервис идентификации субъекта</d><d l="en"></d></c></r>
+		<r><c><d>1</d></c><c><d l="ru">Возвращать краткий результат идентификации</d><d l="en"></d></c></r>
+		<r><c><d>2</d></c><c><d l="ru">Возвращать детализированный результат идентификации</d><d l="en"></d></c></r>
+	<!--<r><c><d>3</d></c><c><d l="ru">Возвращать только краткий результат поиска + идентифицировать</d><d l="en"></d></c></r>
+		<r><c><d>4</d></c><c><d l="ru">Возвращать полный результат поиска + идентифицировать</d><d l="en"></d></c></r>-->
+	</list>
+
+	<list id="32" name="external-credit-report">
+		<d l="ru">Параметры запроса сервиса идентификации субъекта</d>
+		<d l="en"></d>
+		<h><c centered="true"><d l="ru">Код</d><d l="en">Code</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+		<r><c><d>0</d></c><c><d l="ru">Не запрашивать</d><d l="en"></d></c></r>
+		<r><c><d>1</d></c><c><d l="ru">Кредитный отчет НБКИ</d><d l="en"></d></c></r>
+		<r><c><d>2</d></c><c><d l="ru">Кредитный отчет Эквифакс</d><d l="en"></d></c></r>
+		<r><c><d>3</d></c><c><d l="ru">Кредитные отчеты НБКИ и Эквифакс</d><d l="en"></d></c></r>
+	</list>
+
+
+	<list id="33" name="UserType">
+        <d l="ru">Тип организации</d>
+        <d l="en"></d>
+        <h><c centered="true"><d l="ru">Код</d><d l="en">Code</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+		<r><c><d>1</d></c><c><d l="ru">Индивидуальный предприниматель</d><d l="en"></d></c></r>
+		<r><c><d>2</d></c><c><d l="ru">Кредитная организация</d><d l="en"></d></c></r>
+		<r><c><d>3</d></c><c><d l="ru">Микрофинансовая организация</d><d l="en"></d></c></r>
+		<r><c><d>4</d></c><c><d l="ru">Кредитный потребительский кооператив</d><d l="en"></d></c></r>
+		<r><c><d>5</d></c><c><d l="ru">Сельскохозяйственный кредитный потребительский кооператив </d><d l="en"></d></c></r>
+		<r><c><d>6</d></c><c><d l="ru">Ломбард</d><d l="en"></d></c></r>
+		<r><c><d>7</d></c><c><d l="ru">Лизинговая компания</d><d l="en"></d></c></r>
+		<r><c><d>8</d></c><c><d l="ru">Субъект страхового дела</d><d l="en"></d></c></r>
+		<r><c><d>9</d></c><c><d l="ru">Коллекторская организация</d><d l="en"></d></c></r>
+		<r><c><d>99</d></c><c><d l="ru">Иной пользователь</d><d l="en"></d></c></r>
+		<r><c><d>101</d></c><c><d l="ru">Предприятие ЖКХ</d><d l="en"></d></c></r>
+        <r><c><d>102</d></c><c><d l="ru">Другие гос. структуры</d><d l="en"></d></c></r>
+        <r><c><d>103</d></c><c><d l="ru">Страховое агентство</d><d l="en"></d></c></r>
+        <r><c><d>104</d></c><c><d l="ru">Кадровое агентство</d><d l="en"></d></c></r>
+        <r><c><d>105</d></c><c><d l="ru">Риэлтерское агентство</d><d l="en"></d></c></r>
+        <!--<r><c><d>0</d></c><c><d l="ru">Кредитная организация</d><d l="en"></d></c></r>
+        <r><c><d>1</d></c><c><d l="ru">МФО</d><d l="en"></d></c></r>
+        <r><c><d>2</d></c><c><d l="ru">Кредитный кооператив</d><d l="en"></d></c></r>
+        <r><c><d>3</d></c><c><d l="ru">Коллекторское агентство</d><d l="en"></d></c></r>
+        <r><c><d>4</d></c><c><d l="ru">Предприятие ЖКХ</d><d l="en"></d></c></r>
+        <r><c><d>5</d></c><c><d l="ru">ФССП</d><d l="en"></d></c></r>
+        <r><c><d>6</d></c><c><d l="ru">Другие гос. структуры</d><d l="en"></d></c></r>
+        <r><c><d>7</d></c><c><d l="ru">Страховое агентство</d><d l="en"></d></c></r>
+        <r><c><d>8</d></c><c><d l="ru">Кадровое агентство</d><d l="en"></d></c></r>
+        <r><c><d>9</d></c><c><d l="ru">Риэлтерское агентство</d><d l="en"></d></c></r>
+        <r><c><d>10</d></c><c><d l="ru">Иной тип организации</d><d l="en"></d></c></r>-->
+    </list>
+
+    <list id="34" name="request-purpose">
+        <d l="ru">Цель запроса</d>
+        <d l="en">Request purpose</d>
+        <h><c centered="true"><d l="ru">Код</d><d l="en">Code</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+        <r><c><d>0</d></c><c><d l="ru">Заключение и исполнение договора займа (кредита)</d><d l="en"></d></c></r>
+        <r><c><d>1</d></c><c><d l="ru">Проверка благонадежности</d><d l="en"></d></c></r>
+        <r><c><d>2</d></c><c><d l="ru">Прием на работу</d><d l="en"></d></c></r>
+        <r><c><d>3</d></c><c><d l="ru">Выдача кредитного отчета субъекту кредитной истории</d><d l="en"></d></c></r>
+        <r><c><d>10</d></c><c><d l="ru">Иная цель</d><d l="en"></d></c></r>
+    </list>
+
+<!--  <list id="35" name="consent">
+    <d l="ru">Информация о согласии субъекта</d>
+    <d l="en"></d>
+    <h><c centered="true"><d l="ru">Код</d><d l="en">Code</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+    <r><c><d>0</d></c><c><d l="ru">Согласие отсутствует</d><d l="en"></d></c></r>
+    <r><c><d>1</d></c><c><d l="ru">Согласие имеется</d><d l="en"></d></c></r>
+  </list>-->
+
+    <list id="36" name="migr-service-req">
+        <d l="ru">Параметры запроса сервиса ФМС</d>
+        <d l="en"></d>
+        <h><c centered="true"><d l="ru">Код</d><d l="en">Code</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+        <r><c><d>0</d></c><c><d l="ru">Не запрашивать сервис</d><d l="en"></d></c></r>
+        <r><c><d>1</d></c><c><d l="ru">Запрашивать проверку паспорта по данным ФМС</d><d l="en"></d></c></r>
+        <r><c><d>2</d></c><c><d l="ru">Запрашивать проверку паспорта по данным ФМС и проверку связки документ + ФИОиДР по данным ФНС</d><d l="en"></d></c></r>
+    </list>
+  
+    <list id="37" name="RequestPurpose">
+        <d l="ru">Код цели запроса</d>
+        <d l="en"></d>
+        <h><c centered="true"><d l="ru">Значение (id)</d><d l="en">Value (id)</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+        <!-- Заключение договора с потребителем -->
+        <r><c><d>1</d></c><c><d l="ru">Потребительский заем (кредит) на приобретение автомобиля</d><d l="en"></d></c></r>
+		<r><c><d>1.1</d></c><c><d l="ru">Потребительский заем (кредит) на приобретение жилья, обязательства заемщика по которому обеспечены ипотекой</d><d l="en"></d></c></r>
+        <r><c><d>2</d></c><c><d l="ru">Потребительский микрозаем</d><d l="en"></d></c></r>
+        <r><c><d>3</d></c><c><d l="ru">Потребительский заем (кредит) нецелевой</d><d l="en"></d></c></r>
+        <r><c><d>4</d></c><c><d l="ru">Потребительский заем(кредит) с расходным лимитом (кредитная линия, овердрафт)</d><d l="en"></d></c></r>
+        <r><c><d>5</d></c><c><d l="ru">Иной потребительский заем (кредит)</d><d l="en"></d></c></r>
+        <r><c><d>6</d></c><c><d l="ru">Поручительство гражданина-потребителя</d><d l="en"></d></c></r>
+        <r><c><d>7</d></c><c><d l="ru">Ипотека, предоставленная гражданином-потребителем</d><d l="en"></d></c></r>
+        <r><c><d>8</d></c><c><d l="ru">Иной залог, предоставленный гражданином-потребителем</d><d l="en"></d></c></r>
+        <r><c><d>9</d></c><c><d l="ru">Иной потребительский договор</d><d l="en"></d></c></r>
+        <!-- Совершение сделки, за исключением договора с потребителем -->
+        <r><c><d>10</d></c><c><d l="ru">Заем (кредит) на развитие бизнеса</d><d l="en"></d></c></r>
+        <r><c><d>11</d></c><c><d l="ru">Заем (кредит) на пополнение оборотных средств</d><d l="en"></d></c></r>
+        <r><c><d>12</d></c><c><d l="ru">Заем (кредит) на покупку оборудования</d><d l="en"></d></c></r>
+        <r><c><d>13</d></c><c><d l="ru">Заем (кредит) на строительство</d><d l="en"></d></c></r>
+        <r><c><d>13.1</d></c><c><d l="ru">Заем (кредит) на приобретение недвижимости</d><d l="en"></d></c></r>
+		<r><c><d>14</d></c><c><d l="ru">Заем (кредит) на приобретение ценных бумаг</d><d l="en"></d></c></r>
+		<r><c><d>14.1</d></c><c><d l="ru">Заем (кредит) на приобретение иного движимого имущества</d><d l="en"></d></c></r>
+        <r><c><d>15</d></c><c><d l="ru">Иной заем (кредит)</d><d l="en"></d></c></r>
+        <r><c><d>16</d></c><c><d l="ru">Лизинг</d><d l="en"></d></c></r>
+        <r><c><d>17</d></c><c><d l="ru">Независимая гарантия</d><d l="en"></d></c></r>
+        <r><c><d>18</d></c><c><d l="ru">Поручительство</d><d l="en"></d></c></r>
+        <r><c><d>19</d></c><c><d l="ru">Страхование</d><d l="en"></d></c></r>
+        <r><c><d>20</d></c><c><d l="ru">Ипотека</d><d l="en"></d></c></r>
+        <r><c><d>21</d></c><c><d l="ru">Иной залог</d><d l="en"></d></c></r>
+        <r><c><d>22</d></c><c><d l="ru">Иной договор</d><d l="en"></d></c></r>
+        <!-- Иные цели запроса-->
+        <r><c><d>23</d></c><c><d l="ru">Кредитный мониторинг в рамках действующего договора</d><d l="en"></d></c></r>
+        <r><c><d>24</d></c><c><d l="ru">Прием на работу</d><d l="en"></d></c></r>
+        <r><c><d>25</d></c><c><d l="ru">Маркетинговые исследования</d><d l="en"></d></c></r>
+        <r><c><d>26</d></c><c><d l="ru">Научные исследования</d><d l="en"></d></c></r>
+        <r><c><d>27</d></c><c><d l="ru">Контроль данных</d><d l="en"></d></c></r>
+		<r><c><d>28</d></c><c><d l="ru">Расчет лимита кредитования</d><d l="en"></d></c></r>
+		<r><c><d>29</d></c><c><d l="ru">Финансовая грамотность</d><d l="en"></d></c></r>
+        <r><c><d>99</d></c><c><d l="ru">Иное</d><d l="en"></d></c></r>
+    </list>
+  
+    <list id="38" name="ReasonForConsentTransfer">
+        <d l="ru">Код основания передачи согласия</d>
+        <d l="en"></d>
+        <h><c centered="true"><d l="ru">Значение (id)</d><d l="en">Value (id)</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+        <r><c><d>1</d></c><c><d l="ru">Согласие субъекта кредитной истории передано правоприемнику по заключенному договору займа (кредита) или иному договору, информация об обязательствах по которым передается в БКИ</d><d l="en"></d></c></r>
+        <r><c><d>2</d></c><c><d l="ru">Согласие субъекта кредитных истории передано кредитной организации, осуществляющей обслуживание денежных требований по договору займа (кредита), уступленных специализированному финансовому обществу или ипотечному агенту</d><d l="en"></d></c></r>
+    </list>
+  
+    <list id="39" name="ConsentExpiration">
+        <d l="ru">Срок действия согласия</d>
+        <d l="en"></d>
+        <h><c centered="true"><d l="ru">Значение (id)</d><d l="en">Value (id)</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+        <r><c><d>1</d></c><c><d l="ru">Согласие действительно в течение шести месяцев со дня его оформления</d><d l="en"></d></c></r>
+        <r><c><d>2</d></c><c><d l="ru">Согласие действительно в течение года со дня его оформления</d><d l="en"></d></c></r>
+        <r><c><d>3</d></c><c><d l="ru">В течение срока действия согласия с субъектом кредитной истории были заключены договор займа (кредита), договор лизинга, договор залога, договор поручительства, выдана независимая гарантия</d><d l="en"></d></c></r>
+    </list>
+  
+    <list id="40" name="ReportFormat">
+        <d l="ru">Формат кредитного отчета</d>
+        <d l="en"></d>
+        <h><c centered="true"><d l="ru">Значение (id)</d><d l="en">Value (id)</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+        <r><c><d>1</d></c><c><d l="ru">XML</d><d l="en"></d></c></r>
+        <r><c><d>2</d></c><c><d l="ru">PDF</d><d l="en"></d></c></r>
+		<r><c><d>3</d></c><c><d l="ru">XML, содержащий PDF</d><d l="en"></d></c></r>
+    </list>
+	
+	<list id="41" name="SRNCode">
+		<d l="ru">Виды регистрационных номеров</d>
+		<d l="en"></d>
+		<h><c centered="true"><d l="ru">Значение (id)</d><d l="en">Value (id)</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+		<r><c><d>1</d></c><c><d l="ru">Регистрационный номер, присвоенный уполномоченным органом Российской Федерации</d><d l="en"></d></c></r>
+		<r><c><d>2</d></c><c><d l="ru">Регистрационный номер, присвоенный уполномоченным органом иностранного государства, или его аналог</d><d l="en"></d></c></r>
+	</list>
+  
+	<list id="42" name="ITNCode">
+		<d l="ru">Виды номеров налогоплательщика</d>
+		<d l="en"></d>
+		<h><c centered="true"><d l="ru">Значение (id)</d><d l="en">Value (id)</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+		<r><c><d>1</d></c><c><d l="ru">Идентификационный номер налогоплательщика, присвоенный налоговым органом Российской Федерации</d><d l="en"></d></c></r>
+		<r><c><d>2</d></c><c><d l="ru">Номер налогоплательщика, присвоенный уполномоченным органом иностранного государства, или его аналог</d><d l="en"></d></c></r>
+	</list>
+	
+	<list id="43" name="getAmpWay">
+		<d l="ru"></d>
+		<d l="en"></d>
+		<h><c centered="true"><d l="ru">Значение (id)</d><d l="en">Value (id)</d></c><c><d l="ru">Описание</d><d l="en">Description</d></c></h>
+		<r><c><d>1</d></c><c><d l="ru">Получение непосредственно сведений о среднемесячных платежах в режиме одного окна</d><d l="en"></d></c></r>
+		<r><c><d>2</d></c><c><d l="ru">Получение идентификатора ответа</d><d l="en"></d></c></r>
+		<r><c><d>3</d></c><c><d l="ru">Получение сведений о среднемесячных платежах по идентификатору ответа</d><d l="en"></d></c></r>
+	</list>
+
+
+   <!--****************************-->
+	<list name="serve-words" invisible="true">
+        <r><c><d l="ru">справочник</d><d l="en">reference list (codebook)</d></c></r>
+        <r><c><d l="ru">обязательный</d><d l="en">required</d></c></r>
+        <r><c><d l="ru">необязательный</d><d l="en">unrequired</d></c></r>
+        <r><c><d l="ru">, количество повторений не ограничено</d><d l="en">, iteration unbounded</d></c></r>
+        <r><c><d l="ru">, количество повторений не более </d><d l="en">, maximal iteration count </d></c></r>
+        <r><c><d l="ru">Cправочники</d><d l="en">Reference lists (codebooks)</d></c></r>
+        <r><c><d l="ru">описание не найдено</d><d l="en">description not found</d></c></r>
+        <r><c><d l="ru">выбор</d><d l="en">choice</d></c></r>
+    </list>
+
+	<list name="languages" invisible="true">
+        <r><c>ru</c><c>Русский</c></r>
+        <r><c>en</c><c>English</c></r>
+    </list>
+
+</descr>

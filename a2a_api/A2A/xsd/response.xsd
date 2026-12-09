@@ -1,0 +1,2106 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified" version="2.1">
+  <xs:element name="RESPONSE">
+    <xs:annotation>
+      <xs:documentation>
+        <version>03.14</version>
+      </xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="HEADER"/>
+        <xs:element ref="BODY"/>
+      </xs:sequence>
+      <xs:attribute name="version" type="tVersion"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="HEADER">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="ResponseCreatorDescription" type="tStr255"/>
+        <xs:element name="ResponseDateTime" type="tDateTime"/>
+        <xs:element name="ResponseID" type="tStr255" minOccurs="0"/>
+        <xs:element name="Request" type="tRequest" minOccurs="0"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="tRequest">
+    <xs:sequence>
+      <xs:element ref="RequestAttributes"/>
+      <xs:choice>
+        <xs:element ref="NaturalPersonSubject"/>
+        <xs:element ref="LegalPersonSubject"/>
+        <xs:element name="Document" type="tNaturalPersonIdentificationDocument"/>
+        <xs:element name="Address" type="tAddress"/>
+        <xs:element name="Phone" type="tPhone"/>
+      </xs:choice>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="tPreviousRequest">
+    <xs:sequence>
+      <xs:element ref="RequestAttributes"/>
+      <xs:choice>
+        <xs:element ref="NaturalPersonSubject"/>
+        <xs:element ref="LegalPersonSubject"/>
+        <xs:element name="Document" type="tNaturalPersonIdentificationDocument"/>
+        <xs:element name="Address" type="tAddress"/>
+        <xs:element name="Phone" type="tPhone"/>
+      </xs:choice>
+    </xs:sequence>
+    <xs:attribute name="Ownership" type="xs:boolean"/>
+  </xs:complexType>
+  <xs:element name="RequestAttributes">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="ResponseCapabilities" minOccurs="0">
+          <xs:complexType>
+            <xs:attribute name="CreditReportDetalization" type="tReportDetalization" use="required"/>
+            <xs:attribute name="SelfRequestInResponse" type="xs:boolean"/>
+            <xs:attribute name="PreviousRequestsCountLimit" type="xs:integer"/>
+            <xs:attribute name="getRating1" type="xs:boolean"/>
+            <xs:attribute name="getRating2" type="xs:boolean"/>
+            <xs:attribute name="getRating3" type="xs:boolean"/>
+            <xs:attribute name="getTaxServiceLPInfo" type="tTaxServiceLPInfoRequestType"/>
+            <xs:attribute name="getTaxServiceIEInfo" type="tTaxServiceIEInfoRequestType"/>
+            <xs:attribute name="getVerificationService" type="xs:boolean"/>
+            <xs:attribute name="getPaymentHistory" type="tPaymentHistoryRequestSchema"/>
+            <xs:attribute name="getMigrationServiceDocumentCheck" type="xs:boolean"/>
+            <xs:attribute name="getBailiffsServiceDebtInfo" type="xs:boolean"/>
+            <xs:attribute name="getTaxServiceDebtInfo" type="xs:boolean"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Reason" minOccurs="0">
+          <xs:complexType>
+            <xs:attribute name="CustomerClaimCreditLimit" type="xs:decimal"/>
+            <xs:attribute name="CurrencyID" type="xs:integer"/>
+            <xs:attribute name="CurrencyCaption" type="tStr5"/>
+            <xs:attributeGroup ref="agTextID"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="id" type="xs:integer"/>
+      <xs:attribute name="DateTime" type="tDateTime"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="BODY">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="Report" minOccurs="0"/>
+        <xs:element ref="Ratings" minOccurs="0"/>
+        <xs:element ref="PreviousRequests" minOccurs="0"/>
+        <xs:element name="Error" type="tWarning" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="Warning" type="tWarning" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Report">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="TitlePart"/>
+        <xs:element ref="MainPart"/>
+        <xs:element ref="AdditionalPart" minOccurs="0"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TitlePart">
+    <xs:complexType>
+      <xs:choice>
+        <xs:element name="NaturalPersonSubject" type="tNaturalPersonSubject"/>
+        <xs:element name="LegalPersonSubject" type="tLegalPersonTitleInfo"/>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="MainPart">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="ContractRecord" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="Summary" type="tMainSummary"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="AdditionalPart">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Sources" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="LegalEntity" type="tLegalPerson" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Requestors" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="LegalEntity" type="tLegalPerson" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Request" type="tAdditionalPartRequest" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ContractRecord">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Address" type="tAddress" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="ContractData" type="tContractData"/>
+        <xs:element name="OfficialInstitutionInfo" type="tInfoRecord" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="AdditionalInfo" type="tInfoRecord" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute name="OwnerID" type="xs:integer"/>
+      <xs:attribute name="Ownership" type="xs:boolean"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="tContractData">
+    <xs:sequence>
+      <xs:element ref="ExpediencyHistory" minOccurs="0"/>
+      <xs:element ref="StatementHistory" minOccurs="0"/>
+      <xs:element ref="PaymentHistory" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="RelationID" type="xs:integer"/>
+    <xs:attribute name="RelationCaption" type="tStr300"/>
+    <xs:attribute name="ContractTotal" type="xs:decimal" use="required"/>
+    <xs:attribute name="OpenDate" type="tDate" use="required"/>
+    <xs:attribute name="EstimatedCloseDate" type="tDate"/>
+    <xs:attribute name="CurrencyID" type="xs:integer" use="required"/>
+    <xs:attribute name="CurrencyCaption" type="tStr5" use="required"/>
+    <xs:attribute name="TypeID" type="xs:integer"/>
+    <xs:attribute name="TypeCaption" type="tStr255"/>
+    <xs:attribute name="StateID" type="xs:integer"/>
+    <xs:attribute name="StateCaption" type="tStr50"/>
+    <xs:attribute name="CurrentCreditLimitUnused" type="xs:decimal"/>
+    <xs:attribute name="CurrentDebt" type="xs:decimal"/>
+    <xs:attribute name="CurrentOverdueDebt" type="xs:decimal"/>
+    <xs:attribute name="DayCountOfCurrentOverdueDebt" type="xs:integer"/>
+    <xs:attribute name="MaxOverdueDebt" type="xs:decimal"/>
+    <xs:attribute name="DayCountOfMaxOverdueDebt" type="xs:integer"/>
+    <xs:attributeGroup ref="agDebtSummary"/>
+    <xs:attribute name="RealCloseDate" type="tDate"/>
+    <xs:attribute name="ProlongationCount" type="xs:integer"/>
+    <xs:attribute name="PercentDuration" type="tStr50"/>
+    <xs:attribute name="MoneyBack" type="tStr1000"/>
+    <xs:attribute name="LegalPersonBankruptcySign" type="tSign"/>
+    <xs:attribute name="LegalPersonBankruptcyDate" type="tDate"/>
+    <xs:attribute name="LegalPersonBankruptcyComment" type="tStr500"/>
+    <xs:attribute name="LastUpdatedDate" type="tDate"/>
+  </xs:complexType>
+  <xs:element name="ExpediencyHistory">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="State" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attribute name="date" type="tDate" use="required"/>
+            <xs:attribute name="money" type="xs:decimal" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="StatementHistory">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Statement" minOccurs="1" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attribute name="Date" type="tDate" use="required"/>
+            <xs:attribute name="UtilizationSum" type="xs:decimal"/>
+            <xs:attribute name="Balance" type="xs:decimal"/>
+            <xs:attribute name="OutstandingPrincipleAmount" type="xs:decimal"/>
+            <xs:attribute name="NextPayment" type="xs:decimal"/>
+            <xs:attribute name="Amount" type="xs:decimal"/>
+            <xs:attribute name="OverdueAmount" type="xs:decimal" use="required"/>
+            <xs:attribute name="OverdueAmountDurationType" type="xs:integer" use="required"/>
+            <xs:attribute name="OverdueAmountDurationID" type="tStr1" use="required"/>
+            <xs:attribute name="Usage" type="xs:integer"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="PaymentHistory">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="Payment" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Payment">
+    <xs:complexType>
+      <xs:attribute name="type" type="xs:integer" use="required"/>
+      <xs:attribute name="Balans" type="xs:decimal"/>
+      <xs:attribute name="BalansDate" type="tDate"/>
+      <xs:attribute name="PaySum" type="xs:decimal" use="required"/>
+      <xs:attribute name="PercentSum" type="xs:decimal"/>
+      <xs:attribute name="PayDate" type="tDate" use="required"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="tMainSummary">
+    <xs:sequence>
+      <xs:element name="AdditionalInfo" type="tInfoRecord" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="CurrencyState" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="Currency" type="tStr5"/>
+          <xs:attribute name="CurrentTotalLiabilities" type="xs:decimal"/>
+          <xs:attribute name="CurrentTotalDebt" type="xs:decimal"/>
+          <xs:attribute name="MonthlyPayment" type="xs:decimal"/>
+          <xs:attribute name="TotalCurrentOverdueDebts" type="xs:decimal"/>
+          <xs:attribute name="MaxAmountOverdueDebts" type="xs:decimal"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="DayCountOfMaxCurrentOverdueDebt" type="xs:integer"/>
+    <xs:attributeGroup ref="agDebtSummary"/>
+  </xs:complexType>
+  <xs:attributeGroup name="agDebtSummary">
+    <xs:attribute name="DebtCountFrom1To29" type="xs:integer"/>
+    <xs:attribute name="DebtCountFrom30To59" type="xs:integer"/>
+    <xs:attribute name="DebtCountFrom60To89" type="xs:integer"/>
+    <xs:attribute name="DebtCountFrom90To119" type="xs:integer"/>
+    <xs:attribute name="DebtCountMore120" type="xs:integer"/>
+  </xs:attributeGroup>
+  <xs:complexType name="tInfoRecord">
+    <xs:simpleContent>
+      <xs:extension base="tStr1020">
+        <xs:attribute name="Caption" type="tStr60"/>
+        <xs:attribute name="Date" type="tDate"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="tAdditionalPartRequest">
+    <xs:attribute name="RequestDateTime" type="tDateTime" use="required"/>
+    <xs:attribute name="OwnerID" type="xs:integer" use="required"/>
+  </xs:complexType>
+  <xs:element name="PreviousRequests">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Request" type="tPreviousRequest" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="TotalCount" type="tInquiryStat"/>
+        <xs:element name="SelfTotalCount" type="tInquiryStat"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="tInquiryStat">
+    <xs:attribute name="ByLastHourPeriod" type="xs:integer" use="required"/>
+    <xs:attribute name="ByLastDayPeriod" type="xs:integer" use="required"/>
+    <xs:attribute name="ByLastWeekPeriod" type="xs:integer" use="required"/>
+    <xs:attribute name="ByLastMonthPeriod" type="xs:integer" use="required"/>
+    <xs:attribute name="ByLastQuarterPeriod" type="xs:integer" use="required"/>
+    <xs:attribute name="ByLastYearPeriod" type="xs:integer" use="required"/>
+    <xs:attribute name="TotalByAllTime" type="xs:integer" use="required"/>
+  </xs:complexType>
+  <xs:element name="Ratings">
+    <xs:complexType>
+      <xs:all>
+        <xs:element ref="DebtRating" minOccurs="0"/>
+        <xs:element ref="EmployerRating" minOccurs="0"/>
+        <xs:element ref="EmployerRatingString" minOccurs="0"/>
+        <xs:element ref="PreScoringRatingByNameString" minOccurs="0"/>
+        <xs:element ref="PreScoringRatingByAddressString" minOccurs="0"/>
+        <xs:element ref="NumericRating" minOccurs="0"/>
+        <xs:element ref="TaxServiceInfo" minOccurs="0"/>
+        <xs:element ref="PreScoringRating" minOccurs="0"/>
+        <xs:element ref="PaymentHistoryRating" minOccurs="0"/>
+        <xs:element ref="MigrationServiceDocumentCheck" minOccurs="0"/>
+        <xs:element ref="BailiffsServiceDebtInfo" minOccurs="0"/>
+        <xs:element ref="TaxServiceDebtInfo" minOccurs="0"/>
+        <xs:element ref="CreditReportForSubjectByUser" minOccurs="0"/>
+      </xs:all>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DebtRating">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="OutstandingDebt" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Count" type="xs:integer"/>
+              <xs:element name="Sum" type="tPayment" maxOccurs="unbounded"/>
+            </xs:sequence>
+            <xs:attribute name="type" type="xs:integer" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="OverdueCount" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Count" type="xs:integer"/>
+              <xs:element name="Sum" type="tPayment" maxOccurs="unbounded"/>
+            </xs:sequence>
+            <xs:attribute name="period" type="xs:integer" use="required"/>
+            <xs:attribute name="type" type="xs:integer" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="TotalMonthlyPayment" type="tPayment" maxOccurs="unbounded"/>
+        <xs:element name="CreditCount" type="xs:integer"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="tPayment">
+    <xs:simpleContent>
+      <xs:extension base="xs:decimal">
+        <xs:attribute name="Currency" type="tStr5" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:element name="EmployerRating">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="BadDebtPercent" type="tBadDebtPercent"/>
+        <xs:element name="EmployerDataMatch" type="tEmployerDataMatch"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="PreScoringRatingByNameString" type="xs:string"/>
+  <xs:element name="PreScoringRatingByAddressString" type="xs:string"/>
+  <xs:element name="EmployerRatingString" type="xs:string"/>
+  <xs:element name="NumericRating" type="xs:integer"/>
+  <xs:element name="TaxServiceInfo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="TaxServiceLPInfo" type="tTaxServiceLPInfo" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="TaxServiceIEInfo" type="tTaxServiceIEInfo" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="Error" type="tWarning" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="Warning" type="tWarning" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="tTaxServiceLPInfo">
+    <xs:sequence>
+      <xs:element name="RequestLPInfoTitle">
+        <xs:complexType>
+          <xs:all>
+            <xs:element name="Name" type="tLegalName" minOccurs="0"/>
+            <xs:element name="IndividualTaxpayerNumber" type="tITN"/>
+            <xs:element name="PrimaryStateRegistrationNumber" type="tPSRN" minOccurs="0"/>
+          </xs:all>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="Data" type="tTaxServiceLPInfoData" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="Error" type="tWarning" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="Warning" type="tWarning" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="tTaxServiceIEInfo">
+    <xs:sequence>
+      <xs:element name="RequestIEInfoTitle" type="tIndividualTitle" minOccurs="0"/>
+      <xs:element name="Data" type="tTaxServiceIEInfoData" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="Error" type="tWarning" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="Warning" type="tWarning" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="NaturalPersonSubject" type="tNaturalPersonSubject"/>
+  <xs:complexType name="tNaturalPersonSubject">
+    <xs:sequence>
+      <xs:element name="Title" type="tNaturalPersonTitle" maxOccurs="unbounded"/>
+      <xs:element name="IdentificationDocument" type="tNaturalPersonIdentificationDocument" maxOccurs="unbounded"/>
+      <xs:element name="IndividualEntrepreneur" type="tIndividualEntrepreneur" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="Address" type="tAddress" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="Phone" type="tPhone" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="Employer" type="tLegalPerson" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="Gender" type="tGender"/>
+    <xs:attribute name="BirthDate" type="tDate" use="required"/>
+    <xs:attribute name="BirthPlace" type="tStr1020"/>
+    <xs:attribute name="MaritalStatus" type="tMaritalStatus"/>
+    <xs:attribute name="IndividualTaxpayerNumber" type="tITN"/>
+    <xs:attribute name="PensionNumber" type="tStr15"/>
+  </xs:complexType>
+  <xs:element name="LegalPersonSubject" type="tLegalPersonTitleInfo"/>
+  <xs:complexType name="tIndividualTitle">
+    <xs:all>
+      <xs:element name="Title">
+        <xs:complexType>
+          <xs:attribute name="LastName" type="tStr60" use="required"/>
+          <xs:attribute name="FirstName" type="tStr60" use="required"/>
+          <xs:attribute name="MiddleName" type="tStr60"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:all>
+    <xs:attribute name="BirthDate" type="tDate" use="required"/>
+    <xs:attribute name="IndividualTaxpayerNumber" type="tITN"/>
+  </xs:complexType>
+  <xs:complexType name="tName">
+	</xs:complexType>
+  <!-- Информация по юридическому лицу ФНС России -->
+  <xs:complexType name="tTaxServiceLPInfoData">
+    <xs:sequence>
+      <xs:element name="LPMain" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="ITN" type="tITN" minOccurs="0"/>
+            <xs:element name="FullName" type="xs:string" minOccurs="0"/>
+            <xs:element name="ShortName" type="xs:string" minOccurs="0"/>
+            <xs:element name="FirmName" type="xs:string" minOccurs="0"/>
+            <xs:element name="ForeingName" type="xs:string" minOccurs="0"/>
+            <xs:element name="Form" type="xs:string" minOccurs="0"/>
+            <xs:element name="LPState" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="LPAddress" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="FullName" type="xs:string" minOccurs="0"/>
+            <xs:element name="Identity" type="xs:string" minOccurs="0"/>
+            <xs:element name="Address" type="tTaxInfoAddress" minOccurs="0"/>
+            <xs:element name="CityCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="PhoneNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="Fax" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CharterCapital" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="AmountRub" type="xs:string" minOccurs="0"/>
+            <xs:element name="CapitalType" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="LLCCharterCapitalParts" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="AmountRub" type="xs:string" minOccurs="0"/>
+            <xs:element name="Amount" type="xs:string" minOccurs="0"/>
+            <xs:element name="FractionQuotient" type="xs:string" minOccurs="0"/>
+            <xs:element name="PercentageQuotient" type="xs:string" minOccurs="0"/>
+            <xs:element name="Quotient" type="xs:string" minOccurs="0"/>
+            <xs:element name="EncumbranceType" type="xs:string" minOccurs="0"/>
+            <xs:element name="EncumbrancePeriodInfo" type="xs:string" minOccurs="0"/>
+            <xs:element name="EncumbranceTermination" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="JSCCapitalAccount" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="CapitalAccountAmount" type="xs:string" minOccurs="0"/>
+            <xs:element name="PeriodLastDate" type="tDate" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="InfoAboutCharterCapitalDecreasing" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="DecreasingAmount" type="xs:string" minOccurs="0"/>
+            <xs:element name="DecreasingMethod" type="xs:string" minOccurs="0"/>
+            <xs:element name="DecreasingDecisionDate" type="tDate" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="StateOfLP" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="LPState" type="xs:string" minOccurs="0"/>
+            <xs:element name="RegBodyCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="RegBodyName" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="LPEstabl" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="EstablType" type="xs:string" minOccurs="0"/>
+            <xs:element name="RegDate" type="tDate" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="RegNoBefore01072002" type="xs:string" minOccurs="0"/>
+            <xs:element name="RegBodyCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="RegBodyName" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="LPtermintation" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="TerminationType" type="xs:string" minOccurs="0"/>
+            <xs:element name="RegDate" type="tDate" minOccurs="0"/>
+            <xs:element name="RegBodyCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="RegBodyName" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="RusFounderMember" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="Form" type="xs:string" minOccurs="0"/>
+            <xs:element name="LPMemberFounderFullName" type="xs:string" minOccurs="0"/>
+            <xs:element name="AmountRub" type="xs:string" minOccurs="0"/>
+            <xs:element name="PSRNFounder" type="tPSRN" minOccurs="0"/>
+            <xs:element name="RegNoBefore01072002" type="xs:string" minOccurs="0"/>
+            <xs:element name="ConstRegDate" type="tDate" minOccurs="0"/>
+            <xs:element name="ITN" type="tITN" minOccurs="0"/>
+            <xs:element name="KPP" type="xs:string" minOccurs="0"/>
+            <xs:element name="Address" type="tTaxInfoAddress" minOccurs="0"/>
+            <xs:element name="CityCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="PhoneNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="Fax" type="xs:string" minOccurs="0"/>
+            <xs:element name="PSRNEst" type="tPSRN" minOccurs="0"/>
+            <xs:element name="FullNameEst" type="xs:string" minOccurs="0"/>
+            <xs:element name="EncumbranceType" type="xs:string" minOccurs="0"/>
+            <xs:element name="EncumbrancePeriodInfo" type="xs:string" minOccurs="0"/>
+            <xs:element name="EncumbranceAmount" type="xs:string" minOccurs="0"/>
+            <xs:element name="EncumbranceAmountRub" type="xs:string" minOccurs="0"/>
+            <xs:element name="EncumbranceFractionQuotient" type="xs:string" minOccurs="0"/>
+            <xs:element name="EncumbrancePercentageQuotient" type="xs:string" minOccurs="0"/>
+            <xs:element name="EncumbranceQuotient" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ForeignFounderMember" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="LPMemberFounderFullName" type="xs:string" minOccurs="0"/>
+            <xs:element name="AmountRub" type="xs:string" minOccurs="0"/>
+            <xs:element name="RegCountry" type="xs:string" minOccurs="0"/>
+            <xs:element name="RegDate" type="tDate" minOccurs="0"/>
+            <xs:element name="RegNo" type="xs:string" minOccurs="0"/>
+            <xs:element name="RegBodyName" type="xs:string" minOccurs="0"/>
+            <xs:element name="Address" type="tTaxInfoAddress" minOccurs="0"/>
+            <xs:element name="PSRNEst" type="tPSRN" minOccurs="0"/>
+            <xs:element name="FullNameEst" type="xs:string" minOccurs="0"/>
+            <xs:element name="EncumbranceType" type="xs:string" minOccurs="0"/>
+            <xs:element name="EncumbrancePeriodInfo" type="xs:string" minOccurs="0"/>
+            <xs:element name="EncumbranceAmount" type="xs:string" minOccurs="0"/>
+            <xs:element name="EncumbranceAmountRub" type="xs:string" minOccurs="0"/>
+            <xs:element name="EncumbranceFractionQuotient" type="xs:string" minOccurs="0"/>
+            <xs:element name="EncumbrancePercentageQuotient" type="xs:string" minOccurs="0"/>
+            <xs:element name="EncumbranceQuotient" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="NPFounderMember" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="Surname" type="xs:string" minOccurs="0"/>
+            <xs:element name="Name" type="xs:string" minOccurs="0"/>
+            <xs:element name="Patronymic" type="xs:string" minOccurs="0"/>
+            <xs:element name="ITN" type="tITN" minOccurs="0"/>
+            <xs:element name="AmountRub" type="xs:string" minOccurs="0"/>
+            <xs:element name="PSRNEst" type="tPSRN" minOccurs="0"/>
+            <xs:element name="FullNameEst" type="xs:string" minOccurs="0"/>
+            <xs:element name="EncumbranceType" type="xs:string" minOccurs="0"/>
+            <xs:element name="EncumbrancePeriodInfo" type="xs:string" minOccurs="0"/>
+            <xs:element name="EncumbranceAmount" type="xs:string" minOccurs="0"/>
+            <xs:element name="EncumbranceAmountRub" type="xs:string" minOccurs="0"/>
+            <xs:element name="EncumbranceFractionQuotient" type="xs:string" minOccurs="0"/>
+            <xs:element name="EncumbrancePercentageQuotient" type="xs:string" minOccurs="0"/>
+            <xs:element name="EncumbranceQuotient" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="LPRFFounderMember" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="ShareType" type="xs:string" minOccurs="0"/>
+            <xs:element name="Form" type="xs:string" minOccurs="0"/>
+            <xs:element name="LPMemberFounderFullName" type="xs:string" minOccurs="0"/>
+            <xs:element name="AmountRub" type="xs:string" minOccurs="0"/>
+            <xs:element name="PSRNFounder" type="tPSRN" minOccurs="0"/>
+            <xs:element name="RegNoBefore01072002" type="xs:string" minOccurs="0"/>
+            <xs:element name="RegDateEst" type="tDate" minOccurs="0"/>
+            <xs:element name="ITN" type="tITN" minOccurs="0"/>
+            <xs:element name="KPP" type="xs:string" minOccurs="0"/>
+            <xs:element name="Address" type="tTaxInfoAddress" minOccurs="0"/>
+            <xs:element name="CityCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="PhoneNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="Fax" type="xs:string" minOccurs="0"/>
+            <xs:element name="PSRNEst" type="tPSRN" minOccurs="0"/>
+            <xs:element name="FullNameEst" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="NPRFFounderMember" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="ShareType" type="xs:string" minOccurs="0"/>
+            <xs:element name="Surname" type="xs:string" minOccurs="0"/>
+            <xs:element name="Name" type="xs:string" minOccurs="0"/>
+            <xs:element name="Patronymic" type="xs:string" minOccurs="0"/>
+            <xs:element name="ITN" type="tITN" minOccurs="0"/>
+            <xs:element name="AmountRub" type="xs:string" minOccurs="0"/>
+            <xs:element name="PSRNEst" type="tPSRN" minOccurs="0"/>
+            <xs:element name="FullNameEst" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="LPSubjectRFFounderMember" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="ShareType" type="xs:string" minOccurs="0"/>
+            <xs:element name="Form" type="xs:string" minOccurs="0"/>
+            <xs:element name="LPMemberFounderFullName" type="xs:string" minOccurs="0"/>
+            <xs:element name="AmountRub" type="xs:string" minOccurs="0"/>
+            <xs:element name="PSRNFounder" type="tPSRN" minOccurs="0"/>
+            <xs:element name="RegNoBefore01072002" type="xs:string" minOccurs="0"/>
+            <xs:element name="ConstRegDate" type="tDate" minOccurs="0"/>
+            <xs:element name="ITN" type="tITN" minOccurs="0"/>
+            <xs:element name="KPP" type="xs:string" minOccurs="0"/>
+            <xs:element name="Address" type="tTaxInfoAddress" minOccurs="0"/>
+            <xs:element name="CityCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="PhoneNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="Fax" type="xs:string" minOccurs="0"/>
+            <xs:element name="PSRNEst" type="tPSRN" minOccurs="0"/>
+            <xs:element name="FullNameEst" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="NPSubjectRFFounderMember" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="ShareType" type="xs:string" minOccurs="0"/>
+            <xs:element name="Surname" type="xs:string" minOccurs="0"/>
+            <xs:element name="Name" type="xs:string" minOccurs="0"/>
+            <xs:element name="Patronymic" type="xs:string" minOccurs="0"/>
+            <xs:element name="ITN" type="tITN" minOccurs="0"/>
+            <xs:element name="AmountRub" type="xs:string" minOccurs="0"/>
+            <xs:element name="PSRNEst" type="tPSRN" minOccurs="0"/>
+            <xs:element name="FullNameEst" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="LPMunicipalFounderMember" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="ShareType" type="xs:string" minOccurs="0"/>
+            <xs:element name="Form" type="xs:string" minOccurs="0"/>
+            <xs:element name="LPMemberFounderFullName" type="xs:string" minOccurs="0"/>
+            <xs:element name="AmountRub" type="xs:string" minOccurs="0"/>
+            <xs:element name="PSRNFounder" type="tPSRN" minOccurs="0"/>
+            <xs:element name="RegNoBefore01072002" type="xs:string" minOccurs="0"/>
+            <xs:element name="ConstRegDate" type="tDate" minOccurs="0"/>
+            <xs:element name="ITN" type="tITN" minOccurs="0"/>
+            <xs:element name="KPP" type="xs:string" minOccurs="0"/>
+            <xs:element name="Address" type="tTaxInfoAddress" minOccurs="0"/>
+            <xs:element name="CityCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="PhoneNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="Fax" type="xs:string" minOccurs="0"/>
+            <xs:element name="PSRNEst" type="tPSRN" minOccurs="0"/>
+            <xs:element name="FullNameEst" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="NPMunicipalFounderMember" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="ShareType" type="xs:string" minOccurs="0"/>
+            <xs:element name="Surname" type="xs:string" minOccurs="0"/>
+            <xs:element name="Name" type="xs:string" minOccurs="0"/>
+            <xs:element name="Patronymic" type="xs:string" minOccurs="0"/>
+            <xs:element name="ITN" type="tITN" minOccurs="0"/>
+            <xs:element name="AmountRub" type="xs:string" minOccurs="0"/>
+            <xs:element name="PSRNEst" type="tPSRN" minOccurs="0"/>
+            <xs:element name="FullName" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="LPPIFInfo" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="ShareType" type="xs:string" minOccurs="0"/>
+            <xs:element name="Form" type="xs:string" minOccurs="0"/>
+            <xs:element name="LPMemberFounderFullName" type="xs:string" minOccurs="0"/>
+            <xs:element name="AmountRub" type="xs:string" minOccurs="0"/>
+            <xs:element name="PSRNFounder" type="tPSRN" minOccurs="0"/>
+            <xs:element name="RegNoBefore01072002" type="xs:string" minOccurs="0"/>
+            <xs:element name="ConstRegDate" type="tDate" minOccurs="0"/>
+            <xs:element name="ITN" type="tITN" minOccurs="0"/>
+            <xs:element name="KPP" type="xs:string" minOccurs="0"/>
+            <xs:element name="Address" type="tTaxInfoAddress" minOccurs="0"/>
+            <xs:element name="CityCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="PhoneNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="Fax" type="xs:string" minOccurs="0"/>
+            <xs:element name="PSRNEst" type="tPSRN" minOccurs="0"/>
+            <xs:element name="FullName" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="NPPIFInfo" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="ShareType" type="xs:string" minOccurs="0"/>
+            <xs:element name="Surname" type="xs:string" minOccurs="0"/>
+            <xs:element name="Name" type="xs:string" minOccurs="0"/>
+            <xs:element name="Patronymic" type="xs:string" minOccurs="0"/>
+            <xs:element name="ITN" type="tITN" minOccurs="0"/>
+            <xs:element name="AmountRub" type="xs:string" minOccurs="0"/>
+            <xs:element name="PSRNEst" type="tPSRN" minOccurs="0"/>
+            <xs:element name="FullName" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SharesRegHolder" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="Name" type="xs:string" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="LPReorgPredecessor" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="Form" type="xs:string" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="ReorgLPFullName" type="xs:string" minOccurs="0"/>
+            <xs:element name="RegNoBefore01072002" type="xs:string" minOccurs="0"/>
+            <xs:element name="RegDate" type="tDate" minOccurs="0"/>
+            <xs:element name="RegBodyName" type="xs:string" minOccurs="0"/>
+            <xs:element name="ITN" type="tITN" minOccurs="0"/>
+            <xs:element name="KPP" type="xs:string" minOccurs="0"/>
+            <xs:element name="LPAddress" type="xs:string" minOccurs="0"/>
+            <xs:element name="CityCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="PhoneNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="Fax" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="LPReorgSuccessor" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="Form" type="xs:string" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="FullName" type="xs:string" minOccurs="0"/>
+            <xs:element name="RegNoBefore01072002" type="xs:string" minOccurs="0"/>
+            <xs:element name="RegDate" type="tDate" minOccurs="0"/>
+            <xs:element name="RegBodyName" type="xs:string" minOccurs="0"/>
+            <xs:element name="ITN" type="tITN" minOccurs="0"/>
+            <xs:element name="KPP" type="xs:string" minOccurs="0"/>
+            <xs:element name="Address" type="tTaxInfoAddress" minOccurs="0"/>
+            <xs:element name="CityCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="PhoneNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="Fax" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="LPReorgStartInfo" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="ReorgState" type="xs:string" minOccurs="0"/>
+            <xs:element name="Form" type="xs:string" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="FullName" type="xs:string" minOccurs="0"/>
+            <xs:element name="RegNoBefore01072002" type="xs:string" minOccurs="0"/>
+            <xs:element name="RegDate" type="tDate" minOccurs="0"/>
+            <xs:element name="RegBodyName" type="xs:string" minOccurs="0"/>
+            <xs:element name="ITN" type="tITN" minOccurs="0"/>
+            <xs:element name="KPP" type="xs:string" minOccurs="0"/>
+            <xs:element name="Address" type="tTaxInfoAddress" minOccurs="0"/>
+            <xs:element name="CityCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="PhoneNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="Fax" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AuthFreeNP" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="Title" type="xs:string" minOccurs="0"/>
+            <xs:element name="Surname" type="xs:string" minOccurs="0"/>
+            <xs:element name="Name" type="xs:string" minOccurs="0"/>
+            <xs:element name="Patronymic" type="xs:string" minOccurs="0"/>
+            <xs:element name="ITN" type="tITN" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="FullName" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdmCompany" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="CompanyPSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="Name" type="xs:string" minOccurs="0"/>
+            <xs:element name="CompanyMember" type="xs:string" minOccurs="0"/>
+            <xs:element name="ITN" type="tITN" minOccurs="0"/>
+            <xs:element name="Address" type="tTaxInfoAddress" minOccurs="0"/>
+            <xs:element name="CityCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="PhoneNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="Fax" type="xs:string" minOccurs="0"/>
+            <xs:element name="KPP" type="xs:string" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="FullName" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="LPBranchInfo" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="FullName" type="xs:string" minOccurs="0"/>
+            <xs:element name="Address" type="tTaxInfoAddress" minOccurs="0"/>
+            <xs:element name="CityCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="PhoneNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="Fax" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="RepresInfo" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="FullName" type="xs:string" minOccurs="0"/>
+            <xs:element name="Address" type="tTaxInfoAddress" minOccurs="0"/>
+            <xs:element name="CityCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="PhoneNumber" type="xs:string" minOccurs="0"/>
+            <xs:element name="Fax" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="EconActivityTypesInfo" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="OKVEDCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="Type" type="xs:string" minOccurs="0"/>
+            <xs:element name="ActivityType" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="TaxRegInfo" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="ITN" type="tITN" minOccurs="0"/>
+            <xs:element name="KPP" type="xs:string" minOccurs="0"/>
+            <xs:element name="TaxRegDate" type="tDate" minOccurs="0"/>
+            <xs:element name="DeregDate" type="tDate" minOccurs="0"/>
+            <xs:element name="TaxBodyCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="TaxBodyName" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PFRegInfo" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="FullName" type="xs:string" minOccurs="0"/>
+            <xs:element name="PFRegNo" type="xs:string" minOccurs="0"/>
+            <xs:element name="RegDate" type="tDate" minOccurs="0"/>
+            <xs:element name="DeregDate" type="tDate" minOccurs="0"/>
+            <xs:element name="LocalPFName" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SIFRegInfo" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="FullName" type="xs:string" minOccurs="0"/>
+            <xs:element name="SIFRegNo" type="xs:string" minOccurs="0"/>
+            <xs:element name="InitialRegDate" type="tDate" minOccurs="0"/>
+            <xs:element name="RegDate" type="tDate" minOccurs="0"/>
+            <xs:element name="DeregDate" type="tDate" minOccurs="0"/>
+            <xs:element name="SIFexecutName" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CMIFRegInfo" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="FullName" type="xs:string" minOccurs="0"/>
+            <xs:element name="CMIFRegNo" type="xs:string" minOccurs="0"/>
+            <xs:element name="RegDate" type="tDate" minOccurs="0"/>
+            <xs:element name="DeregDate" type="tDate" minOccurs="0"/>
+            <xs:element name="LocalCMIFName" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="LicInfo" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="LicNo" type="xs:string" minOccurs="0"/>
+            <xs:element name="LicDate" type="tDate" minOccurs="0"/>
+            <xs:element name="LicState" type="xs:string" minOccurs="0"/>
+            <xs:element name="LicBody" type="xs:string" minOccurs="0"/>
+            <xs:element name="ValidFromDate" type="tDate" minOccurs="0"/>
+            <xs:element name="ValidEndDate" type="tDate" minOccurs="0"/>
+            <xs:element name="LicTerr" type="xs:string" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="FullName" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="USRLEntriesInfo" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="EntryDate" type="tDate" minOccurs="0"/>
+            <xs:element name="Event" type="xs:string" minOccurs="0"/>
+            <xs:element name="RegBodyName" type="xs:string" minOccurs="0"/>
+            <xs:element name="Status" type="xs:string" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="FullName" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CertInfo" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="CertNo" type="xs:string" minOccurs="0"/>
+            <xs:element name="CertSeries" type="xs:string" minOccurs="0"/>
+            <xs:element name="IssueDate" type="tDate" minOccurs="0"/>
+            <xs:element name="RegBodyName" type="xs:string" minOccurs="0"/>
+            <xs:element name="Status" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <!-- Информация по индивидуальному предпринимателю ФНС России -->
+  <xs:complexType name="tTaxServiceIEInfoData">
+    <xs:sequence>
+      <xs:element name="IEMain" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="ITN" type="tITN" minOccurs="0"/>
+            <xs:element name="IEState" type="xs:string" minOccurs="0"/>
+            <xs:element name="Surname" type="xs:string" minOccurs="0"/>
+            <xs:element name="Name" type="xs:string" minOccurs="0"/>
+            <xs:element name="Patronymic" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="RegInfo" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="IEState" type="xs:string" minOccurs="0"/>
+            <xs:element name="TerminationDate" type="tDate" minOccurs="0"/>
+            <xs:element name="IEType" type="xs:string" minOccurs="0"/>
+            <xs:element name="RegBodyName" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="IdentData" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="Surname" type="xs:string" minOccurs="0"/>
+            <xs:element name="Name" type="xs:string" minOccurs="0"/>
+            <xs:element name="Patronymic" type="xs:string" minOccurs="0"/>
+            <xs:element name="SurnameLat" type="xs:string" minOccurs="0"/>
+            <xs:element name="NameLat" type="xs:string" minOccurs="0"/>
+            <xs:element name="PatronymicLat" type="xs:string" minOccurs="0"/>
+            <xs:element name="BirthDate" type="tDate" minOccurs="0"/>
+            <xs:element name="BirthPlace" type="xs:string" minOccurs="0"/>
+            <xs:element name="Gender" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="Citizenship" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="CitizenshipType" type="xs:string" minOccurs="0"/>
+            <xs:element name="CitizenshipCountry" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ProofMinorsDoc" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="ProofMinorsReason" type="xs:string" minOccurs="0"/>
+            <xs:element name="DocType" type="xs:string" minOccurs="0"/>
+            <xs:element name="DocNum" type="xs:string" minOccurs="0"/>
+            <xs:element name="DocDate" type="tDate" minOccurs="0"/>
+            <xs:element name="DocIssuer" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="EconActivityTypesInfo" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="OKVEDCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="Type" type="xs:string" minOccurs="0"/>
+            <xs:element name="ActivityType" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="TaxRegInfo" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="ITN" type="tITN" minOccurs="0"/>
+            <xs:element name="TaxRegDate" type="tDate" minOccurs="0"/>
+            <xs:element name="TaxRegReason" type="xs:string" minOccurs="0"/>
+            <xs:element name="DeregDate" type="tDate" minOccurs="0"/>
+            <xs:element name="TaxDeregReason" type="xs:string" minOccurs="0"/>
+            <xs:element name="TaxBodyName" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PFRegInfo" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="Surname" type="xs:string" minOccurs="0"/>
+            <xs:element name="Name" type="xs:string" minOccurs="0"/>
+            <xs:element name="Patronymic" type="xs:string" minOccurs="0"/>
+            <xs:element name="PFRegNo" type="xs:string" minOccurs="0"/>
+            <xs:element name="RegDate" type="tDate" minOccurs="0"/>
+            <xs:element name="DeregDate" type="tDate" minOccurs="0"/>
+            <xs:element name="LocalPFName" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SIFRegInfo" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="Surname" type="xs:string" minOccurs="0"/>
+            <xs:element name="Name" type="xs:string" minOccurs="0"/>
+            <xs:element name="Patronymic" type="xs:string" minOccurs="0"/>
+            <xs:element name="SIFRegNo" type="xs:string" minOccurs="0"/>
+            <xs:element name="InitialRegDate" type="tDate" minOccurs="0"/>
+            <xs:element name="RegDate" type="tDate" minOccurs="0"/>
+            <xs:element name="DeregDate" type="tDate" minOccurs="0"/>
+            <xs:element name="SIFexecutName" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CMIFRegInfo" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="Surname" type="xs:string" minOccurs="0"/>
+            <xs:element name="Name" type="xs:string" minOccurs="0"/>
+            <xs:element name="Patronymic" type="xs:string" minOccurs="0"/>
+            <xs:element name="CMIFRegNo" type="xs:string" minOccurs="0"/>
+            <xs:element name="RegDate" type="tDate" minOccurs="0"/>
+            <xs:element name="DeregDate" type="tDate" minOccurs="0"/>
+            <xs:element name="LocalCMIFName" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="LicInfo" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="Surname" type="xs:string" minOccurs="0"/>
+            <xs:element name="Name" type="xs:string" minOccurs="0"/>
+            <xs:element name="Patronymic" type="xs:string" minOccurs="0"/>
+            <xs:element name="LicNo" type="xs:string" minOccurs="0"/>
+            <xs:element name="LicDate" type="tDate" minOccurs="0"/>
+            <xs:element name="LicState" type="xs:string" minOccurs="0"/>
+            <xs:element name="LicBody" type="xs:string" minOccurs="0"/>
+            <xs:element name="ValidFromDate" type="tDate" minOccurs="0"/>
+            <xs:element name="ValidEndDate" type="tDate" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="RegInfoBefore01012004" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="RegNo" type="xs:string" minOccurs="0"/>
+            <xs:element name="RegDate" type="tDate" minOccurs="0"/>
+            <xs:element name="RegBodyName" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="USRIEInfoByDocs" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="Surname" type="xs:string" minOccurs="0"/>
+            <xs:element name="Name" type="xs:string" minOccurs="0"/>
+            <xs:element name="Patronymic" type="xs:string" minOccurs="0"/>
+            <xs:element name="EntryDate" type="tDate" minOccurs="0"/>
+            <xs:element name="Status" type="xs:string" minOccurs="0"/>
+            <xs:element name="Event" type="xs:string" minOccurs="0"/>
+            <xs:element name="RegBodyName" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CertInfo" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SRN" type="tSRN" minOccurs="0"/>
+            <xs:element name="RecordDate" type="tDate" minOccurs="0"/>
+            <xs:element name="PSRN" type="tPSRN" minOccurs="0"/>
+            <xs:element name="CertSeries" type="xs:string" minOccurs="0"/>
+            <xs:element name="CertNo" type="xs:string" minOccurs="0"/>
+            <xs:element name="IssueDate" type="tDate" minOccurs="0"/>
+            <xs:element name="RegBodyName" type="xs:string" minOccurs="0"/>
+            <xs:element name="Status" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="tNaturalPersonTitle">
+    <xs:attribute name="LastName" type="tStr60" use="required"/>
+    <xs:attribute name="FirstName" type="tStr60" use="required"/>
+    <xs:attribute name="MiddleName" type="tStr60"/>
+    <xs:attribute name="isOldName" type="xs:boolean"/>
+    <xs:attribute name="ActualityDate" type="tDate"/>
+  </xs:complexType>
+  <xs:complexType name="tNaturalPersonIdentificationDocument">
+    <xs:attribute name="DocTypeID" type="xs:integer" use="required"/>
+    <xs:attribute name="DocTypeText" type="tStr1020"/>
+    <xs:attribute name="DocSer" type="tStr20"/>
+    <xs:attribute name="DocNum" type="tStr30" use="required"/>
+    <xs:attribute name="DocDate" type="tDate" use="required"/>
+    <xs:attribute name="DocDelivInstName" type="tStr100"/>
+    <xs:attribute name="DocDelivInstCode" type="tStr50"/>
+    <xs:attribute name="ActualityDate" type="tDate"/>
+  </xs:complexType>
+  <xs:complexType name="tIndividualEntrepreneur">
+    <xs:attribute name="RegData" type="tStr255" use="required"/>
+    <xs:attribute name="ActualityDate" type="tDate"/>
+  </xs:complexType>
+  <xs:complexType name="tLegalPerson">
+    <xs:sequence>
+      <xs:element name="Title" type="tLegalInfo"/>
+      <xs:element name="eMail" type="tStr100" minOccurs="0"/>
+      <xs:element name="www" type="tStr100" minOccurs="0"/>
+      <xs:element name="RestructuredTitle" type="tLegalInfo" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="Address" type="tAddress" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="Phone" type="tPhone" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="ID" type="xs:integer"/>
+    <xs:attribute name="ActualityDate" type="tDate"/>
+  </xs:complexType>
+  <xs:complexType name="tLegalPersonTitleInfo">
+    <xs:sequence>
+      <xs:element name="Title" type="tLegalTitle"/>
+      <xs:element name="eMail" type="tStr100" minOccurs="0"/>
+      <xs:element name="www" type="tStr100" minOccurs="0"/>
+      <xs:element name="RestructuredTitle" type="tLegalTitle" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="Address" type="tAddress" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="Phone" type="tPhone" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="ActualityDate" type="tDate"/>
+  </xs:complexType>
+  <xs:complexType name="tLegalTitle">
+    <xs:all>
+      <xs:element name="Name" type="tLegalName" minOccurs="0"/>
+      <xs:element name="IndividualTaxpayerNumber" type="tITN"/>
+      <xs:element name="PrimaryStateRegistrationNumber" type="tPSRN" minOccurs="0"/>
+    </xs:all>
+    <xs:attribute name="ActualityDate" type="tDate"/>
+  </xs:complexType>
+  <xs:complexType name="tLegalInfo">
+    <xs:all>
+      <xs:element name="Name" type="tLegalName" minOccurs="0"/>
+      <xs:element name="IndividualTaxpayerNumber" type="tITN"/>
+      <xs:element name="PrimaryStateRegistrationNumber" type="tPSRN" minOccurs="0"/>
+      <xs:element name="LegalEntityCode" type="tNCEO" minOccurs="0"/>
+    </xs:all>
+    <xs:attribute name="ActualityDate" type="tDate"/>
+  </xs:complexType>
+  <xs:complexType name="tLegalName">
+    <xs:attribute name="FullName" type="tStr1020" use="required"/>
+    <xs:attribute name="ShortName" type="tStr255"/>
+    <xs:attribute name="FirmName" type="tStr255"/>
+    <xs:attribute name="NationalName" type="tStr1020"/>
+    <xs:attribute name="EngName" type="tStr1020"/>
+  </xs:complexType>
+  <!--
+  <xs:complexType name="tHistoricalAddress">
+    <xs:complexContent>
+      <xs:restriction base="tAddress">
+        <xs:attribute name="ActualityDate" type="tDate" use="optional"/>
+      </xs:restriction>
+    </xs:complexContent>
+  </xs:complexType>
+  -->
+  <xs:complexType name="tAddress">
+    <xs:sequence>
+      <xs:element name="Caption" type="tCaption" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:group ref="gAddressData"/>
+    </xs:sequence>
+    <xs:attribute name="ActualityDate" type="tDate"/>
+  </xs:complexType>
+  <xs:group name="gAddressData">
+    <xs:sequence>
+      <xs:element name="AddressString" type="tStr1020" minOccurs="0"/>
+      <xs:element name="Region" type="tCaption" minOccurs="0"/>
+      <xs:element name="District" type="tAddressIdentity" minOccurs="0"/>
+      <xs:element name="City" type="tAddressIdentity" minOccurs="0"/>
+      <xs:element name="Village" type="tAddressIdentity" minOccurs="0"/>
+      <xs:element name="StreetAddress" type="tStreetAddress" minOccurs="0"/>
+    </xs:sequence>
+  </xs:group>
+  <xs:complexType name="tTaxInfoAddress">
+    <xs:sequence>
+      <xs:element name="AddressString" type="tStr1020" minOccurs="0"/>
+      <xs:element name="TaxCode" type="tTaxCode" minOccurs="0"/>
+      <xs:element name="Region" type="tCaption" minOccurs="0"/>
+      <xs:element name="District" type="tAddressIdentity" minOccurs="0"/>
+      <xs:element name="City" type="tAddressIdentity" minOccurs="0"/>
+      <xs:element name="Village" type="tAddressIdentity" minOccurs="0"/>
+      <xs:element name="StreetAddress" type="tStreetAddress" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="tCaption">
+    <xs:attributeGroup ref="agTextID"/>
+  </xs:complexType>
+  <xs:attributeGroup name="agTextID">
+    <xs:attribute name="ID" type="xs:integer" use="required"/>
+    <xs:attribute name="Text" type="tStr255"/>
+  </xs:attributeGroup>
+  <xs:complexType name="tStreetAddress">
+    <xs:sequence>
+      <xs:element name="Street" type="tAddressIdentity" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="HouseNum" type="tStr20"/>
+    <xs:attribute name="BuildingNum" type="tStr20"/>
+    <xs:attribute name="BuildingSymbol" type="tStr20"/>
+    <xs:attribute name="FlatNum" type="tStr20"/>
+  </xs:complexType>
+  <xs:complexType name="tAddressIdentity">
+    <xs:attribute name="Caption" type="tStr60" use="required"/>
+    <xs:attribute name="Ext" type="tStr10"/>
+  </xs:complexType>
+  <xs:complexType name="tPhone">
+    <xs:attributeGroup ref="agTextID"/>
+    <xs:attribute name="Number" type="tPhoneNumber"/>
+    <xs:attribute name="ActualityDate" type="tDate"/>
+  </xs:complexType>
+  <xs:simpleType name="tPhoneNumber">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="10"/>
+      <xs:maxLength value="10"/>
+      <xs:pattern value="[0-9]*"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tTaxCode">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9]{0,30}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tITN">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="10"/>
+      <xs:maxLength value="12"/>
+      <xs:pattern value="[0-9]*"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tSRN">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="20"/>
+      <xs:pattern value="[0-9.]*"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tPSRN">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="13"/>
+      <xs:maxLength value="15"/>
+      <xs:pattern value="[0-9]*"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tNCEO">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="8"/>
+      <xs:maxLength value="10"/>
+      <xs:pattern value="[0-9]*"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tBadDebtPercent">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="\d{2}[.]\d{2}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tEmployerDataMatch">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-1]{5}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tDate">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="\d{2}[.]\d{2}[.]\d{4}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tDateTime">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="\d{2}[.]\d{2}[.]\d{4}[ ]\d{2}[:]\d{2}[:]\d{2}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tTaxServiceLPInfoRequestType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="35"/>
+      <xs:pattern value="[0-3]*"/>
+      <!-- '0' - не выполнять запрос -->
+      <!-- '1' - запрос информации по юридическому лицу - работодателю субъекта (физического лица), представленному в первом по порядку следования теге «Employer» -->
+      <!-- '2' - запрос информации по всем юридическим лицам - работодателям субъекта (физического лица) -->
+      <!-- '3' - запрос информации по субъекту - юридическиму лицу -->
+    </xs:restriction>
+    <!-- Составляющие запроса информации по юридическим лицам в ФНС России -->
+  </xs:simpleType>
+  
+  <xs:simpleType name="tTaxServiceIEInfoRequestType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="14"/>
+      <xs:pattern value="[0-1]*"/>
+      <!-- '0' - не выполнять запрос -->
+      <!-- '1' - выполнить запрос -->
+    </xs:restriction>
+    <!-- Составляющие запроса информации по ИП в ФНС России -->
+  </xs:simpleType>
+  
+  <!-- Description tPreScoringRating -->
+  <xs:element name="PreScoringRating">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="FullRating" minOccurs="0" maxOccurs="1">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Group" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="SubGroup" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="Article" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:attribute name="ID" type="xs:integer" use="required"/>
+                              <xs:attribute name="EventYear" type="tYear" use="required"/>
+                              <xs:attribute name="Module" type="tModule" use="required"/>
+                              <xs:attribute name="Name" type="xs:string" use="required"/>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                        <xs:attribute name="ID" type="xs:integer" use="required"/>
+                        <xs:attribute name="Name" type="xs:string" use="required"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="ID" type="xs:integer" use="required"/>
+                  <xs:attribute name="Name" type="xs:string" use="required"/>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="Ident" type="tIdentification"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="SearchResult">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Record" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="baseid" type="xs:integer"/>
+                    <xs:element name="inbaseid" type="xs:integer"/>
+                    <xs:element name="H" type="tSearchResult"/>
+                    <xs:element name="HT" type="xs:string" minOccurs="0"/>
+                    <xs:element name="D" type="tSearchResult"/>
+                    <xs:element name="DT" type="xs:string" minOccurs="0"/>
+                    <xs:element name="P" type="tSearchResult"/>
+                    <xs:element name="PT" type="xs:string" minOccurs="0"/>
+                    <xs:element name="A" type="tSearchResult"/>
+                    <xs:element name="AT" type="xs:string" minOccurs="0"/>
+                    <xs:element name="I" type="tSearchResult"/>
+                    <xs:element name="IT" type="xs:string" minOccurs="0"/>
+                    <xs:element name="CDate" type="tYear" minOccurs="0"/>
+                    <xs:element name="Article" type="xs:string" minOccurs="0"/>
+                    <xs:element name="MainGroup" type="xs:integer" minOccurs="0"/>
+                    <xs:element name="SubGroup" type="xs:integer" minOccurs="0"/>
+                    <xs:element name="St" type="xs:string" minOccurs="0"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="Request">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="HUMAN" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="LastName" type="xs:string"/>
+                          <xs:element name="FirstName" type="xs:string"/>
+                          <xs:element name="MiddleName" type="xs:string" minOccurs="0"/>
+                          <xs:element name="BirthDate" type="tDate"/>
+                        </xs:sequence>
+                        <xs:attribute name="id" type="xs:integer"/>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="DOC" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="dok_seria" type="xs:string"/>
+                          <xs:element name="dok_number" type="xs:string"/>
+                        </xs:sequence>
+                        <xs:attribute name="id" type="xs:integer"/>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="PHONE" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:simpleContent>
+                          <xs:extension base="xs:string">
+                            <xs:attribute name="id" type="xs:integer"/>
+                          </xs:extension>
+                        </xs:simpleContent>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="INN" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:simpleContent>
+                          <xs:extension base="xs:string">
+                            <xs:attribute name="id" type="xs:integer"/>
+                          </xs:extension>
+                        </xs:simpleContent>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="Address" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="Region" type="xs:string" minOccurs="0"/>
+                          <xs:element name="District" type="xs:string" minOccurs="0"/>
+                          <xs:element name="DistrictExt" type="xs:string" minOccurs="0"/>
+                          <xs:element name="City" type="xs:string" minOccurs="0"/>
+                          <xs:element name="CityExt" type="xs:string" minOccurs="0"/>
+                          <xs:element name="Settlement" type="xs:string" minOccurs="0"/>
+                          <xs:element name="SettlementExt" type="xs:string" minOccurs="0"/>
+                          <xs:element name="Street" type="xs:string" minOccurs="0"/>
+                          <xs:element name="StreetExt" type="xs:string" minOccurs="0"/>
+                          <xs:element name="House" type="xs:string" minOccurs="0"/>
+                          <xs:element name="Korpus" type="xs:string" minOccurs="0"/>
+                          <xs:element name="Str" type="xs:string" minOccurs="0"/>
+                          <xs:element name="Flat" type="xs:string" minOccurs="0"/>
+                        </xs:sequence>
+                        <xs:attribute name="id" type="xs:integer"/>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="SearchModul">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="H" type="tBinaryFlag" minOccurs="0"/>
+                          <xs:element name="D" type="tBinaryFlag" minOccurs="0"/>
+                          <xs:element name="P" type="tBinaryFlag" minOccurs="0"/>
+                          <xs:element name="A" type="tBinaryFlag" minOccurs="0"/>
+                          <xs:element name="I" type="tBinaryFlag" minOccurs="0"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <!-- END of the Description tPreScoringRating -->
+  <!--Federation services-->
+  <xs:element name="MigrationServiceDocumentCheck">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Document" minOccurs="0" maxOccurs="1">
+          <xs:complexType>
+            <xs:attribute name="Series" type="tStr20"/>
+            <xs:attribute name="Number" type="tStr30" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="DocumentStatus" type="tFSDocumentStatus" minOccurs="0" maxOccurs="1"/>
+        <xs:element name="Rating" type="tFSRating" minOccurs="0" maxOccurs="1"/>
+        <xs:element name="Error" type="tWarning" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="BailiffsServiceDebtInfo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Person" type="tFSPerson" minOccurs="0" maxOccurs="1"/>
+        <xs:element ref="Debts" minOccurs="0" maxOccurs="1"/>
+        <xs:element name="Rating" type="tFSRating" minOccurs="0" maxOccurs="1"/>
+        <xs:element name="Error" type="tWarning" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TaxServiceDebtInfo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Person" type="tFnsPerson" minOccurs="0" maxOccurs="1"/>
+        <xs:element name="Document" minOccurs="0" maxOccurs="1">
+          <xs:complexType>
+            <xs:attribute name="Series" type="tStr20"/>
+            <xs:attribute name="Number" type="tStr30" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Taxes"  minOccurs="0" maxOccurs="1">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element ref="Tax"  minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+            <xs:attribute name="Count" type="xs:integer" use="required"/>
+            <xs:attribute name="Amount" type="xs:decimal" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element ref="Authorities" minOccurs="0" maxOccurs="1"/>
+        <xs:element name="Rating" type="tFSRating" minOccurs="0" maxOccurs="1"/>
+        <xs:element name="Error" type="tWarning" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Tax">
+    <xs:complexType>
+      <xs:attribute name="Amount" type="xs:decimal" use="required"/>
+      <xs:attribute name="Type" type="tStr100" use="required"/>
+      <xs:attribute name="Name" type="tStr1000" use="required"/>
+      <xs:attribute name="Date" type="tDate" use="required"/>
+      <xs:attribute name="AuthorityCode" type="xs:integer" use="required"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Debts">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Debt" type="tFSDebt" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute name="Count" type="xs:integer" use="required"/>
+      <xs:attribute name="Amount" type="xs:decimal" use="required"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Authorities">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="Authority" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Authority">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Region" type="tFnsRegion" minOccurs="0" maxOccurs="1"/>
+        <xs:element name="Address" type="xs:string" minOccurs="0" maxOccurs="1"/>
+        <xs:element name="Phone" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute name="Code" type="xs:integer"/>
+      <xs:attribute name="Name" type="tStr1000"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="tFSDocumentStatus">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="Id" type="xs:integer" use="required"/>
+        <xs:attribute name="Code" type="tStr300" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="tFSDebt">
+    <xs:sequence>
+      <xs:element name="Person" type="tFSPerson" minOccurs="0" maxOccurs="1"/>
+      <xs:element ref="ExecutoryProcesses" minOccurs="0" maxOccurs="1"/>
+      <xs:element ref="ExecutiveDocuments" minOccurs="0" maxOccurs="1"/>
+      <xs:element ref="Payments" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="DepartmentAddress" type="tStr1000" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="Bailiff" type="tStr100" minOccurs="0" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ExecutoryProcesses">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="ExecutoryProcess" type="tFSData" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ExecutiveDocuments">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="ExecutiveDocument" type="tFSData" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Payments">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Payment" type="tFSPayment" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="tFSPerson">
+    <xs:attribute name="LastName" type="tStr60" use="required"/>
+    <xs:attribute name="FirstName" type="tStr60" use="required"/>
+    <xs:attribute name="MiddleName" type="tStr60"/>
+    <xs:attribute name="BirthDate" type="tDate"/>
+  </xs:complexType>
+  <xs:simpleType name="tFSRating">
+    <xs:restriction base="xs:integer">
+      <xs:enumeration value="0"/>
+      <xs:enumeration value="-1"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="tFSData">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="Date" type="tDate" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="tFSPayment">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="Amount" type="xs:decimal" use="required"/>
+        <xs:attribute name="Reason" type="tStr300" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="tFnsPerson">
+    <xs:attribute name="LastName" type="tStr60" use="required"/>
+    <xs:attribute name="FirstName" type="tStr60" use="required"/>
+    <xs:attribute name="MiddleName" type="tStr60"/>
+    <xs:attribute name="BirthDate" type="tDate"/>
+    <xs:attribute name="Inn" type="tITN"/>
+  </xs:complexType>
+  <xs:complexType name="tFnsRegion">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="Code" type="xs:integer" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <!--END Federation services-->
+  <!--CreditReportForSubjectByUser-->
+  <xs:element name="CreditReportForSubjectByUser">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Pdf" type="xs:base64Binary"  minOccurs="0" maxOccurs="1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <!--END CreditReportForSubjectByUser-->
+
+  <xs:element name="PaymentHistoryRating">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Operator" type="tOperator" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="Summary" type="tSummary" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="Error" type="tWarning" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute name="FromDate" type="tDate"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="tSummary">
+    <xs:sequence>
+      <xs:element name="Period" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Payments" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:attribute name="Type" type="tPaymentType" use="required"/>
+                <xs:attribute name="Count" type="xs:integer" use="required"/>
+                <xs:attribute name="Sum" type="xs:decimal" use="required"/>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+          <xs:attribute name="Num" type="xs:integer" use="required"/>
+          <xs:attribute name="FirstDate" type="tDate"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="Type" type="tOperatorType" use="required"/>
+    <xs:attribute name="PeriodType" type="tPeriodType" use="required"/>
+    <xs:attribute name="PeriodCount" type="xs:integer" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="tOperator">
+    <xs:complexContent>
+      <xs:extension base="tSummary">
+        <xs:sequence>
+          <xs:element name="AdditionalInfo" minOccurs="0">
+            <xs:complexType>
+              <xs:attribute name="NumberActivityConfirmation" type="tNumberActivityConfirmation"/>
+              <xs:attribute name="NumberLifePeriodRate" type="tNumberLifePeriodRate"/>
+              <xs:attribute name="NumberDiePeriodRate" type="tNumberDiePeriodRate"/>
+              <xs:attribute name="PeriodTotalPaymentCountRate" type="tPeriodTotalPaymentCountRate"/>
+              <xs:attribute name="PeriodTotalAmountRate" type="tPeriodTotalAmountRate"/>
+              <xs:attribute name="PaymentRegionConcentrationRate" type="tPaymentRegionConcentrationRate"/>
+              <xs:attribute name="PaymentTimeDistributionRate" type="tPaymentTimeDistributionRate"/>
+              <xs:attribute name="PaymentMethodDistributionRate" type="tPaymentMethodDistributionRate"/>
+              <xs:attribute name="MoneyTransferCountRate" type="tMoneyTransferCountRate"/>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute name="ID" type="xs:integer" use="required"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:simpleType name="tOperatorType">
+    <xs:restriction base="xs:integer">
+      <xs:enumeration value="1"/>
+      <xs:enumeration value="2"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tPeriodType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="d"/>
+      <xs:enumeration value="m"/>
+      <xs:enumeration value="y"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tPaymentType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Phone"/>
+      <xs:enumeration value="Bank"/>
+      <xs:enumeration value="Utility"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tPeriodTotalAmountRate">
+    <xs:restriction base="xs:integer">
+      <xs:enumeration value="1"/>
+      <xs:enumeration value="2"/>
+      <xs:enumeration value="3"/>
+      <xs:enumeration value="4"/>
+      <xs:enumeration value="5"/>
+      <xs:enumeration value="6"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tPeriodTotalPaymentCountRate">
+    <xs:restriction base="xs:integer">
+      <xs:enumeration value="1"/>
+      <xs:enumeration value="2"/>
+      <xs:enumeration value="3"/>
+      <xs:enumeration value="4"/>
+      <xs:enumeration value="5"/>
+      <xs:enumeration value="6"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tNumberDiePeriodRate">
+    <xs:restriction base="xs:integer">
+      <xs:enumeration value="0"/>
+      <xs:enumeration value="1"/>
+      <xs:enumeration value="2"/>
+      <xs:enumeration value="3"/>
+      <xs:enumeration value="4"/>
+      <xs:enumeration value="5"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tNumberLifePeriodRate">
+    <xs:restriction base="xs:integer">
+      <xs:enumeration value="0"/>
+      <xs:enumeration value="1"/>
+      <xs:enumeration value="2"/>
+      <xs:enumeration value="3"/>
+      <xs:enumeration value="4"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tPaymentRegionConcentrationRate">
+    <xs:restriction base="xs:integer">
+      <xs:enumeration value="1"/>
+      <xs:enumeration value="2"/>
+      <xs:enumeration value="3"/>
+      <xs:enumeration value="4"/>
+      <xs:enumeration value="5"/>
+      <xs:enumeration value="6"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tPaymentTimeDistributionRate">
+    <xs:restriction base="xs:integer">
+      <xs:enumeration value="1"/>
+      <xs:enumeration value="2"/>
+      <xs:enumeration value="3"/>
+      <xs:enumeration value="4"/>
+      <xs:enumeration value="5"/>
+      <xs:enumeration value="6"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tPaymentMethodDistributionRate">
+    <xs:restriction base="xs:integer">
+      <xs:enumeration value="1"/>
+      <xs:enumeration value="2"/>
+      <xs:enumeration value="3"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tMoneyTransferCountRate">
+    <xs:restriction base="xs:integer">
+      <xs:enumeration value="1"/>
+      <xs:enumeration value="2"/>
+      <xs:enumeration value="3"/>
+      <xs:enumeration value="4"/>
+      <xs:enumeration value="5"/>
+      <xs:enumeration value="6"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tNumberActivityConfirmation">
+    <xs:restriction base="xs:integer">
+      <xs:enumeration value="0"/>
+      <xs:enumeration value="1"/>
+      <xs:enumeration value="2"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tYear">
+    <xs:restriction base="xs:integer">
+      <xs:minExclusive value="1900"/>
+      <xs:maxExclusive value="2100"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tComplexID">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="\d+[.]\d+"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tModule">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-1]{5}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tIdentification">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-2]{5}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="tSearchResult">
+    <xs:simpleContent>
+      <xs:extension base="tVerificationFlag">
+        <xs:attribute name="id" type="xs:integer"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:simpleType name="tBinaryFlag">
+    <xs:restriction base="xs:integer">
+      <xs:enumeration value="0"/>
+      <xs:enumeration value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tVerificationFlag">
+    <xs:restriction base="xs:integer">
+      <xs:enumeration value="-1"/>
+      <xs:enumeration value="0"/>
+      <xs:enumeration value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tGender">
+    <xs:restriction base="xs:integer">
+      <xs:enumeration value="0"/>
+      <xs:enumeration value="1"/>
+      <xs:enumeration value="2"/>
+      <!-- нет данных -->
+      <!-- мужской -->
+      <!-- женский -->
+    </xs:restriction>
+    <!-- Пол -->
+  </xs:simpleType>
+  <xs:simpleType name="tMaritalStatus">
+    <xs:restriction base="xs:integer">
+      <xs:enumeration value="0"/>
+      <xs:enumeration value="1"/>
+      <xs:enumeration value="2"/>
+      <xs:enumeration value="3"/>
+      <xs:enumeration value="4"/>
+      <xs:enumeration value="5"/>
+      <xs:enumeration value="6"/>
+      <xs:enumeration value="7"/>
+      <xs:enumeration value="8"/>
+      <!-- нет данных -->
+      <!-- холост/не замужем -->
+      <!-- женат/замужем -->
+      <!-- гражданский брак -->
+      <!-- проживает отдельно -->
+      <!-- разведен (-а) -->
+      <!-- вдовец (-а) -->
+      <!-- помолвлен (-а) -->
+      <!-- другое -->
+    </xs:restriction>
+    <!-- Семейное положение -->
+  </xs:simpleType>
+  <xs:complexType name="tWarning">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="Code" type="xs:integer" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:simpleType name="tSign">
+    <xs:restriction base="xs:integer">
+      <xs:enumeration value="0"/>
+      <xs:enumeration value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tReportDetalization">
+    <xs:restriction base="xs:integer">
+      <xs:enumeration value="0"/>
+      <xs:enumeration value="1"/>
+      <xs:enumeration value="2"/>
+      <xs:enumeration value="3"/>
+      <xs:enumeration value="-1"/>
+      <xs:enumeration value="-100"/>
+      <!-- максимально детализированный отчет - все данные -->
+      <!-- статистические данные о кредитах и своевременность исполнения обязательств за периоды действия договоров -->
+      <!-- статистические данные о кредитах -->
+      <!-- пустой кредитный отчет - значение может быть использовано, например, для получения только рейтингов -->
+      <!-- кредитный отчёт для субъекта -->
+      <!-- кредитный отчёт для субъекта через пользователя -->
+    </xs:restriction>
+    <!-- Запрашиваемая степень детализации отчета -->
+  </xs:simpleType>
+  <xs:simpleType name="tVersion">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="5"/>
+      <xs:maxLength value="5"/>
+      <xs:pattern value="\d{2}[.]\d{2}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tPaymentHistoryRequestSchema">
+    <xs:restriction base="xs:integer">
+      <xs:enumeration value="0"/>
+      <xs:enumeration value="1"/>
+      <xs:enumeration value="2"/>
+      <xs:enumeration value="3"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tStr1020">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="1020"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tStr1000">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="1000"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tStr500">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="500"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tStr300">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="300"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tStr255">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="255"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tStr200">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="200"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tStr100">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="100"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tStr60">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="60"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tStr50">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="50"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tStr30">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="30"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tStr20">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="20"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tStr15">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="15"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tStr10">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="10"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tStr5">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="5"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="tStr1">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

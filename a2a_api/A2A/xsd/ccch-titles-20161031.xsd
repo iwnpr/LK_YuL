@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:element name="TOCKKI">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="THEADER" minOccurs="1" maxOccurs="1"/>
+        <xs:element ref="TBODY" minOccurs="1" maxOccurs="1"/>
+      </xs:sequence>
+      <xs:attribute name="version" type="StVers" use="required"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="THEADER">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="PackID" minOccurs="1" maxOccurs="1"/>
+        <xs:element ref="CreatePackDate" minOccurs="1" maxOccurs="1"/>
+        <xs:element ref="RegNumBKI" minOccurs="1" maxOccurs="1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="PackID" type="xs:positiveInteger"/>
+  <xs:element name="CreatePackDate" type="StDate"/>
+  <xs:element name="RegNumBKI" type="StRegNumBKI"/>
+  <xs:element name="TBODY">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="PARTLP" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element ref="PARTNP" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="PARTLP">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="KeyData" minOccurs="0" maxOccurs="1" type="CtLPkey"/>
+        <xs:element name="ChangeData" minOccurs="1" maxOccurs="1" type="CtLPchange"/>
+        <xs:element name="SubjectCode" minOccurs="0" maxOccurs="1" type="StSubjCode"/>
+      </xs:sequence>
+      <xs:attribute name="ID" type="xs:positiveInteger" use="required"/>
+      <xs:attribute name="ChangeType" type="StChangeType" use="required"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="CtLPkey">
+    <xs:sequence>
+      <xs:element ref="FullName" minOccurs="1" maxOccurs="1"/>
+      <xs:element ref="ShortName" minOccurs="0" maxOccurs="1"/>
+      <xs:element ref="FirmName" minOccurs="0" maxOccurs="1"/>
+      <xs:element ref="NationalName" minOccurs="0" maxOccurs="1"/>
+      <xs:element ref="EngName" minOccurs="0" maxOccurs="1"/>
+      <xs:element ref="SignResident" minOccurs="1" maxOccurs="1"/>
+      <xs:element ref="Address" minOccurs="0" maxOccurs="1"/>
+      <xs:element ref="Phone" minOccurs="0" maxOccurs="1"/>
+      <xs:element ref="EGRN" minOccurs="1" maxOccurs="1"/>
+      <xs:element ref="INN" minOccurs="1" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="CtLPchange">
+    <xs:sequence>
+      <xs:element ref="FullName" minOccurs="1" maxOccurs="1"/>
+      <xs:element ref="ShortName" minOccurs="0" maxOccurs="1"/>
+      <xs:element ref="FirmName" minOccurs="0" maxOccurs="1"/>
+      <xs:element ref="NationalName" minOccurs="0" maxOccurs="1"/>
+      <xs:element ref="EngName" minOccurs="0" maxOccurs="1"/>
+      <xs:element ref="SignResident" minOccurs="1" maxOccurs="1"/>
+      <xs:element ref="Address" minOccurs="1" maxOccurs="1"/>
+      <xs:element ref="Phone" minOccurs="1" maxOccurs="1"/>
+      <xs:element ref="EGRN" minOccurs="1" maxOccurs="1"/>
+      <xs:element ref="INN" minOccurs="1" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="FullName" type="StStr1020"/>
+  <xs:element name="ShortName" type="StStr255"/>
+  <xs:element name="FirmName" type="StStr255"/>
+  <xs:element name="NationalName" type="StStr1020"/>
+  <xs:element name="EngName" type="StStr1020"/>
+  <xs:element name="SignResident" type="StSignResident"/>
+  <xs:element name="Address" type="StStr1680"/>
+  <xs:element name="Phone" type="StStr100"/>
+  <xs:element name="EGRN" type="StEGRN"/>
+  <xs:element name="INN" type="StINN"/>
+  <xs:element name="PARTNP">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="KeyData" minOccurs="0" maxOccurs="1" type="CtNPkey"/>
+        <xs:element name="ChangeData" minOccurs="1" maxOccurs="1" type="CtNPchange"/>
+        <xs:element name="SubjectCode" minOccurs="0" maxOccurs="1" type="StSubjCode"/>
+      </xs:sequence>
+      <xs:attribute name="ID" type="xs:positiveInteger" use="required"/>
+      <xs:attribute name="ChangeType" type="StChangeType" use="required"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="CtNPkey">
+    <xs:sequence>
+      <xs:element ref="LName" minOccurs="1" maxOccurs="1"/>
+      <xs:element ref="FName" minOccurs="1" maxOccurs="1"/>
+      <xs:element ref="MName" minOccurs="0" maxOccurs="1"/>
+      <xs:element ref="BDate" minOccurs="0" maxOccurs="1"/>
+      <xs:element ref="BPlace" minOccurs="0" maxOccurs="1"/>
+      <xs:element ref="DocCode" minOccurs="1" maxOccurs="1"/>
+      <xs:element ref="DocNum" minOccurs="1" maxOccurs="1"/>
+      <xs:element ref="DocDelivDate" minOccurs="1" maxOccurs="1"/>
+      <xs:element ref="DocDelivPlace" minOccurs="0" maxOccurs="1"/>
+      <xs:element ref="INN" minOccurs="0" maxOccurs="1"/>
+      <xs:element ref="Insurance" minOccurs="0" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="CtNPchange">
+    <xs:sequence>
+      <xs:element ref="LName" minOccurs="1" maxOccurs="1"/>
+      <xs:element ref="FName" minOccurs="1" maxOccurs="1"/>
+      <xs:element ref="MName" minOccurs="0" maxOccurs="1"/>
+      <xs:element ref="BDate" minOccurs="1" maxOccurs="1"/>
+      <xs:element ref="BPlace" minOccurs="1" maxOccurs="1"/>
+      <xs:element ref="DocCode" minOccurs="1" maxOccurs="1"/>
+      <xs:element ref="DocNum" minOccurs="1" maxOccurs="1"/>
+      <xs:element ref="DocDelivDate" minOccurs="1" maxOccurs="1"/>
+      <xs:element ref="DocDelivPlace" minOccurs="1" maxOccurs="1"/>
+      <xs:element ref="INN" minOccurs="0" maxOccurs="1"/>
+      <xs:element ref="Insurance" minOccurs="0" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LName" type="StStr60"/>
+  <xs:element name="FName" type="StStr60"/>
+  <xs:element name="MName" type="StStr60"/>
+  <xs:element name="BDate" type="StDate"/>
+  <xs:element name="BPlace" type="StStr1020"/>
+  <xs:element name="DocCode" type="xs:positiveInteger"/>
+  <xs:element name="DocNum" type="StStr50"/>
+  <xs:element name="DocDelivDate" type="StDate"/>
+  <xs:element name="DocDelivPlace" type="StStr1020"/>
+  <xs:element name="Insurance" type="StInsurance"/>
+  <xs:simpleType name="StVers">
+    <xs:restriction base="xs:positiveInteger">
+      <xs:enumeration value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="StDate">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="\d{2}[.]\d{2}[.]\d{4}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="StRegNumBKI">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="10"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="StChangeType">
+    <xs:restriction base="xs:positiveInteger">
+      <xs:minInclusive value="1"/>
+      <xs:maxInclusive value="4"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="StSignResident">
+    <xs:restriction base="xs:integer">
+      <xs:enumeration value="0"/>
+      <xs:enumeration value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="StINN">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="0"/>
+      <xs:maxLength value="12"/>
+      <xs:pattern value="[0-9]*"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="StEGRN">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="0"/>
+      <xs:maxLength value="13"/>
+      <xs:pattern value="[0-9]*"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="StInsurance">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="15"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="StSubjCode">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[a-zA-Z0-9а-яА-ЯёЁ]{4,15}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="StStr60">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="60"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="StStr50">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="50"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="StStr100">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="100"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="StStr200">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="200"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="StStr255">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="255"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="StStr1020">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="1020"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="StStr1680">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="1680"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

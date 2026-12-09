@@ -1,0 +1,361 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<data lang="ru">
+
+  <id name="service-error-text">
+    <d l="ru">Услуга «{service}»</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="equifax-rating" error-code="-53">
+    <d l="ru">Кредитный рейтинг в формате Эквифакс</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="ubki-rating" error-code="-54">
+    <d l="ru">Рейтинг УБКИ</d>
+    <d l="en">UCHB rating</d>
+  </id>
+  
+  <id name="pd-scoring" error-code="-56">
+    <d l="ru">Скоринг Бюро</d>
+    <d l="en">Bureau's scoring</d>
+  </id>
+  
+  <id name="credit-score-for-subject-by-user" error-code="-57">
+    <d l="ru">Кредитный скоринг для субъекта через пользователя</d>
+    <d l="en">Credit scoring for subject by user</d>
+  </id>
+
+  <id name="credit-report-for-subject-by-user" error-code="-58">
+    <d l="ru">Кредитный отчет для субъекта через пользователя</d>
+    <d l="en">Credit report for subject by user</d>
+  </id>
+
+  <id name="credit-report-for-subject-from-nbch-by-user" error-code="-59">
+    <d l="ru">Кредитный отчет для субъекта из НБКИ</d>
+    <d l="en">Credit report for subject from NBCH</d>
+  </id>
+  
+  <id name="request-of-credit-report-for-subject-by-user" error-code="-60">
+    <d l="ru">Запрос кредитного отчета от имени субъекта</d>
+    <d l="en"></d>
+  </id>
+  
+  <id name="fbs-debt-request" error-code="-50">
+    <d l="ru">Запрос данных ФССП</d>
+    <d l="en"></d>
+  </id>
+  
+  <id name="fsspNP" error-code="-50">
+    <d l="ru">Запрос данных ФССП</d>
+    <d l="en"></d>
+  </id>
+  
+  <id name="fsspLP" error-code="-50">
+    <d l="ru">Запрос данных ФССП</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="historicalFssp" error-code="-50">
+    <d l="ru">Запрос данных ФССП</d>
+    <d l="en"></d>
+  </id>
+  
+  <id name="historicalFsspWithFines" error-code="-50">
+    <d l="ru">Запрос данных ФССП</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="fsspCetelem" error-code="-50">
+    <d l="ru">Запрос данных ФССП</d>
+    <d l="en"></d>
+  </id>
+  
+  <!--*******************************-->
+  <id name="dispatch-bureau-account" error-code="-55">
+    <d l="ru">Предоставление учетных данных ЛК ФЛ Бюро</d>
+    <d l="en">Bureau account dispatching</d>
+  </id>
+  
+  <id name="dba-bad-request" error-code="-5501">
+    <d l="ru">Ошибка в формате запроса</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="dba-db-connection-error" error-code="-5502">
+    <d l="ru">Ошибка при обращении к базе данных</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="dba-identification-error" error-code="-5503">
+    <d l="ru">Ошибка при выполнении идентификации</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="dba-sms-error" error-code="-5504">
+    <d l="ru">Ошибка при отправке SMS</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="dba-mobile-phone-missed" error-code="5501">
+    <d l="ru">Отсутствует номер мобильного телефона для отправки учетных данных</d>
+    <d l="en"></d>
+  </id>
+  <!--*******************************-->
+
+  <id name="bureau-rating" error-code="-52">
+    <d l="ru">Совокупный рейтинг заемщика</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="fraud-check" error-code="-40">
+    <d l="ru">Сервис антифрода</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="credit-report-for-user" error-code="-50">
+    <d l="ru">Кредитный отчет для пользователя</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="credit-report-for-subject" error-code="-51">
+    <d l="ru">Кредитный отчет для субъекта</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="prescoring-np-string-rating" error-code="-21">
+    <d l="ru">Совокупный рейтинг в строковом представлении</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="prescoring-lp-string-rating" error-code="-23">
+    <d l="ru">Рейтинг работодателя в строковом представлении</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="verification" error-code="-24">
+    <d l="ru">Запрос верификации данных</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="debt-rating" error-code="-22">
+    <d l="ru">Кредитный рейтинг</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="employer-rating" error-code="-23">
+    <d l="ru">Рейтинг работодателя</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="payment-history" error-code="-26">
+    <d l="ru">Платежная история</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="previous-requests" error-code="-27">
+    <d l="ru">Предыдущие запросы</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="tax-service-request" error-code="-28">
+    <d l="ru">Запрос сведений из ЕГРЮЛ ФНС РФ</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="tax-service-request-ie" error-code="-28">
+    <d l="ru">Запрос сведений из ЕГРИП ФНС РФ</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="fms-document-check" error-code="-29">
+    <d l="ru">Запрос сведений проверки паспорта из ФМС РФ</d>
+    <d l="en"></d>
+  </id>
+  <id name="fbs-debt-request" error-code="-32">
+    <d l="ru">Запрос сведений по делопроизводству из ФССП РФ</d>
+    <d l="en"></d>
+  </id>
+  <id name="tax-service-debt-request" error-code="-31">
+    <d l="ru">Запрос сведений по долгам из ФНС РФ</d>
+    <d l="en"></d>
+  </id>
+  <id name="response-creator">
+    <d l="ru">ООО «БКИ КредитИнфо» (077-00010-002)</d>
+    <d l="en">LLC «Russian Standard Credit Bureau» (077-00010-002)</d>
+  </id>
+
+  <id name="unknown-service-error" code="-5">
+    <d l="ru">Неопознанная ошибка сервиса</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="unknown-internal-error" code="-2">
+    <d l="ru">Неопознанная ошибка при обработке запроса</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="unknown-error-during-db-query" code="-1">
+    <d l="ru">Неопознанная ошибка при обращении к серверу баз данных</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="db-connection" code="-4">
+    <d l="ru">Ошибка при подключении к серверу баз данных</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="certUnknown" code="-11">
+    <d l="ru">Сертификат пользователя отсутствует в списке подписчиков (неопознанный номер сертификата)</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="certOutOfDate" code="-12">
+    <d l="ru">Срок действия сертификата пользователя уже прошел или ещё не наступил</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="certOtherLP" code="-13">
+    <d l="ru">Принадлежность пользователя к подписчикам услуг – юридическим лицам не установлена</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="certOtherNP" code="-14">
+    <d l="ru">Принадлежность пользователя к подписчикам услуг ­ физическим лицам не установлена</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="certIsNotActive" code="-15">
+    <d l="ru">Сертификат временно заблокирован</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="certForTestOnly" code="-20">
+    <d l="ru">Сертификат предназначен для использования только тестовых сервисов</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="lpUserNotActive" code="-25">
+    <d l="ru">Организация заблокирована или отсутствует доступ</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="npUserNotActive" code="-30">
+    <d l="ru">Пользователь заблокирован или отсутствует доступ</d>
+    <d l="en"></d>
+  </id>
+
+
+  <id name="certNotPresent" code="-100">
+    <d l="ru">Сертификат пользователя не используется для установки соединения</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="certCheckingError" code="-101">
+    <d l="ru">Неопознанная ошибка проверки сертификата пользователя</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="http-error" code="-201">
+    <d l="ru">Сбой при обращении к внешнему ресурсу</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="internal-http-error" code="-202">
+    <d l="ru">Сбой при обращении к внутреннему ресурсу</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="xml-validation-error" code="-2">
+    <d l="ru">Ошибка проверки XML-запроса по схеме</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="xml-loading" code="-3">
+    <d l="ru">Ошибка при анализе структуры XML-запроса</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="xml-validation-warning" code="10">
+    <d l="ru">XML-запрос соответствует схеме не полностью</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="identification-failed" code="2">
+    <d l="ru">Не достаточно сведений для идентификации субъекта</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="not-all-previous-requests-presented" code="4">
+    <d l="ru">Количество предыдущих запросов по указанному субъекту превышает установленный для отправки лимит</d>
+    <d l="en"></d>
+  </id>  
+  
+  <id name="lp-not-found" code="5">
+    <d l="ru">Юридическое лицо с указанными реквизитами не найдено</d>
+    <d l="en"></d>
+  </id>
+  
+  <id name="id-no-request-data" code="-102">
+    <d l="ru">Запрос не содежит данных</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="access-denied" code="-200">
+    <d l="ru">Доступ запрещен</d>
+    <d l="en"></d>
+  </id>
+  
+
+  <id name="subject-not-found" code="1">
+    <d l="ru">Субъект кредитной истории не найден</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="service-not-applicable" code="-103">
+    <d l="ru">Сервис не применим к субъекту запроса</d>
+    <d l="en"></d>
+  </id>  
+
+  <id name="external-source-error" code="-300">
+    <d l="ru">Ошибка сервиса внешнего источника</d>
+    <d l="en"></d>
+  </id>
+
+  <id name="previous-requests-limited" code="3">
+    <d l="ru">В ответе представлены только последние {1} запросов по субъекту</d>
+    <d l="en">Only last {1} requests are presented in response</d>
+  </id>
+
+  <id name="not-found">
+    <d l="ru">Субъект кредитной истории по указанным реквизитам не найден</d>
+    <d l="en">Credit history subject is not found</d>
+  </id>
+
+  <id name="pd-warning-ch-less-then-12-months" code="21">
+    <d l="ru">Недостаточно информации для определения вероятности дефолта. Длина кредитной истории меньше 12 месяцев</d>
+    <d l="en">Insufficient information to determine the probability of default. Length of credit history is less than 12 months</d>
+  </id>
+
+  <id name="pd-warning-low-activity-in-last-12-months" code="22">
+    <d l="ru">Недостаточно информации для определения вероятности дефолта. Число стейтментов за последние 12 месяцев менее 6</d>
+    <d l="en">Insufficient information to determine the probability of default. Then number of statements in the last 12 months is less then 6</d>
+  </id>
+
+  <id name="non-ccch-request" code="-35">
+    <d l="ru">Запрос не содержит корректных данных для отправки в ЦККИ</d>
+    <d l="en">Request is not contain correct data for send to CCCH</d>
+  </id>
+
+  
+  
+  
+  <!--
+  
+  <id name="" code="">
+    <d l="ru"></d>
+    <d l="en"></d>
+  </id>
+  -->
+
+</data>

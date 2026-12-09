@@ -1,0 +1,616 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified" version="2.1">
+  <xs:include schemaLocation="entity-types.xsd"/>
+
+  <!--
+  <xs:element name="package">
+		<xs:annotation>
+			<xs:documentation>
+				<version>03.00</version>
+			</xs:documentation>
+		</xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Report" type="tReport" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  -->
+
+  <xs:complexType name="tReport">
+    <xs:sequence>
+      <xs:element name="TitlePart" type="tTitlePart"/>
+      <xs:element name="MainPart" type="tMainPart" minOccurs="0"/>
+      <xs:element name="InformationalPart" type="tInformationalPart" minOccurs="0"/>
+      <xs:element name="AdditionalPart" type="tAdditionalPart" minOccurs="0"/>
+      <xs:element name="ReportSummary" type="tReportSummary" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="tTitlePart">
+    <xs:choice>
+      <xs:element name="NaturalPersonSubject">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Title" type="tPersonTitle" maxOccurs="unbounded"/>
+            <xs:element name="PersonalInformation" type="tPersonalInformation" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="IdentificationDocument" type="tNaturalPersonIdentificationDocumentInfo" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="LegalPersonSubject">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Title" type="tLegalTitleExt" maxOccurs="unbounded"/>
+            <xs:element name="RestructuredTitle" type="tLegalTitleExt" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="Address" type="tAddressInfo" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="Phone" type="tPhoneInfo" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:choice>
+  </xs:complexType>
+
+  <xs:complexType name="tPersonalInformation">
+    <xs:attribute name="IndividualTaxpayerNumber" type="tITN"/>
+    <xs:attribute name="PensionNumber" type="tStr15"/>
+    <xs:attribute name="BirthPlace" type="tStr1000"/>
+    <xs:attribute name="ActualityDate" type="tDate"/>
+    <xs:attribute name="CreationDate" type="tDate"/>
+    <xs:attribute name="OwnerID" type="xs:integer"/>
+  </xs:complexType>
+
+  <xs:complexType name="tPersonTitle">
+    <xs:attribute name="LastName" type="tStr60" use="required"/>
+    <xs:attribute name="FirstName" type="tStr60" use="required"/>
+    <xs:attribute name="MiddleName" type="tStr60"/>
+    <xs:attribute name="isOldName" type="xs:boolean"/>
+    <xs:attribute name="BirthDate" type="tDate" use="required"/>
+    <xs:attribute name="ActualityDate" type="tDate"/>
+    <xs:attribute name="CreationDate" type="tDate"/>
+    <xs:attribute name="OwnerID" type="xs:integer"/>
+  </xs:complexType>
+
+  <xs:complexType name="tLegalTitleExt">
+    <xs:all>
+      <xs:element name="Name" type="tLegalName" minOccurs="0"/>
+      <xs:element name="IndividualTaxpayerNumber" type="tITN"/>
+      <xs:element name="PrimaryStateRegistrationNumber" type="tPSRN" minOccurs="0"/>
+      <xs:element name="ForeignID" minOccurs="0"/>
+    </xs:all>
+    <xs:attribute name="ActualityDate" type="tDate"/>
+    <xs:attribute name="CreationDate" type="tDate"/>
+    <xs:attribute name="OwnerID" type="xs:integer"/>
+  </xs:complexType>
+
+  <xs:complexType name="tMainPart">
+    <xs:sequence>
+      <xs:element name="Address" type="tAddressInfo" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="IndividualEntrepreneur" type="tIndividualEntrepreneurInfo" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="Incapacity" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="IncapacityCourtInfo" type="tCourtInfo" maxOccurs="unbounded"/>
+          </xs:sequence>
+          <xs:attribute name="Status" type="xs:integer"/>
+          <xs:attribute name="ActualityDate" type="tDate"/>
+          <xs:attribute name="CreationDate" type="tDate"/>
+          <xs:attribute name="OwnerID" type="xs:integer"/>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="Bankruptcy" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="EFRSBData" type="tEFRSBData" minOccurs="0" />
+            <xs:element name="BankruptcyCourtInfo" type="tCourtInfo"  maxOccurs="unbounded"/>
+          </xs:sequence>
+          <xs:attribute name="Status" type="xs:integer"/>
+          <xs:attribute name="StatusText" type="xs:string"/>
+          <xs:attribute name="ActualityDate" type="tDate"/>
+          <xs:attribute name="CreationDate" type="tDate"/>
+          <xs:attribute name="OwnerID" type="xs:integer"/>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CreditContractRecord" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="tCreditContractRecord"/>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SuretyContractRecord" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="tSuretyContractRecord"/>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="BankGuaranteeRecord" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="tBankGuaranteeRecord"/>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="DebtObligationRecord" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:complexContent>
+            <xs:extension base="tDebtObligationRecord"/>
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="Summary" type="tMainSummary"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="tInformationalPart">
+    <xs:sequence>
+      <xs:element name="CreditEvent" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="CreditContractID" type="xs:integer"/>
+          <xs:attribute name="StageID" type="xs:integer" use="required"/>
+          <xs:attribute name="StageCaption" type="xs:string"/>
+          <xs:attribute name="EventDate" type="tDate" use="required"/>
+          <xs:attribute name="Number" type="xs:string"/>
+          <xs:attribute name="CreditType" type="xs:integer"/>
+          <xs:attribute name="CreditTypeCaption" type="xs:string"/>
+          <xs:attribute name="TypeID" type="xs:integer"/>
+          <xs:attribute name="TypeCaption" type="tStr255"/>
+          <xs:attribute name="RequestMethodID" type="xs:integer"/>
+          <xs:attribute name="RequestMethodCaption" type="tStr255"/>
+          <xs:attribute name="ApprovalDate" type="tDate"/>
+          <xs:attribute name="ApprovalExpirationDate" type="tDate"/>
+          <xs:attribute name="ActualityDate" type="tDate"/>
+          <xs:attribute name="OwnerID" type="xs:integer"/>
+          <xs:attribute name="SourceTypeID" type="xs:integer"/>
+          <xs:attribute name="SourceTypeCaption" type="tStr255"/>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SuretyEvent" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="SuretyContractID" type="xs:integer"/>
+          <xs:attribute name="StageID" type="xs:integer" use="required"/>
+          <xs:attribute name="StageCaption" type="xs:string"/>
+          <xs:attribute name="EventDate" type="tDate" use="required"/>
+          <xs:attribute name="SuretyNumber" type="tStr50"/>
+          <xs:attribute name="TypeID" type="xs:integer"/>
+          <xs:attribute name="TypeCaption" type="tStr255"/>
+          <xs:attribute name="ActualityDate" type="tDate"/>
+          <xs:attribute name="OwnerID" type="xs:integer"/>
+          <xs:attribute name="SourceTypeID" type="xs:integer"/>
+          <xs:attribute name="SourceTypeCaption" type="tStr255"/>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="RefusalEvent" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="RefusalCause" type="tLongReference" maxOccurs="unbounded"/>
+          </xs:sequence>
+          <xs:attribute name="CreditContractID" type="xs:integer"/>
+          <xs:attribute name="StageID" type="xs:integer" use="required"/>
+          <xs:attribute name="StageCaption" type="xs:string"/>
+          <xs:attribute name="EventDate" type="tDate" use="required"/>
+          <xs:attribute name="RefusalAmount" type="xs:decimal" use="required"/>
+          <xs:attribute name="CurrencyID" type="xs:integer"/>
+          <xs:attribute name="CurrencyCaption" type="tStr5" use="required"/>
+          <xs:attribute name="ActualityDate" type="tDate"/>
+          <xs:attribute name="OwnerID" type="xs:integer"/>
+          <xs:attribute name="SourceTypeID" type="xs:integer"/>
+          <xs:attribute name="SourceTypeCaption" type="tStr255"/>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="DefaultEvent" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="CreditContractID" type="xs:integer"/>
+          <xs:attribute name="SuretyContractID" type="xs:integer"/>
+          <xs:attribute name="StageID" type="xs:integer" use="required"/>
+          <xs:attribute name="StageCaption" type="xs:string"/>
+          <xs:attribute name="EventDate" type="tDate"/>
+          <xs:attribute name="PastDueDays" type="xs:integer"/>
+          <xs:attribute name="ActualityDate" type="tDate"/>
+          <xs:attribute name="OwnerID" type="xs:integer"/>
+          <xs:attribute name="SourceTypeID" type="xs:integer"/>
+          <xs:attribute name="SourceTypeCaption" type="tStr255"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="tAdditionalPart">
+    <xs:sequence>
+      <xs:element name="Sources" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="LegalEntity" type="tLegalEntity" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="FinancialManagerEntity" type="tFinancialManagerEntity" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="Requestors" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="LegalEntity" type="tLegalEntity" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="Request" type="tAdditionalPartRequest" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="tReportSummary">
+    <xs:sequence>
+      <xs:element name="SourceTypes" type="tSourceTypes" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="tCreditContractRecord">
+    <xs:sequence>
+      <xs:element name="ContractSummary" type="tContractSummary" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="ContractData" type="tCreditContractData" maxOccurs="unbounded"/>
+      <!--
+      <xs:element name="ExpediencyHistory" type="tExpediencyHistory" minOccurs="0"/>
+      -->
+      <xs:element name="PledgeContract" type="tPledge" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="DisputeCourtInfo" type="tCourtInfoExt" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="StatementHistory" type="tStatementHistory" minOccurs="0"/>
+      <xs:element name="PaymentHistory" type="tPaymentHistory" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="tContractSummary">
+    <xs:attributeGroup ref="agDebtSummary"/>
+    <xs:attribute name="ProlongationCount" type="xs:integer"/>
+    <xs:attribute name="CurrentCreditLimitUnused" type="xs:decimal"/>
+    <xs:attribute name="CurrentDebt" type="xs:decimal"/>
+    <xs:attribute name="CurrentOverdueDebt" type="xs:decimal"/>
+    <xs:attribute name="DayCountOfCurrentOverdueDebt" type="xs:integer"/>
+    <xs:attribute name="MaxOverdueDebt" type="xs:decimal"/>
+  </xs:complexType>
+  <xs:complexType name="tCreditContractData">
+    <xs:attribute name="CreditContractID" type="xs:integer"/>
+    <xs:attribute name="RelationID" type="xs:integer"/>
+    <xs:attribute name="RelationCaption" type="tStr255"/>
+    <xs:attribute name="ContractTotal" type="xs:decimal" use="required"/>
+    <xs:attribute name="ContractTotalAmount" type="xs:decimal"/>
+    <xs:attribute name="OpenDate" type="tDate" use="required"/>
+    <xs:attribute name="EstimatedCloseDate" type="tDate"/>
+    <xs:attribute name="CurrencyID" type="xs:integer" use="required"/>
+    <xs:attribute name="CurrencyCaption" type="tStr5" use="required"/>
+    <xs:attribute name="TypeID" type="xs:integer"/>
+    <xs:attribute name="TypeCaption" type="tStr255"/>
+    <xs:attribute name="PaymentFrequencyType" type="xs:integer"/>
+    <xs:attribute name="StateID" type="xs:integer"/>
+    <xs:attribute name="StateCaption" type="tStr50"/>
+    <!--<xs:attribute name="DayCountOfCurrentOverdueDebt" type="xs:integer"/>закомментировано, чтобы не мучаться с рассчетом-->
+    <!--<xs:attribute name="DayCountOfMaxOverdueDebt" type="xs:integer"/>закомментировано, чтобы не мучаться с рассчетом-->
+    <xs:attribute name="RealCloseDate" type="tDate"/>
+    <xs:attribute name="PercentDuration" type="tStr50"/>
+    <xs:attribute name="MoneyBack" type="tStr1000"/>
+    <xs:attribute name="Changes" type="tStr300"/>
+    <xs:attribute name="ChangesDate" type="tDate"/>
+    <xs:attribute name="ChangesId" type="xs:integer"/>
+    <xs:attribute name="LastUpdatedDate" type="tDate"/>
+    <xs:attribute name="ActualityDate" type="tDate"/>
+    <xs:attribute name="CreationDate" type="tDate"/>
+    <xs:attribute name="OwnerID" type="xs:integer"/>
+  </xs:complexType>
+  <xs:complexType name="tPledge">
+    <xs:choice>
+      <xs:element name="PledgeInfo" type="tNEStr1000"/>
+      <xs:element name="PledgeData">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="PledgeSubject">
+              <xs:complexType>
+                <xs:simpleContent>
+                  <xs:extension base="tStr300">
+                    <xs:attribute name="id" type="xs:integer" use="required"/>
+                  </xs:extension>
+                </xs:simpleContent>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="PledgeExpirationDate" type="tDate"/>
+            <xs:element name="PledgeEstimateAmount" type="tAmount"/>
+            <xs:element name="PledgeEstimateDate" type="tDate"/>
+            <xs:element name="PledgeComment" type="tNEStr1000" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:choice>
+    <xs:attribute name="ActualityDate" type="tDate"/>
+  </xs:complexType>
+  <xs:complexType name="tExpediencyHistory">
+    <xs:sequence>
+      <xs:element name="State" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="date" type="tDate" use="required"/>
+          <xs:attribute name="money" type="xs:decimal" use="required"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="tStatementHistory">
+    <xs:sequence>
+      <xs:element name="Statement" minOccurs="1" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="Date" type="tDate" use="required"/>
+          <xs:attribute name="Type" type="xs:integer"/>
+          <xs:attribute name="UtilizationSum" type="xs:decimal"/>
+          <xs:attribute name="Balance" type="xs:decimal"/>
+          <xs:attribute name="OutstandingPrincipleAmount" type="xs:decimal"/>
+          <xs:attribute name="NextPayment" type="xs:decimal"/>
+          <xs:attribute name="Amount" type="xs:decimal"/>
+          <xs:attribute name="OverdueAmount" type="xs:decimal" use="required"/>
+          <xs:attribute name="OverdueAmountDurationType" type="xs:integer" use="required"/>
+          <xs:attribute name="OverdueAmountDurationID" type="tStr1" use="required"/>
+          <xs:attribute name="Usage" type="xs:integer"/>
+          <xs:attribute name="CurrentLimit" type="xs:decimal"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="tPaymentHistory">
+    <xs:sequence>
+      <xs:element name="Payment" type="tPayment" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="tDebtObligationStatementHistory">
+    <xs:sequence>
+      <xs:element name="Statement" minOccurs="1" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="Date" type="tDate" use="required"/>
+          <xs:attribute name="Type" type="xs:integer"/>
+          <xs:attribute name="Amount" type="xs:decimal" use="required"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="tDebtObligationPaymentHistory">
+    <xs:sequence>
+      <xs:element name="Payment" type="tDebtObligationPayment" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="tSum">
+    <xs:attribute name="Currency" type="tStr5" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="tPayment">
+    <xs:attribute name="Type" type="xs:integer" use="required"/>
+    <xs:attribute name="PaySum" type="xs:decimal" use="required"/>
+    <xs:attribute name="PayDate" type="tDate" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="tDebtObligationPayment">
+    <xs:attribute name="Type" type="xs:integer" use="required"/>
+    <xs:attribute name="PaySum" type="xs:decimal" use="required"/>
+    <xs:attribute name="PayDate" type="tDate" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="tMainSummary">
+    <xs:sequence>
+      <xs:element name="CurrencyState" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="Currency" type="tStr5"/>
+          <xs:attribute name="CurrentTotalLiabilities" type="xs:decimal"/>
+          <xs:attribute name="CurrentTotalDebt" type="xs:decimal"/>
+          <xs:attribute name="MonthlyPayment" type="xs:decimal"/>
+          <xs:attribute name="TotalCurrentOverdueDebts" type="xs:decimal"/>
+          <xs:attribute name="MaxAmountOverdueDebts" type="xs:decimal"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="DayCountOfMaxCurrentOverdueDebt" type="xs:integer"/>
+    <xs:attributeGroup ref="agDebtSummary"/>
+    <xs:attribute name="ProlongationCount" type="xs:integer"/>
+  </xs:complexType>
+  <xs:complexType name="tSourceTypes">
+    <xs:sequence>
+      <xs:element name="Source" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="OwnerID" type="xs:integer"/>
+          <xs:attribute name="Ownership" type="xs:boolean"/>
+          <xs:attribute name="SourceTypeID" type="xs:integer"/>
+          <xs:attribute name="SourceTypeCaption" type="tStr255"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:attributeGroup name="agDebtSummary">
+    <xs:attribute name="DebtCountFrom1To29" type="xs:integer"/>
+    <xs:attribute name="DebtCountFrom30To59" type="xs:integer"/>
+    <xs:attribute name="DebtCountFrom60To89" type="xs:integer"/>
+    <xs:attribute name="DebtCountFrom90To119" type="xs:integer"/>
+    <xs:attribute name="DebtCountMore120" type="xs:integer"/>
+  </xs:attributeGroup>
+  <xs:complexType name="tAdditionalPartRequest">
+    <xs:attribute name="RequestDateTime" type="tDateTime" use="required"/>
+    <xs:attribute name="OwnerID" type="xs:integer" use="required"/>
+    <xs:attribute name="UseCreditHistory" type="xs:boolean"/>
+  </xs:complexType>
+  <xs:complexType name="tLegalEntityTitle">
+    <xs:all>
+      <xs:element name="Name" type="tLegalName" minOccurs="0"/>
+      <xs:element name="IndividualTaxpayerNumber" type="tITN"/>
+      <xs:element name="PrimaryStateRegistrationNumber" type="tPSRN" minOccurs="0"/>
+      <xs:element name="LegalEntityCode" type="tNCEO" minOccurs="0"/>
+    </xs:all>
+  </xs:complexType>
+  <xs:complexType name="tLegalEntity">
+    <xs:sequence>
+      <xs:element name="Title" type="tLegalEntityTitle"/>
+      <xs:element name="RestructuredTitle" type="tLegalEntityTitle" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="ID" type="xs:integer"/>
+  </xs:complexType>
+  <xs:complexType name="tFinancialManagerEntity">
+    <xs:sequence>
+      <xs:element name="FinancialManager" type="tFinancialManager"/>
+      <xs:element name="FinancialManagerOrganization" type="tFinancialManagerOrganization"/>
+    </xs:sequence>
+    <xs:attribute name="ID" type="xs:integer"/>
+  </xs:complexType>
+  <xs:complexType name="tFinancialManager">
+    <xs:attribute name="LastName" type="tStr60" use="required"/>
+    <xs:attribute name="FirstName" type="tStr60" use="required"/>
+    <xs:attribute name="MiddleName" type="tStr60"/>
+    <xs:attribute name="StartDate" type="tDate" use="required"/>
+    <xs:attribute name="ExpirationDate" type="tDate" use="required"/>
+    <xs:attribute name="DateOfRequest" type="tDate"/>
+    <xs:attribute name="DateOfInformationTransfer" type="tDate"/>
+  </xs:complexType>
+  <xs:complexType name="tFinancialManagerOrganization">
+    <xs:sequence>
+      <xs:element name="Title" type="tLegalEntityTitle"/>
+      <xs:element name="Address" type="tAddressInfo" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="tAddressInfo">
+    <xs:sequence>
+      <xs:element name="Caption" type="tCaption" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="AddressString" type="tStr500" minOccurs="0"/>
+      <xs:element name="Region" type="tCaption" minOccurs="0"/>
+      <xs:element name="District" type="tAddressIdentity" minOccurs="0"/>
+      <xs:element name="City" type="tAddressIdentity" minOccurs="0"/>
+      <xs:element name="Village" type="tAddressIdentity" minOccurs="0"/>
+      <xs:element name="StreetAddress" type="tStreetAddress" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="ActualityDate" type="tDate"/>
+    <xs:attribute name="CreationDate" type="tDate"/>
+    <xs:attribute name="OwnerID" type="xs:integer"/>
+  </xs:complexType>
+  <xs:complexType name="tNaturalPersonIdentificationDocumentInfo">
+    <xs:complexContent>
+      <xs:extension base="tNaturalPersonIdentificationDocument">
+        <xs:attribute name="ActualityDate" type="tDate"/>
+        <xs:attribute name="CreationDate" type="tDate"/>
+        <xs:attribute name="OwnerID" type="xs:integer"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="tIndividualEntrepreneurInfo">
+    <xs:complexContent>
+      <xs:extension base="tIndividualEntrepreneur">
+        <xs:attribute name="ActualityDate" type="tDate"/>
+        <xs:attribute name="CreationDate" type="tDate"/>
+        <xs:attribute name="OwnerID" type="xs:integer"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="tPhoneInfo">
+    <xs:complexContent>
+      <xs:extension base="tPhone">
+        <xs:attribute name="ActualityDate" type="tDate"/>
+        <xs:attribute name="CreationDate" type="tDate"/>
+        <xs:attribute name="OwnerID" type="xs:integer"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="tCourtInfo">
+    <xs:choice>
+      <xs:element name="CourtInfo" type="xs:string"/>
+      <xs:element name="CourtData">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="CourtDate" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:complexContent>
+                  <xs:extension base="tCourtDate"/>
+                </xs:complexContent>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+          <xs:attribute name="Name" type="xs:string"/>
+          <xs:attribute name="Locality" type="xs:string"/>
+          <xs:attribute name="CaseId" type="xs:string"/>
+          <xs:attribute name="Decision" type="xs:string"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:choice>
+  </xs:complexType>
+  <xs:complexType name="tCourtInfoExt">
+    <xs:choice>
+      <xs:element name="CourtInfo" type="xs:string"/>
+      <xs:element name="CourtData">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="CourtDate" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:complexContent>
+                  <xs:extension base="tCourtDate"/>
+                </xs:complexContent>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+          <xs:attribute name="Name" type="xs:string"/>
+          <xs:attribute name="Locality" type="xs:string"/>
+          <xs:attribute name="CaseId" type="xs:string"/>
+          <xs:attribute name="Decision" type="xs:string"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:choice>
+    <xs:attribute name="ActualityDate" type="tDate"/>
+  </xs:complexType>
+  <xs:complexType name="tCourtDate">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="ID" type="xs:integer" use="required"/>
+        <xs:attribute name="Date" type="tDate" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="tEFRSBData">
+    <xs:attribute name="ID" type="xs:integer"/>
+    <xs:attribute name="Date" type="tDate" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="tSuretyContractRecord">
+    <xs:sequence>
+      <xs:element name="ContractData" type="tSuretyContractData" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="tSuretyContractData">
+    <xs:attribute name="SuretyContractID" type="xs:integer"/>
+    <xs:attribute name="Date" type="tDate" use="required"/>
+    <xs:attribute name="TypeID" type="xs:integer" use="required"/>
+    <xs:attribute name="TypeCaption" type="tStr255"/>
+    <xs:attribute name="Amount" type="xs:decimal" use="required"/>
+    <xs:attribute name="CurrencyID" type="xs:integer"/>
+    <xs:attribute name="CurrencyCaption" type="tStr5" use="required"/>
+    <xs:attribute name="ExpirationDate" type="tDate" use="required"/>
+    <xs:attribute name="ActualityDate" type="tDate"/>
+    <xs:attribute name="CreationDate" type="tDate"/>
+    <xs:attribute name="OwnerID" type="xs:integer"/>
+  </xs:complexType>
+  <xs:complexType name="tBankGuaranteeRecord">
+    <xs:sequence>
+      <xs:element name="ContractData" type="tBankGuaranteeData" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="tBankGuaranteeData">
+    <xs:attribute name="Date" type="tDate" use="required"/>
+    <xs:attribute name="TypeID" type="xs:integer" use="required"/>
+    <xs:attribute name="TypeCaption" type="tStr255"/>
+    <xs:attribute name="Amount" type="xs:decimal" use="required"/>
+    <xs:attribute name="CurrencyID" type="xs:integer"/>
+    <xs:attribute name="CurrencyCaption" type="tStr5" use="required"/>
+    <xs:attribute name="Description" type="tStr1000"/>
+    <xs:attribute name="Termination" type="tStr1000"/>
+    <xs:attribute name="TerminationDate" type="tDate"/>
+    <xs:attribute name="ExpirationDate" type="tDate" use="required"/>
+    <xs:attribute name="ActualityDate" type="tDate"/>
+    <xs:attribute name="CreationDate" type="tDate"/>
+    <xs:attribute name="OwnerID" type="xs:integer"/>
+  </xs:complexType>
+  <xs:complexType name="tDebtObligationRecord">
+    <xs:sequence>
+      <xs:element name="ContractData" type="tDebtObligationData" maxOccurs="unbounded"/>
+      <xs:element name="DebtObligationCourtInfo" type="tCourtInfoExt" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="StatementHistory" type="tDebtObligationStatementHistory" minOccurs="0"/>
+      <xs:element name="PaymentHistory" type="tDebtObligationPaymentHistory" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="tDebtObligationData">
+    <xs:attribute name="Date" type="tDate"/>
+    <xs:attribute name="TypeID" type="xs:integer" use="required"/>
+    <xs:attribute name="TypeCaption" type="tStr255"/>
+    <xs:attribute name="Amount" type="xs:decimal" use="required"/>
+    <xs:attribute name="CurrencyID" type="xs:integer"/>
+    <xs:attribute name="CurrencyCaption" type="tStr5" use="required"/>
+    <xs:attribute name="OvrdDrtn" type="tStr5"/>
+    <xs:attribute name="OvrdDrtnType" type="xs:integer"/>
+    <xs:attribute name="Description" type="tStr1000" use="optional"/>
+    <xs:attribute name="ActualityDate" type="tDate"/>
+    <xs:attribute name="CreationDate" type="tDate"/>
+    <xs:attribute name="OwnerID" type="xs:integer"/>
+  </xs:complexType>
+</xs:schema>

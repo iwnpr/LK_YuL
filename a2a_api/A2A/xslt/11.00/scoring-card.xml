@@ -1,0 +1,514 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<models>
+  <model id="1" name="1 (50k)" segment="0">
+    <default-values>
+      <parameter name="SUM_OUTSTAND_PRINCIPAL" value="10000" />
+    </default-values>
+    <constants>
+      <const name="Const.B0" value="1.317432" />
+      <const name="AGE" value="-0.08501993" />
+      <const name="SUM_CRED" value="-0.02488998" />
+      <const name="MAX_OVERDUE_12" value="-0.07378604" />
+      <const name="SUM_OUTSTAND_PRINCIPAL_DEV_SUM_LIMIT" value="-0.0557808" />
+      <const name="CH_LENGTH" value="-0.07220093" />
+      <const name="IDSALECHANNEL" value="-0.0705024" />
+    </constants>
+    <references name="1 (50 к)">
+      <parameter name="SUM_OUTSTAND_PRINCIPAL_DEV_SUM_LIMIT">
+        <reference from="-2" to="-1" value="10" />
+        <reference from="-1" to="0" value="9" />
+        <reference from="0" to="0.05" value="17" />
+        <reference from="0.05" to="0.2" value="16" />
+        <reference from="0.2" to="0.35" value="17" />
+        <reference from="0.35" to="0.5" value="13" />
+        <reference from="0.5" to="0.6" value="13" />
+        <reference from="0.6" to="0.8" value="12" />
+        <reference from="0.8" to="0.95" value="7" />
+        <reference from="0.95" to="1000000" value="1" />
+      </parameter>
+      <parameter name="MAX_OVERDUE_12">
+        <reference from="-2" to="-1" value="18" />
+        <reference from="-1" to="0" value="26" />
+        <reference from="0" to="1" value="15" />
+        <reference from="1" to="1000000" value="1" />
+      </parameter>
+      <parameter name="IDSALECHANNEL">
+        <reference from="-2" to="-1" value="12" />
+        <reference from="0" to="2" value="5" />
+        <reference from="2" to="3" value="2" />
+        <reference from="3" to="4" value="21" />
+        <reference from="4" to="5" value="1" />
+        <reference from="5" to="6" value="11" />
+        <reference from="6" to="7" value="21" />
+        <reference from="7" to="8" value="13" />
+        <reference from="8" to="9" value="5" />
+        <reference from="9" to="10" value="7" />
+        <reference from="10" to="102" value="12" />
+      </parameter>
+      <parameter name="CH_LENGTH">
+        <reference from="-2" to="-1" value="5" />
+        <reference from="0" to="12" value="2" />
+        <reference from="12" to="18" value="1" />
+        <reference from="18" to="24" value="5" />
+        <reference from="24" to="30" value="9" />
+        <reference from="30" to="36" value="11" />
+        <reference from="36" to="42" value="14" />
+        <reference from="42" to="48" value="8" />
+        <reference from="48" to="54" value="11" />
+        <reference from="54" to="60" value="11" />
+        <reference from="60" to="1000000" value="10" />
+      </parameter>
+      <parameter name="AGE">
+        <reference from="-2" to="-1" value="6" />
+        <reference from="-1" to="23" value="1" />
+        <reference from="23" to="25" value="2" />
+        <reference from="25" to="30" value="4" />
+        <reference from="30" to="35" value="8" />
+        <reference from="35" to="40" value="8" />
+        <reference from="40" to="45" value="9" />
+        <reference from="45" to="50" value="9" />
+        <reference from="50" to="55" value="11" />
+        <reference from="55" to="60" value="12" />
+        <reference from="60" to="100" value="13" />
+      </parameter>
+      <parameter name="SUM_CRED">
+        <reference from="-2" to="-1" value="5" />
+        <reference from="-1" to="8000" value="17" />
+        <reference from="8000" to="13000" value="10" />
+        <reference from="13000" to="18000" value="14" />
+        <reference from="18000" to="24000" value="8" />
+        <reference from="24000" to="30000" value="2" />
+        <reference from="30000" to="32000" value="10" />
+        <reference from="32000" to="50000" value="2" />
+        <reference from="50000" to="62000" value="6" />
+        <reference from="62000" to="100000" value="1" />
+        <reference from="100000" to="1000000000" value="1" />
+      </parameter>
+    </references>
+  </model>
+  <model id="2" name="2 (150k)" segment="50000">
+    <default-values>
+      <parameter name="SUM_OUTSTAND_PRINCIPAL" value="75000" />
+    </default-values>
+    <constants>
+      <const name="Const.B0" value="2.72446" />
+      <const name="AGE" value="-0.0823321" />
+      <const name="SUM_LIMIT" value="-0.09172343" />
+      <const name="IDREG" value="-0.1023374" />
+      <const name="SUM_STM" value="-0.004372714" />
+      <const name="OVERDUE" value="-0.03318521" />
+      <const name="MAX_OVERDUE_12" value="-0.07865873" />
+      <const name="SUM_OUTSTAND_PRINCIPAL_DEV_SUM_LIMIT" value="-0.08010109" />
+      <const name="CH_LENGTH" value="-0.08633892" />
+      <const name="IDSALECHANNEL" value="-0.07615049" />
+    </constants>
+    <references name="2 (150 к)">
+      <parameter name="SUM_OUTSTAND_PRINCIPAL_DEV_SUM_LIMIT">
+        <reference from="-2" to="-1" value="8" />
+        <reference from="-1" to="0.25" value="19" />
+        <reference from="0.25" to="0.3" value="18" />
+        <reference from="0.3" to="0.5" value="14" />
+        <reference from="0.5" to="0.65" value="11" />
+        <reference from="0.65" to="0.75" value="10" />
+        <reference from="0.75" to="0.8" value="9" />
+        <reference from="0.8" to="0.9" value="5" />
+        <reference from="0.9" to="0.95" value="5" />
+        <reference from="0.95" to="0.99" value="3" />
+        <reference from="0.99" to="10" value="1" />
+      </parameter>
+      <parameter name="IDREG">
+        <reference from="-2" to="-1" value="9" />
+        <reference from="0" to="1" value="9" />
+        <reference from="1" to="2" value="10" />
+        <reference from="2" to="3" value="5" />
+        <reference from="3" to="7" value="2" />
+        <reference from="7" to="11" value="1" />
+        <reference from="11" to="16" value="9" />
+        <reference from="16" to="18" value="10" />
+        <reference from="18" to="21" value="8" />
+        <reference from="21" to="22" value="7" />
+        <reference from="22" to="23" value="7" />
+        <reference from="23" to="24" value="7" />
+        <reference from="24" to="26" value="6" />
+        <reference from="26" to="29" value="12" />
+        <reference from="29" to="30" value="6" />
+        <reference from="30" to="31" value="6" />
+        <reference from="31" to="32" value="8" />
+        <reference from="32" to="33" value="11" />
+        <reference from="33" to="34" value="7" />
+        <reference from="34" to="36" value="9" />
+        <reference from="36" to="37" value="4" />
+        <reference from="37" to="38" value="5" />
+        <reference from="38" to="39" value="2" />
+        <reference from="39" to="42" value="4" />
+        <reference from="42" to="43" value="12" />
+        <reference from="43" to="45" value="9" />
+        <reference from="45" to="46" value="9" />
+        <reference from="46" to="47" value="10" />
+        <reference from="47" to="48" value="6" />
+        <reference from="48" to="50" value="11" />
+        <reference from="50" to="52" value="9" />
+        <reference from="52" to="54" value="8" />
+        <reference from="54" to="55" value="9" />
+        <reference from="55" to="56" value="12" />
+        <reference from="56" to="57" value="9" />
+        <reference from="57" to="58" value="10" />
+        <reference from="58" to="59" value="12" />
+        <reference from="59" to="61" value="5" />
+        <reference from="61" to="62" value="11" />
+        <reference from="62" to="63" value="12" />
+        <reference from="63" to="64" value="12" />
+        <reference from="64" to="66" value="9" />
+        <reference from="66" to="68" value="8" />
+        <reference from="68" to="69" value="6" />
+        <reference from="69" to="70" value="4" />
+        <reference from="70" to="71" value="10" />
+        <reference from="71" to="72" value="13" />
+        <reference from="72" to="73" value="12" />
+        <reference from="73" to="74" value="7" />
+        <reference from="74" to="76" value="6" />
+        <reference from="76" to="77" value="14" />
+        <reference from="77" to="78" value="15" />
+        <reference from="78" to="86" value="11" />
+        <reference from="86" to="102" value="10" />
+      </parameter>
+      <parameter name="SUM_LIMIT">
+        <reference from="-2" to="-1" value="5" />
+        <reference from="-1" to="65000" value="8" />
+        <reference from="65000" to="85000" value="8" />
+        <reference from="85000" to="100000" value="7" />
+        <reference from="100000" to="110000" value="6" />
+        <reference from="110000" to="130000" value="6" />
+        <reference from="130000" to="145000" value="5" />
+        <reference from="145000" to="165000" value="4" />
+        <reference from="165000" to="190000" value="3" />
+        <reference from="190000" to="230000" value="2" />
+        <reference from="230000" to="1000000000" value="1" />
+      </parameter>
+      <parameter name="CH_LENGTH">
+        <reference from="-2" to="-1" value="4" />
+        <reference from="-1" to="14" value="2" />
+        <reference from="14" to="18" value="1" />
+        <reference from="18" to="24" value="3" />
+        <reference from="24" to="30" value="6" />
+        <reference from="30" to="36" value="6" />
+        <reference from="36" to="48" value="5" />
+        <reference from="48" to="54" value="7" />
+        <reference from="54" to="60" value="7" />
+        <reference from="60" to="1000000" value="7" />
+      </parameter>
+      <parameter name="IDSALECHANNEL">
+        <reference from="-2" to="-1" value="12" />
+        <reference from="0" to="1" value="2" />
+        <reference from="1" to="2" value="7" />
+        <reference from="2" to="3" value="1" />
+        <reference from="3" to="4" value="16" />
+        <reference from="4" to="5" value="5" />
+        <reference from="5" to="6" value="10" />
+        <reference from="6" to="7" value="15" />
+        <reference from="7" to="8" value="7" />
+        <reference from="8" to="9" value="8" />
+        <reference from="9" to="10" value="12" />
+        <reference from="10" to="102" value="12" />
+      </parameter>
+      <parameter name="OVERDUE">
+        <reference from="-2" to="-1" value="6" />
+        <reference from="-1" to="0" value="8" />
+        <reference from="0" to="1" value="1" />
+      </parameter>
+      <parameter name="AGE">
+        <reference from="-2" to="-1" value="7" />
+        <reference from="-1" to="25" value="1" />
+        <reference from="25" to="30" value="2" />
+        <reference from="30" to="35" value="5" />
+        <reference from="35" to="40" value="7" />
+        <reference from="40" to="45" value="8" />
+        <reference from="45" to="50" value="8" />
+        <reference from="50" to="55" value="10" />
+        <reference from="55" to="60" value="11" />
+        <reference from="60" to="100" value="13" />
+      </parameter>
+      <parameter name="SUM_STM">
+        <reference from="-2" to="-1" value="7" />
+        <reference from="-1" to="2500" value="14" />
+        <reference from="2500" to="3500" value="11" />
+        <reference from="3500" to="4000" value="11" />
+        <reference from="4000" to="5000" value="8" />
+        <reference from="5000" to="5500" value="9" />
+        <reference from="5500" to="6500" value="7" />
+        <reference from="6500" to="7500" value="6" />
+        <reference from="7500" to="9000" value="5" />
+        <reference from="9000" to="11000" value="4" />
+        <reference from="11000" to="1000000000" value="1" />
+      </parameter>
+      <parameter name="MAX_OVERDUE_12">
+        <reference from="-2" to="-1" value="11" />
+        <reference from="-1" to="0" value="19" />
+        <reference from="0" to="1" value="8" />
+        <reference from="1" to="1000000" value="1" />
+      </parameter>
+    </references>
+  </model>
+  <model id="3" name="3 (300k)" segment="150000">
+    <default-values>
+      <parameter name="SUM_OUTSTAND_PRINCIPAL" value="200000" />
+    </default-values>
+    <constants>
+      <const name="Const.B0" value="1.550282" />
+      <const name="AGE" value="-0.07890315" />
+      <const name="SUM_LIMIT" value="-0.08722011" />
+      <const name="IDREG" value="-0.09566228" />
+      <const name="SUM_STM" value="0.04147571" />
+      <const name="OVERDUE" value="-0.03976849" />
+      <const name="MAX_OVERDUE_12" value="-0.08665712" />
+      <const name="SUM_OUTSTAND_PRINCIPAL_DEV_SUM_LIMIT" value="-0.08857892" />
+    </constants>
+    <references name="3 (300 к)">
+      <parameter name="SUM_OUTSTAND_PRINCIPAL_DEV_SUM_LIMIT">
+        <reference from="-2" to="-1" value="7" />
+        <reference from="-1" to="0.23" value="16" />
+        <reference from="0.23" to="0.45" value="17" />
+        <reference from="0.45" to="0.58" value="12" />
+        <reference from="0.58" to="0.67" value="10" />
+        <reference from="0.67" to="0.74" value="8" />
+        <reference from="0.74" to="0.8" value="6" />
+        <reference from="0.8" to="0.86" value="3" />
+        <reference from="0.86" to="0.91" value="2" />
+        <reference from="0.91" to="0.96" value="1" />
+        <reference from="0.96" to="10" value="1" />
+      </parameter>
+      <parameter name="MAX_OVERDUE_12">
+        <reference from="-2" to="-1" value="11" />
+        <reference from="-1" to="0" value="16" />
+        <reference from="0" to="1" value="8" />
+        <reference from="1" to="1000000" value="1" />
+      </parameter>
+      <parameter name="OVERDUE">
+        <reference from="-2" to="-1" value="8" />
+        <reference from="-1" to="0" value="8" />
+        <reference from="0" to="1" value="1" />
+      </parameter>
+      <parameter name="AGE">
+        <reference from="-2" to="-1" value="8" />
+        <reference from="0" to="25" value="1" />
+        <reference from="25" to="30" value="3" />
+        <reference from="30" to="35" value="7" />
+        <reference from="35" to="40" value="8" />
+        <reference from="40" to="45" value="8" />
+        <reference from="45" to="50" value="10" />
+        <reference from="50" to="55" value="12" />
+        <reference from="55" to="100" value="12" />
+      </parameter>
+      <parameter name="SUM_LIMIT">
+        <reference from="-2" to="-1" value="6" />
+        <reference from="-1" to="165000" value="12" />
+        <reference from="165000" to="200000" value="9" />
+        <reference from="200000" to="220000" value="8" />
+        <reference from="220000" to="245000" value="7" />
+        <reference from="245000" to="270000" value="8" />
+        <reference from="270000" to="300000" value="5" />
+        <reference from="300000" to="330000" value="5" />
+        <reference from="330000" to="370000" value="3" />
+        <reference from="370000" to="450000" value="1" />
+        <reference from="450000" to="1000000000" value="1" />
+      </parameter>
+      <parameter name="SUM_STM">
+        <reference from="-2" to="-1" value="5" />
+        <reference from="-1" to="2500" value="10" />
+        <reference from="2500" to="5500" value="8" />
+        <reference from="5500" to="7500" value="8" />
+        <reference from="7500" to="9000" value="7" />
+        <reference from="9000" to="10500" value="5" />
+        <reference from="10500" to="12000" value="4" />
+        <reference from="12000" to="14000" value="3" />
+        <reference from="14000" to="17000" value="2" />
+        <reference from="17000" to="22000" value="1" />
+        <reference from="22000" to="1000000000" value="2" />
+      </parameter>
+      <parameter name="IDREG">
+        <reference from="-2" to="-1" value="9" />
+        <reference from="0" to="1" value="5" />
+        <reference from="1" to="2" value="9" />
+        <reference from="2" to="3" value="3" />
+        <reference from="3" to="7" value="4" />
+        <reference from="7" to="11" value="3" />
+        <reference from="11" to="16" value="6" />
+        <reference from="16" to="18" value="9" />
+        <reference from="18" to="22" value="10" />
+        <reference from="22" to="23" value="9" />
+        <reference from="23" to="24" value="7" />
+        <reference from="24" to="26" value="6" />
+        <reference from="26" to="29" value="10" />
+        <reference from="29" to="31" value="7" />
+        <reference from="31" to="32" value="8" />
+        <reference from="32" to="33" value="10" />
+        <reference from="33" to="34" value="4" />
+        <reference from="34" to="36" value="5" />
+        <reference from="36" to="37" value="1" />
+        <reference from="37" to="38" value="4" />
+        <reference from="38" to="39" value="6" />
+        <reference from="39" to="42" value="8" />
+        <reference from="42" to="43" value="8" />
+        <reference from="43" to="45" value="7" />
+        <reference from="45" to="46" value="6" />
+        <reference from="46" to="48" value="4" />
+        <reference from="48" to="50" value="10" />
+        <reference from="50" to="52" value="11" />
+        <reference from="52" to="54" value="7" />
+        <reference from="54" to="55" value="8" />
+        <reference from="55" to="56" value="11" />
+        <reference from="56" to="57" value="10" />
+        <reference from="57" to="58" value="8" />
+        <reference from="58" to="59" value="7" />
+        <reference from="59" to="61" value="4" />
+        <reference from="61" to="62" value="7" />
+        <reference from="62" to="63" value="12" />
+        <reference from="63" to="64" value="9" />
+        <reference from="64" to="66" value="10" />
+        <reference from="66" to="68" value="8" />
+        <reference from="68" to="69" value="2" />
+        <reference from="69" to="70" value="4" />
+        <reference from="70" to="71" value="9" />
+        <reference from="71" to="72" value="13" />
+        <reference from="72" to="73" value="7" />
+        <reference from="73" to="74" value="9" />
+        <reference from="74" to="76" value="7" />
+        <reference from="76" to="77" value="17" />
+        <reference from="77" to="78" value="14" />
+        <reference from="78" to="86" value="14" />
+        <reference from="86" to="102" value="7" />
+      </parameter>
+    </references>
+  </model>
+  <model id="4" name="4 (&gt;300k)" segment="300000">
+    <default-values>
+      <parameter name="SUM_OUTSTAND_PRINCIPAL" value="400000" />
+    </default-values>
+    <constants>
+      <const name="Const.B0" value="1.550282" />
+      <const name="AGE" value="-0.07890315" />
+      <const name="SUM_LIMIT" value="-0.08722011" />
+      <const name="IDREG" value="-0.09566228" />
+      <const name="SUM_STM" value="0.04147571" />
+      <const name="OVERDUE" value="-0.03976849" />
+      <const name="MAX_OVERDUE_12" value="-0.08665712" />
+      <const name="SUM_OUTSTAND_PRINCIPAL_DEV_SUM_LIMIT" value="-0.08857892" />
+    </constants>
+    <references name="4 (&gt;300 к)">
+      <parameter name="SUM_OUTSTAND_PRINCIPAL_DEV_SUM_LIMIT">
+        <reference from="-2" to="-1" value="7" />
+        <reference from="-1" to="0.23" value="16" />
+        <reference from="0.23" to="0.45" value="17" />
+        <reference from="0.45" to="0.58" value="12" />
+        <reference from="0.58" to="0.67" value="10" />
+        <reference from="0.67" to="0.74" value="8" />
+        <reference from="0.74" to="0.8" value="6" />
+        <reference from="0.8" to="0.86" value="3" />
+        <reference from="0.86" to="0.91" value="2" />
+        <reference from="0.91" to="0.96" value="1" />
+        <reference from="0.96" to="10" value="1" />
+      </parameter>
+      <parameter name="MAX_OVERDUE_12">
+        <reference from="-2" to="-1" value="11" />
+        <reference from="-1" to="0" value="16" />
+        <reference from="0" to="1" value="8" />
+        <reference from="1" to="1000000" value="1" />
+      </parameter>
+      <parameter name="OVERDUE">
+        <reference from="-2" to="-1" value="8" />
+        <reference from="-1" to="0" value="8" />
+        <reference from="0" to="1" value="1" />
+      </parameter>
+      <parameter name="AGE">
+        <reference from="-2" to="-1" value="8" />
+        <reference from="0" to="25" value="1" />
+        <reference from="25" to="30" value="3" />
+        <reference from="30" to="35" value="7" />
+        <reference from="35" to="40" value="8" />
+        <reference from="40" to="45" value="8" />
+        <reference from="45" to="50" value="10" />
+        <reference from="50" to="55" value="12" />
+        <reference from="55" to="100" value="12" />
+      </parameter>
+      <parameter name="SUM_LIMIT">
+        <reference from="-2" to="-1" value="6" />
+        <reference from="-1" to="165000" value="12" />
+        <reference from="165000" to="200000" value="9" />
+        <reference from="200000" to="220000" value="8" />
+        <reference from="220000" to="245000" value="7" />
+        <reference from="245000" to="270000" value="8" />
+        <reference from="270000" to="300000" value="5" />
+        <reference from="300000" to="330000" value="5" />
+        <reference from="330000" to="370000" value="3" />
+        <reference from="370000" to="450000" value="1" />
+        <reference from="450000" to="1000000000" value="1" />
+      </parameter>
+      <parameter name="SUM_STM">
+        <reference from="-2" to="-1" value="5" />
+        <reference from="-1" to="2500" value="10" />
+        <reference from="2500" to="5500" value="8" />
+        <reference from="5500" to="7500" value="8" />
+        <reference from="7500" to="9000" value="7" />
+        <reference from="9000" to="10500" value="5" />
+        <reference from="10500" to="12000" value="4" />
+        <reference from="12000" to="14000" value="3" />
+        <reference from="14000" to="17000" value="2" />
+        <reference from="17000" to="22000" value="1" />
+        <reference from="22000" to="1000000000" value="2" />
+      </parameter>
+      <parameter name="IDREG">
+        <reference from="-2" to="-1" value="9" />
+        <reference from="0" to="1" value="5" />
+        <reference from="1" to="2" value="9" />
+        <reference from="2" to="3" value="3" />
+        <reference from="3" to="7" value="4" />
+        <reference from="7" to="11" value="3" />
+        <reference from="11" to="16" value="6" />
+        <reference from="16" to="18" value="9" />
+        <reference from="18" to="22" value="10" />
+        <reference from="22" to="23" value="9" />
+        <reference from="23" to="24" value="7" />
+        <reference from="24" to="26" value="6" />
+        <reference from="26" to="29" value="10" />
+        <reference from="29" to="31" value="7" />
+        <reference from="31" to="32" value="8" />
+        <reference from="32" to="33" value="10" />
+        <reference from="33" to="34" value="4" />
+        <reference from="34" to="36" value="5" />
+        <reference from="36" to="37" value="1" />
+        <reference from="37" to="38" value="4" />
+        <reference from="38" to="39" value="6" />
+        <reference from="39" to="42" value="8" />
+        <reference from="42" to="43" value="8" />
+        <reference from="43" to="45" value="7" />
+        <reference from="45" to="46" value="6" />
+        <reference from="46" to="48" value="4" />
+        <reference from="48" to="50" value="10" />
+        <reference from="50" to="52" value="11" />
+        <reference from="52" to="54" value="7" />
+        <reference from="54" to="55" value="8" />
+        <reference from="55" to="56" value="11" />
+        <reference from="56" to="57" value="10" />
+        <reference from="57" to="58" value="8" />
+        <reference from="58" to="59" value="7" />
+        <reference from="59" to="61" value="4" />
+        <reference from="61" to="62" value="7" />
+        <reference from="62" to="63" value="12" />
+        <reference from="63" to="64" value="9" />
+        <reference from="64" to="66" value="10" />
+        <reference from="66" to="68" value="8" />
+        <reference from="68" to="69" value="2" />
+        <reference from="69" to="70" value="4" />
+        <reference from="70" to="71" value="9" />
+        <reference from="71" to="72" value="13" />
+        <reference from="72" to="73" value="7" />
+        <reference from="73" to="74" value="9" />
+        <reference from="74" to="76" value="7" />
+        <reference from="76" to="77" value="17" />
+        <reference from="77" to="78" value="14" />
+        <reference from="78" to="86" value="14" />
+        <reference from="86" to="102" value="7" />
+      </parameter>
+    </references>
+  </model>
+</models>
