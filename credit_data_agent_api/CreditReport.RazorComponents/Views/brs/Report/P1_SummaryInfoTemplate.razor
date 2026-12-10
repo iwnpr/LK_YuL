@@ -1,0 +1,271 @@
+@inherits BrsCreditReportComponent
+@using CreditReport.RazorComponents.Models
+@using CreditReport.RazorComponents.Models.Render
+@using CreditReport.XmlModels.Extensions
+@namespace CreditReport.RazorComponents.Views.brs.Report
+@{
+    var _bureauSubjectId = new Random().Next(100000);
+    var _creationDateTime = DateTime.Now;
+    var _guid = Guid.NewGuid();
+
+    //HumanData
+    var title = Model.TitlePart?.FL_TitlePart?.FL_Name?.FirstOrDefault();
+    var _person = $"{title?.lastName} {title?.firstName} {title?.middleName}";
+    var _birthDate = DateOnly.Parse(Model.TitlePart?.FL_TitlePart?.FL_Birth?.FirstOrDefault()?.birthDate ?? DateTime.Now.ToShortDateString());
+
+    // Титульная часть ЮЛ 
+    var ltitle = Model.TitlePart?.UL_TitlePart?.UL_Name?
+                                .LeftOuterJoin(Model.TitlePart?.UL_TitlePart?.UL_Tax ?? [], tp => new { tp.actualityDate, tp.creationDate, tp.ownerId }, tax => new { tax.actualityDate, tax.creationDate, tax.ownerId }, (tp, tax) => new { tp, tax })
+                                .LeftOuterJoin(Model.TitlePart?.UL_TitlePart?.UL_Reg ?? [], tp => new { tp.tp.actualityDate, tp.tp.creationDate, tp.tp.ownerId }, tax => new { tax.actualityDate, tax.creationDate, tax.ownerId }, (tp, tax) => new { tp, tax })
+                                .FirstOrDefault();
+    //DocumentData
+    var doc = Model.TitlePart?.FL_TitlePart?.FL_Doc?.FirstOrDefault();
+    var _docSer = doc?.docSeries ?? "-";
+    var _docNum = doc?.docNum ?? "-";
+    var _docDate = doc?.issueDate?.ToRussianDate() ?? "-";
+    var _docDelivName = doc?.docIssuer ?? "-";
+    var _docDelivCode = doc?.deptCode ?? "-";
+
+    // Info part old
+    // var creditEvent = Model._infoPartOld?.Descendants("CreditEvent");
+    // var _rejectedApplicationsOld = creditEvent?.Where(x => x.Attribute("StageID")?.Value == "2")?.Count().ToString() ?? "0";
+    // var _openContractOld = creditEvent?.Where(x => x.Attribute("StageID")?.Value == "5")?.Count().ToString() ?? "0";
+    // var _closeContractOld = creditEvent?.Where(x => x.Attribute("StageID")?.Value == "10")?.Count().ToString() ?? "0";
+    // var _activeContractOld = ((creditEvent?.Where(x => x.Attribute("StageID")?.Value == "5")?.Count() ?? 0) - (creditEvent?.Where(x => x.Attribute("StageID")?.Value == "10")?.Count() ?? 0)).ToString();
+    // var refusalEvent = Model._infoPart?.Descendants("RefusalEvent");
+    // var _approvedApplicationsOld = refusalEvent?.Where(x => x.Attribute("StageID")?.Value == "3")?.Count().ToString() ?? "0";
+
+    // var _refusedApplications = Model._infoPart?.CreditApplication?.Where(app => app.CreditRefusal is not null)?.Count() ?? 0;
+    // var _approvedApplications = Model._infoPart?.CreditApplication?.Where(app => app.CreditApplicationExpirationDate is not null)?.Count() ?? 0;
+    // var _openedContract = Model._mainPart?.CreditContractRecord?.Where(credit => credit.ObligationTerm is null)?.Count() ?? 0;
+    // var _closedContract = Model._mainPart?.CreditContractRecord?.Where(credit => credit.ObligationTerm is not null)?.Count() ?? 0;
+
+    //var _maxOverdueSum = Model._mainPart?.Descendants("CreditOverdueDebt")?.Select(debt => double.Parse(debt.Attribute("OverdueDebtSum")?.Value?.Replace('.',',') ?? "0"))?.Max() ?? 0;
+
+    var _fullName = ltitle?.tp?.tp?.fullName ?? "-";
+
+    //Private part
+    // var _countRequets = Model._privatePart?.Request?.Count() ?? 0;
+    
+    // var _lastRequets = Model._privatePart?.Request?
+    //                         .OrderByDescending(x => DateTime.Parse(x.RequestDateTime ?? DateTime.Now.ToShortDateString()))?
+    //                         .Select(x => x.RequestDateTime ?? "-")?
+    //                         .FirstOrDefault() ?? "-";
+}
+
+<div class="credit-report__item-top">
+    <div class="credit-report__item-logo"><img sstyle="width: 30%;" src="@Asset("/img/logo_brs.svg")" alt=""></div>
+    <div class="credit-report__item-right">
+        <div class="credit-report__item-text">При сотрудничестве</div><img src="@Asset("/img/logo_2.svg")" alt="">
+    </div>
+</div>
+<div class="credit-report__item-body">
+    <h1 class="credit-report__title credit-report__title--h1"><b>Кредитный отчет</b></h1>
+    <div class="credit-report__info">
+        <div class="credit-report__info-item">
+            <div class="credit-report__info-top">
+                <div class="credit-report__info-icon"><img src="@Asset("/img/doc-id.svg")" alt=""></div>
+                <div class="credit-report__info-title">ID запроса:</div>
+            </div>
+            <div class="credit-report__info-text">@_guid</div>
+        </div>
+       
+        <div class="credit-report__info-item">
+            <div class="credit-report__info-top">
+                <div class="credit-report__info-icon"><img src="@Asset("/img/doc-time.svg")" alt=""></div>
+                <div class="credit-report__info-title">Отчет предоставлен:</div>
+            </div>
+            <div class="credit-report__info-text"><b>@_creationDateTime</b></div>
+        </div>
+    </div>
+    <h2 class="credit-report__title credit-report__title--h2 credit-report__title--black">Cубъект кредитной истории</h2>
+    @if (Model.TitlePart?.FL_TitlePart is not null)
+    {
+        <div class="credit-report__subject">
+            <div class="credit-report__subject-item">
+                <div class="credit-report__subject-icon"><img src="@Asset("/img/doc-subject-user.svg")" alt="" /></div>
+                <div class="credit-report__subject-info">
+                    <div class="credit-report__subject-subtitle credit-report__subject-subtitle--bold">Фамилия Имя Отчество:</div>
+                    <div class="credit-report__subject-text">@_person</div>
+                </div>
+            </div>
+            <div class="credit-report__subject-item">
+                <div class="credit-report__subject-icon"><img src="@Asset("/img/doc-subject-date.svg")" alt="" /></div>
+                <div class="credit-report__subject-info">
+                    <div class="credit-report__subject-subtitle">Дата рождения:</div>
+                    <div class="credit-report__subject-text">@_birthDate</div>
+                </div>
+            </div>
+        </div>
+        <div class="credit-report__subject">
+            <div class="credit-report__subject-item--full">
+                <div class="credit-report__subject-icon"><img src="@Asset("/img/doc-subject-place.svg")" alt=""></div>
+                <div class="credit-report__subject-info">
+                    <div class="credit-report__subject-column">
+                        <div class="credit-report__subject-subtitle">Серия:</div>
+                        <div class="credit-report__subject-text">@_docSer</div>
+                    </div>
+                    <div class="credit-report__subject-column">
+                        <div class="credit-report__subject-subtitle">Номер:</div>
+                        <div class="credit-report__subject-text">@_docNum</div>
+                    </div>
+                    <div class="credit-report__subject-column">
+                        <div class="credit-report__subject-subtitle">Дата выдачи:</div>
+                        <div class="credit-report__subject-text">@_docDate</div>
+                    </div>
+                    <div class="credit-report__subject-column">
+                        <div class="credit-report__subject-subtitle">Код подразделения:</div>
+                        <div class="credit-report__subject-text">@_docDelivCode</div>
+                    </div>
+                    <div class="credit-report__subject-column">
+                        <div class="credit-report__subject-subtitle">Наименование органа, выдавшего документ:</div>
+                        <div class="credit-report__subject-text" style="max-width: 60%; word-wrap: break-word;">
+                            @_docDelivName
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="credit-report__subject">
+            <div class="credit-report__subject-item">
+                <div class="credit-report__subject-icon"><img src="@Asset("/img/doc-subject-user.svg")" alt="" /></div>
+                <div class="credit-report__subject-info">
+                    <div class="credit-report__subject-subtitle credit-report__subject-subtitle--bold">Полное наименование:</div>
+
+                    <div class="credit-report__subject-text" style="max-width: 60%; word-wrap: break-word;">
+                        @_fullName
+                    </div>
+
+                </div>
+            </div>
+            <div class="credit-report__subject-item">
+                <div class="credit-report__subject-icon"><img src="@Asset("/img/doc-subject-date.svg")" alt="" /></div>
+                <div class="credit-report__subject-info">
+                    <div class="credit-report__subject-subtitle">ИНН:</div>
+                    <div class="credit-report__subject-text">@(ltitle?.tp?.tax?.TaxNum_group?.taxNum ?? "-")</div>
+                </div>
+            </div>
+        </div>
+        <div class="credit-report__subject">
+            <div class="credit-report__subject-item--full">
+                <div class="credit-report__subject-icon"><img src="@Asset("/img/doc-subject-place.svg")" alt="" /></div>
+                <div class="credit-report__subject-info">
+                    <div class="credit-report__subject-column">
+                        <div class="credit-report__subject-subtitle">Сокращенное наименование:</div>
+                        <div class="credit-report__subject-text">@(ltitle?.tp?.tp?.shortName ?? "-")</div>
+                    </div>
+                    <div class="credit-report__subject-column">
+                        <div class="credit-report__subject-subtitle">Регистрационный номер:</div>
+                        <div class="credit-report__subject-text">@(ltitle?.tax?.regNum ?? "-")</div>
+                    </div>
+                    <div class="credit-report__subject-column">
+                        <div class="credit-report__subject-subtitle">Идентификатор LEI:</div>
+                        <div class="credit-report__subject-text">@(ltitle?.tax?.lei ?? "-")</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    }
+
+     
+    @*@if (Model._infoPartOld?.Descendants("CreditEvent")?.Count() > 0 && Model._privatePart?.Descendants("Request")?.Count() > 0)
+    {
+        <div class="credit-report__caption">Сводная информация из кредитной истории субъекта</div>
+        <div class="credit-report__information">
+        @if (Model._infoPartOld?.Descendants("CreditEvent")?.Count() is not null)
+            {
+                <div class="credit-report__information-item">
+                    <div class="credit-report__information-icon"><img src="@Asset("/img/doc-status-like.svg")" alt=""></div>
+                    <div class="credit-report__information-info">
+                        <div class="credit-report__information-text">Количество заявок на кредит с разделением на одобренные и отклоненные:</div>
+                        <div class="credit-report__information-statuses">
+                            <div class="credit-report__information-status credit-report__information-approved">
+                                <div class="credit-report__information-text">Одобренные:</div>
+                        <div class="credit-report__information-number credit-report__information-number--green">@_approvedApplications</div>
+                            </div>
+                            <div class="credit-report__information-status credit-report__information-rejected">
+                                <div class="credit-report__information-text">Отклоненные:</div>
+                                <div class="credit-report__information-number credit-report__information-number--red">@_refusedApplications</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="credit-report__information-item">
+                    <div class="credit-report__information-icon"><img src="@Asset("/img/doc-status-tattered.svg")" alt=""></div>
+                    <div class="credit-report__information-info">
+                        <div class="credit-report__information-text">Количество кредитных договоров с разделением на активные и закрытые (не активные):</div>
+                        <div class="credit-report__information-statuses">
+                            <div class="credit-report__information-status credit-report__information-approved">
+                                <div class="credit-report__information-text">Закрытые:</div>
+                                <div class="credit-report__information-number credit-report__information-number--green">@_closedContract</div>
+                            </div>
+                            <div class="credit-report__information-status credit-report__information-rejected">
+                                <div class="credit-report__information-text">Активные:</div>
+                                <div class="credit-report__information-number credit-report__information-number--red">@_openedContract</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="credit-report__information-item">
+                    <div class="credit-report__information-icon">
+                        <img src="@Asset("/img/doc-status-time.svg")" alt="">
+                    </div>
+                    <div class="credit-report__information-info">
+                        <div class="credit-report__information-text">Количество просрочек (оплата с опозданием) и максимальная просрочка:</div>
+                        <div class="credit-report__information-statuses">
+                            <div class="credit-report__information-status credit-report__information-late">
+                                <div class="credit-report__information-text">Количество просрочек:</div>
+                        <div class="credit-report__information-number">@(
+                                int.Parse(Model._mainPart?.Element("Summary")?.Attribute("DebtCountFrom1To29")?.Value ?? "0") +
+                                int.Parse(Model._mainPart?.Element("Summary")?.Attribute("DebtCountFrom30To59")?.Value ?? "0") + 
+                                int.Parse(Model._mainPart?.Element("Summary")?.Attribute("DebtCountFrom60To89")?.Value ?? "0") +
+                                int.Parse(Model._mainPart?.Element("Summary")?.Attribute("DebtCountFrom90To119")?.Value ?? "0") +
+                                int.Parse(Model._mainPart?.Element("Summary")?.Attribute("DebtCountMore120")?.Value ?? "0"))
+                        </div>
+                            </div>
+                            <div class="credit-report__information-status credit-report__information-price">
+                                <div class="credit-report__information-text">Максимальная просрочка:</div>
+                                <div class="credit-report__information-number credit-report__information-number--red">
+                                    @_maxOverdueSum RUR
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            
+            @if (Model._privatePart?.Descendants("Request")?.Count() > 0)
+            {
+            <div class="credit-report__information-item">
+                <div class="credit-report__information-icon"><img src="@Asset("/img/doc-status-house.svg")" alt=""></div>
+                <div class="credit-report__information-info">
+                    <div class="credit-report__information-text">Количество запросов на получение кредитного отчета от кредитных организаций:</div>
+                    <div class="credit-report__information-statuses">
+                        <div class="credit-report__information-status credit-report__information-late">
+                            <div class="credit-report__information-text">Количество запросов:</div>
+                            <div class="credit-report__information-number">@_countRequets</div>
+                        </div>
+                        <div class="credit-report__information-status credit-report__information-last">
+                            <div class="credit-report__information-text">Дата последнего запроса:</div>
+                            <div class="credit-report__information-number">@_lastRequets</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            }
+       
+        </div>
+    }*@
+    
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public ReportViewModel Model { get; set; } = default!;
+}

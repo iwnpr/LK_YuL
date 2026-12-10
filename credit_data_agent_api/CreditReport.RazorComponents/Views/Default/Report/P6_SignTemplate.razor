@@ -1,0 +1,33 @@
+@inherits DefaultCreditReportComponent
+@using CreditReport.RazorComponents.Models
+@namespace CreditReport.RazorComponents.Views.Default.Report
+
+@{
+	var creationDate = DateOnly.FromDateTime(DateTime.Now);
+}
+
+<div class="break-page"></div>
+<div class="credit-report__item-body" style="border-top: 1px solid #C41D39;">
+    <div class="credit-report__blocks">
+        <div class="credit-report__block">
+            <div class="credit-report__seal">
+                <div class="credit-report__seal-text">М.П.</div>
+                <div class="credit-report__seal-img">
+                    <img src="@Asset("/img/stamp.png")" alt="" style="position: absolute; width: 230px;">
+                </div>
+            </div>
+            <div class="credit-report__seal-img">
+                <div class="credit-report__date" style="margin-left: 40%;position: absolute;text-align: left;line-height:40px;">Генеральный директор ООО «БКИ КредитИнфо»<br />Кириллов П.М.</div>
+                <img src="@Asset("/img/sign.png")" alt="" style="position:absolute; margin:90px 0 0 570px; width: 250px;">
+            </div>
+        </div>
+        <div class="credit-report__block">
+            <div class="credit-report__date"><span>Дата:</span>  @creationDate</div>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public ReportViewModel Model { get; set; } = default!;
+}

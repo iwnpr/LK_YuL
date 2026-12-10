@@ -1,0 +1,40 @@
+@using CreditReport.RazorComponents.Models
+@using CreditReport.RazorComponents.Models.Render
+@namespace CreditReport.RazorComponents.Views.Default.Report
+
+<CreditReportDocumentLayout Options="Model.Options">
+    @if (Model.Data.TitlePart is not null)
+    {
+        @if (Model.Options.IsPdf)
+        {
+            <P1_SummaryInfoTemplate Model="Model.Data"/>
+        }
+        <P2_TitleTemplate Model="Model.Data" />
+    }
+
+    @if (Model.Data.MainPart is not null)
+    {
+        <P3_MainTemplate Model="Model.Data" />
+    }
+
+    @if ((Model.Data.InfoPart?.Application ?? []).Count != 0 ||
+         Model.Data.InfoPart?.FL_ProhibitionsInfo is not null)
+    {
+        <P4_InfoTemplate Model="Model.Data" />
+    }
+
+    @if (Model.Data.PrivatePart is not null)
+    {
+        <P5_PrivateTemplate Model="Model.Data" />
+    }
+
+    @if (Model.Options.DisplaySignature)
+    {
+        <P6_SignTemplate Model="Model.Data" />
+    }
+</CreditReportDocumentLayout>
+
+@code {
+    [Parameter, EditorRequired]
+    public RenderModel<ReportViewModel> Model { get; set; } = default!;
+}

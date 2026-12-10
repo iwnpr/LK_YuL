@@ -1,0 +1,13 @@
+@using CreditReport.RazorComponents.Models
+@using CreditReport.RazorComponents.Models.Render
+
+@namespace CreditReport.RazorComponents.Views.Default.Scoring
+
+<CreditReportDocumentLayout Options="Model.Options">
+    <P0_Score Model="Model.Data" Options="Model.Options"/>
+</CreditReportDocumentLayout>
+
+@code {
+    [Parameter, EditorRequired]
+    public RenderModel<ScoringViewModel> Model { get; set; } = default!;
+}

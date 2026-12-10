@@ -1,0 +1,276 @@
+<package>
+<bureau-credit-report>
+		<Report>
+			<TitlePart>
+				<NaturalPersonSubject>
+					<Title LastName="ИВАНОВА" FirstName="АННА" MiddleName="ИВАНОВНА" isOldName="0" BirthDate="25.06.1975" ActualityDate="20.02.2023" CreationDate="09.12.2021" OwnerID="63" />
+					<Title LastName="ПЕТРОВА" FirstName="АННА" MiddleName="ИВАНОВНА" isOldName="1" DateOfDocWChangedName="20.04.2020" BirthDate="25.06.1975" ActualityDate="20.02.2023" CreationDate="09.12.2021" OwnerID="63" />
+					
+					<PersonalInformation IndividualTaxpayerNumber="770204893145" PSRN="1027700067328" PensionNumber="111-346-825 11" BirthPlace="МОСКВА" BirthCountryCode="643" ActualityDate="20.02.2023" CreationDate="09.12.2021" OwnerID="63" />
+					
+					<IdentificationDocument DocTypeID="21" DocTypeText="Паспорт гражданина Российской Федерации" DocSer="4510" DocNum="257477" DocDate="12.05.2005" DocDelivInstName="ОВД № 1 ПО Г. МОСКВЕ" DocDelivInstCode="770-001" isOldDocument="true" DocEndDate="20.04.2020" DocCountryCode="643" ActualityDate="20.02.2023" CreationDate="09.12.2021" OwnerID="63" />
+					<IdentificationDocument DocTypeID="21" DocTypeText="Паспорт гражданина Российской Федерации" DocSer="4514" DocNum="125105" DocDate="27.08.2020" DocDelivInstName="ОТДЕЛОМ УФМС РОССИИ ПО Г. МОСКВЕ ПО РАЙОНУ СОКОЛЬНИКИ" DocDelivInstCode="770-002" isOldDocument="false" DocEndDate="20.04.2030" DocCountryCode="643" ActualityDate="20.02.2023" CreationDate="09.12.2021" OwnerID="63" />
+				</NaturalPersonSubject>
+			</TitlePart>
+		  
+			<MainPart>
+				<AddressInfo RegAddressCode="1" RegDate="19.02.1995" RegAuthorityName="ОВД 1" RegAuthorityCode="111-115" ActualAddressDif="0" ActualityDate="20.02.2023" CreationDate="09.12.2021" OwnerID="63">
+				  <Address PostCode="107113" CountryCode="643" FiasNum="232facc2-1d53-4913-ba48-f754bcf4c660" LocalityCode="45000000000" Street="УЛ МАЛЕНКОВСКАЯ" HouseNum="5" Ownership="3" Housing="1" Building="4" FlatNum="80" />
+				</AddressInfo>
+				<AddressInfo ActualAddressDif="1" ActualityDate="20.02.2023" CreationDate="09.12.2021" OwnerID="63">
+				  <Address PostCode="105005" CountryCode="643" FiasNum="9cf3a162-62d4-480a-a019-f87d64dfbe8c" LocalityCode="45000000000" Street="УЛ ЛАДОЖСКАЯ" HouseNum="7" Ownership="1" Housing="2" Building="3" FlatNum="11" />
+				</AddressInfo>
+				
+				<AddressOld ActualityDate="20.02.2023" CreationDate="09.12.2021" OwnerID="63">
+					<Caption ID="1" Text="Адрес регистрации субъекта"/>
+					<AddressString>Московская обл., Пушкинский район, пгт. Правдинский, ул. Чехова, д. 5 корп. 1, кв. 2</AddressString>
+					
+					<Region ID="50" Text="Московская обл"/>
+					<District Caption="Пушкинский" Ext="р-н"/>
+					<Village Caption="Правдинский" Ext="пгт"/>
+					<StreetAddress HouseNum="5"  BuildingNum="1" FlatNum="2" >
+						<Street Caption="Чехова" Ext="ул"/>
+					</StreetAddress>
+				</AddressOld>
+				
+				<Phone ID="1" Text="Мобильный телефон" Number="+7(915)2361112" ActualityDate="20.02.2023" CreationDate="09.12.2021" OwnerID="63" />
+				
+				<EMail address="ivanova_anniv@mail.ru" OwnerID="63"/>
+				
+				<IndividualEntrepreneur PSRN="314505309901021" RegDate="15.11.2006" ActualityDate="20.02.2023" CreationDate="09.12.2021" OwnerID="63" />
+				
+				<Incapacity Status="5" ActualityDate="20.02.2023" CreationDate="09.12.2021" OwnerID="63">
+				  <IncapacityCourtInfo>
+					<CourtData Name="СЕМЕНОВСКИЙ РАЙОННЫЙ СУД Г МОСКВЫ" CaseId="2-4993/21">
+					  <CourtDate Date="11.01.2021"/>
+					</CourtData>
+				  </IncapacityCourtInfo>
+				</Incapacity>
+				
+				<Bankruptcy StageCode="1" CaseDate="29.11.2021" PublicationLink="https://bankrot.fedresurs.ru/bankrupts" IllegalActions="1" IllegalActionsDate="29.11.2021" FictitiousBankruptcy="1" FictitiousBankruptcyDate="30.11.2021" AdditionalInfo="НЕКИЕ ДОПОЛНИТЕЛЬНЫЕ СВЕДЕНИЯ" ActualityDate="20.02.2023" CreationDate="09.12.2021" OwnerID="63" />
+				
+				<BankruptcyOld Status="3" StatusText="Не признан банкротом" ActualityDate="20.02.2023" CreationDate="09.12.2021" OwnerID="63">
+					<EFRSBData ID="256" Date="29.11.2021"/>
+					<BankruptcyCourtInfo>
+						<CourtData Name="Басманный районный суд" Locality="г. Москва, Каланчёвская ул., 11, стр. 1" CaseId="125/16-оу" Decision="Иск о признании банкротом отклонить">
+							<CourtDate ID="1" Date="29.11.2021">Дата решения по делу</CourtDate>
+						</CourtData>
+					</BankruptcyCourtInfo>
+				</BankruptcyOld>
+				
+				<CompletionOfSettlements CompletionOfSettlementsDate="01.12.2021" ObligationsExcemptionFlag="1" ObligationsExcemptionDate="08.12.2021" ObligationsRestorationDate="10.12.2021" ActualityDate="20.02.2023" CreationDate="09.12.2021" OwnerID="63" />
+				
+				<CreditRating Value="650" CalculationDate="07.12.2021" NoCalculationReasonCode="99" NoCalculationOtherReason="Иные причины невозможности расчета рейтинга">
+					<RatingFactor FactorCode="3" FactorShare="20.0"/>
+					<RatingFactor FactorCode="4" FactorShare="35.0"/>
+					<RatingFactor FactorCode="6" FactorShare="10.0"/>
+				</CreditRating>
+				
+				<CreditScore Value="864" CalculationDate="01.12.2021"/>
+				
+				<CreditContractRecord CreditContractUID="a78d58ef-a4d3-11ea-947a-e93dabdcb4ce-c" NumberOfJointDebtors="1" TransferOfFundingDate="07.12.2020" ObligationAccounting="1" OwnerID="63" AcquirerID="99999" ServiceOrganizationID="9999">
+				
+					<CreditDeal ParticipationCode="1" OpenDate="07.12.2021" DealTypeCode="1" ConsumerCredit="1" PaymentCard="0" ContractNovation="0" MonetaryObligationOfTheSource="1" MonetaryObligationOfTheSubject="1" EstimatedCloseDate="07.12.2024" ActualityDate="20.02.2023">
+					<PurposeCode>17</PurposeCode>
+					</CreditDeal>
+					
+					<CreditSum ContractTotal="300000.00" Currency="RUB" AmountOfSecuredObligation="0.00" ActualityDate="20.02.2023" />
+					
+					<PaymentConditions NextPrincipalPaymentSum="12635.72" NextPrincipalPaymentDate="07.01.2022" NextInterestPaymentSum="1207.76" NextInterestPaymentDate="07.01.2022" PaymentFrequencyCode="3" ActualityDate="20.02.2023" />
+					
+					<CreditTotalSum ContractTotalPercents="10.00" ContractTotalAmount="336534.95" ContractTotalDate="07.12.2021" ActualityDate="20.02.2023" />
+					
+					<CreditContractChange ChangesDate="09.12.2021" ChangeCode="3" SpecialChangeCode="7" ChangesStartDate="10.12.2021" ChangesExpirationDate="07.12.2024" ChangesTerminationDate="13.12.2021" ChangesTerminationCode="1" CurrencyConversionRate="69.15" ActualityDate="20.02.2023" />
+					
+					<CreditDebt PaymentId="1" CreditDebtId="1" DebtSumOnFundingDate="300000.00" CalculationByLastPayment="1" DebtSum="166121.73" DebtSumPrincipal="157359.19" DebtSumInterest="8762.54" DebtSumOther="0.00" CalculationDate="07.12.2021" UnconfirmedGracePeriod="0" />
+					
+					<CreditUrgentDebt CreditDebtId="1" UrgentDebtDate="07.12.2021" CalculationByLastPayment="0" UrgentDebtSum="152278.26" UrgentDebtSumPrincipal="144931.47" UrgentDebtSumInterest="7346.79" UrgentDebtSumOther="0.00" CalculationDate="07.12.2021" />
+					
+					<CreditOverdueDebt CreditDebtId="1" OverdueDebtDate="07.12.2021" CalculationByLastPayment="0" OverdueDebtSum="13843.47" OverdueDebtSumPrincipal="12427.72" OverdueDebtSumInterest="1415.75" OverdueDebtSumOther="0.00" CalculationDate="07.12.2021" LastMissedPrincipalPaymentDate="07.12.2021" LastMissedInterestPaymentDate="07.12.2021" />
+					
+					<MakingPayment PaymentId="1" LastPaymentDate="07.12.2021" LastPaymentSum="18134.95" LastPaymentSumPrincipal="12427.72" LastPaymentSumInterest="1415.75" LastPaymentSumOther="4291.48" AllPaymentsSum="170413.21" AllPaymentsSumPrincipal="142537.26" AllPaymentsSumInterest="23584.47" AllPaymentsSumOther="4291.48" PaymentsSumObservanceCode="1" PaymentsDeadlineObservanceCode="3" DurationOfOverdue="31" />
+					
+					<AMP PaymentId="1" AMPSum="13843" AMPCalculationDate="08.12.2021"/>
+									
+					<ObligationSrc ProvidedPropertyCode="3.11" SubjectObligation="ЗАИМОДАВЕЦ ПЕРЕДАЕТ В СОБСТВЕННОСТЬ ЗАЕМЩИКУ ТОВАР (МЕДИЦИНСКОЕ ОБОРУДОВАНИЕ), А ЗАЕМЩИК ОБЯЗУЕТСЯ ВЕРНУТЬ ЗАИМОДАВЦУ РАВНОЕ КОЛИЧЕСТВО ТАКОГО ЖЕ ТОВАРА" ProvisionObject="БОР-МАШИНА" PropertyTransferDate="07.12.2021" />
+					
+					<ObligationSub SubjectObligation="ЗАИМОДАВЕЦ ПЕРЕДАЕТ В СОБСТВЕННОСТЬ ЗАЕМЩИКУ ТОВАР (МЕДИЦИНСКОЕ ОБОРУДОВАНИЕ), А ЗАЕМЩИК ОБЯЗУЕТСЯ ВЕРНУТЬ ЗАИМОДАВЦУ РАВНОЕ КОЛИЧЕСТВО ТАКОГО ЖЕ ТОВАРА " ProvisionObject="БОР-МАШИНА" ExecutionOrderOfObligation="ЗА ПОЛЬЗОВАНИЕ ТОВАРОМ ЗАЕМЩИК ОБЯЗУЕТСЯ УПЛАТИТЬ ЗАИМОДАВЦУ ПРОЦЕНТЫ. ПРОЦЕНТЫ НАЧИСЛЯЮТСЯ НА СТОИМОСТЬ ТОВАРА ИЗ РАСЧЕТА 10 ПРОЦЕНТОВ ГОДОВЫХ." ImproperExecutionOfObligation="0" />
+					
+					<Pledge PledgeSubjectCode="1.3" PledgeSubjectId="63:35:0914551:3714" PledgeDate="07.12.2021" PledgeEstimateAmount="12000000.00" PledgeCurrency="RUB" PledgeEstimateDate="05.11.2021" AnotherEncumbranceOfThePledgeSubject="0" PledgeExpirationDate="07.12.2024" PledgeTerminationDate="14.12.2021" PledgeTerminationReason="3" ActualityDate="20.02.2023" />
+					
+					<Surety SuretyContractUID="a78d58ef-a4d3-11ea-947a-e93dabdcb4ce-c" SuretyAmount="300000.00" SuretyCurrency="RUB" SuretyContractDate="07.12.2021" SuretyExpirationDate="07.12.2024" SuretyTerminationDate="13.12.2021" SuretyTerminationReason="99" ActualityDate="20.02.2023" />
+					
+					<IndependentGuarantee IndependentGuaranteeUID="a78d58ef-a4d3-11ea-947a-e93dabdcb4ce-c" IndependentGuaranteeAmount="150000.00" IndependentGuaranteeCurrency="RUB" IndependentGuaranteeDate="07.12.2021" IndependentGuaranteeExpirationDate="07.12.2024" IndependentGuaranteeTerminationDate="12.12.2021" IndependentGuaranteeTerminationReason="2" ActualityDate="20.02.2023" />
+					
+					<PledgeInsurance PaymentsLimit="200000" PledgeInsuranceCurrency="RUB" HasFranchise="0" PledgeInsuranceStartDate="07.12.2021" PledgeInsuranceExpirationDate="07.12.2024" PledgeInsuranceTerminationDate="10.12.2021" PledgeInsuranceTerminationReason="99" ActualityDate="20.02.2023" />
+					
+					<ObligationRepayment PledgeCode="2" Date="13.12.2021" Sum="150000.00" ActualityDate="20.02.2023" />
+					<PaidSumReimbursement ReimbursementSum="1500000.00" SumPaidByPrincipal="100000.00" ObedienceOfReimbursementProcedure="1" ActualityDate="20.02.2023" />
+					
+					<ObligationTerm TerminationReasonCode="3" TerminationDate="13.12.2021" />
+					
+					<Litigation Judgement="1" JudgementDate="12.12.2021" JudgementNumber="2-2-9066/21" JudgementOperativePart="ИСКОВЫЕ ТРЕБОВАНИЯ К ИВАНОВОЙ А.И. О ВЗЫСКАНИИ ДОЛГА В РАЗМЕРЕ 300000,00 РУБЛЕЙ УДОВЛЕТВОРИТЬ" JudgementIntoForce="1" ActualityDate="20.02.2023" />
+					
+					<SourceBankruptcy DebtSumAtStartDate="154000.00" StartDate="10.11.2021" DebtSumAtTerminationDate="98000.00" TerminationDate="10.12.2021" DebtSumAtLastPaymentDate="56000.00" LastPaymentDate="07.12.2021" CreditorRightsTransfered="0" ObligationTerminated="1" ObligationTerminationReasonCode="3" ActualityDate="20.02.2023" />
+					
+					<SourceLiquidation DebtSumAtStartDate="154000.00" StartDate="10.11.2021" DebtSumAtTerminationDate="98000.00" TerminationDate="10.12.2021" DebtSumAtLastPaymentDate="56000.00" LastPaymentDate="07.12.2021" CreditorRightsTransfered="0" ObligationTerminated="1" ObligationTerminationReasonCode="6" ActualityDate="20.02.2023" />
+					
+					<ProcessingTermination Type="1" Date="14.12.2021" />
+				</CreditContractRecord>
+					
+				<DebtCollectionRecord DebtCode="1" JudgementDate="29.11.2021" JudgementNum="2-204/2021-54" CourtName="СУДЕБНЫЙ УЧАСТОК 54 ЛОСИНООСТРОВСКОГО РАЙОНА Г МОСКВЫ" JudgementOperativePart="ВЗЫСКИВАТЬ ЕЖЕМЕСЯЧНО С ИВАНОВОЙ А.И. АЛИМЕНТЫ НА СОДЕРЖАНИЕ НЕСОВЕРШЕННОЛЕТНЕГО РЕБЕНКА В РАЗМЕРЕ 1/4 ЧАСТИ ВСЕХ ВИДОВ ЗАРАБОТКА И (ИЛИ) ИНОГО ДОХОДА " ExecutiveDocumentNum="ФС0161223213" TerminationDate="15.04.2031" One-timeCollectionSum="15000.00" CollectedSum="0.00" CalculationDate="28.11.2021" PeriodicCollectionSum="15000.00" PaymentFrequencyCode="3" ActualityDate="20.02.2023" OwnerID="63"/>
+					
+				<CreditContractRecordOld>
+					<ContractSummary DebtCountFrom1To29="0" DebtCountFrom30To59="0" DebtCountFrom60To89="0" DebtCountFrom90To119="0" DebtCountMore120="0" ProlongationCount="0" CurrentCreditLimitUnused="100000.26" CurrentDebt="152278.26" CurrentOverdueDebt="13843.47" DayCountOfCurrentOverdueDebt="31" MaxOverdueDebt="13843.47"/> 
+					
+					<ContractData CreditContractID="125" CreditContractUID="a78d58ef-a4d3-11ea-947a-e93dabdcb4ce-c" RelationID="1" RelationCaption="Основной заемщик" ContractTotal="300000.00" ContractTotalAmount="336534.95" OpenDate="07.12.2021" EstimatedCloseDate="07.12.2024" CurrencyID="643" CurrencyCaption="RUB" TypeID="9" TypeCaption="Нецелевой потреб кредит" PaymentFrequencyType="4" StateID="0" StateCaption="Активный" RealCloseDate="07.12.2024" PercentDuration="20.0" MoneyBack="нет" Changes="Изменена процентная ставка" ChangesDate="09.12.2021" ChangesId="1" LastUpdatedDate="17.02.2023" ActualityDate="20.02.2023" CreationDate="09.12.2021" OwnerID="63"/>
+					
+					<PledgeContract ActualityDate="20.02.2023">
+						<PledgeData>
+							<PledgeSubject id="0">Недвижимость</PledgeSubject>
+							<PledgeExpirationDate>07.12.2024</PledgeExpirationDate>
+							<PledgeEstimateAmount>12000000.00</PledgeEstimateAmount>
+							<PledgeEstimateDate>05.11.2021</PledgeEstimateDate>
+							<PledgeComment>Доп сведения по договору залога</PledgeComment>
+						</PledgeData>
+					</PledgeContract>
+					
+					<DisputeCourtInfo ActualityDate="20.02.2023">
+						<CourtData Name="Басманный районный суд" Locality="г. Москва, Каланчёвская ул., 11, стр. 1" CaseId="125/16-оу" Decision="Взыскать с Ивановой А.И. сумму долгового обязательства в полном объеме">
+							<CourtDate ID="1" Date="29.11.2021">Дата решения по делу</CourtDate>
+						</CourtData>
+					</DisputeCourtInfo>
+					
+					<GracePeriodInfo ActualityDate="20.02.2023" StartDate="05.05.2022" EndDate="05.08.2022" Status="0" Reason="0" OverdueAmountPrincipal="12427.72" OverdueAmountPercent="1415.75" PercentAmount="8000.00"/>
+
+					<StatementHistory>
+						<Statement Date="07.12.2021" Type="0" UtilizationSum="300000.00" Balance="170413.21" OutstandingPrincipleAmount="144931.47" NextPayment="18134.95" Amount="18134.95" OverdueAmount="13843.47" OverdueAmountDurationType="4" OverdueAmountDurationID="А" Usage="1" CurrentLimit="100000.00"/>
+					</StatementHistory>
+					
+					<PaymentHistory>
+						<Payment Type="1" PaySum="18134.95" PayDate="07.12.2021"/>
+					</PaymentHistory>
+					
+					<ProcessingTermination Type="1" Date="15.12.2021" />
+				</CreditContractRecordOld>
+				
+				<SuretyContractRecord>
+					<ContractData SuretyContractID="12589" SuretyContractUID="a78d58ef-a4d3-11ea-947a-e93dabdcb4ce-c" Date="07.12.2021" TypeID="0" TypeCaption="Договор кредита" Amount="300000.00" CurrencyID="643" CurrencyCaption="RUB" ExpirationDate="07.12.2024" ActualityDate="20.02.2023" CreationDate="09.12.2021" OwnerID="63"/>
+				
+					<ProcessingTermination Type="1" Date="15.12.2021" />
+				</SuretyContractRecord>
+				
+				<BankGuaranteeRecord>
+					<ContractData BankGuaranteeID="15478" BankGuaranteeUID="a78d58ef-a4d3-11ea-947a-e93dabdcb4ce-c" Date="07.12.2021" TypeID="1" TypeCaption="Гарантия надлежащего исполнения контракта" Amount="150000.00" CurrencyID="643" CurrencyCaption="RUB" Description="Доп инф-я о банковской гарантии" Termination="Обеспечивающее обязательство прекращено в счет погашения требований кредитора по основному обязательству" TerminationDate="12.12.2021" ExpirationDate="07.12.2024" ActualityDate="20.02.2023" CreationDate="09.12.2021" OwnerID="63"/>
+					<ProcessingTermination Type="1" Date="15.12.2021" />
+				</BankGuaranteeRecord>	
+
+				<DebtObligationRecord>
+					<ContractData DebtObligationID="1836" DebtObligationUID="a78d58ef-a4d3-11ea-947a-e93dabdcb4ce-c" Date="07.12.2021" TypeID="4" TypeCaption="Алиментные обязательсва" Amount="15000.00" CurrencyID="643" CurrencyCaption="RUB" OvrdDrtn="4" OvrdDrtnType="1" Description="Доп инф-я о долговых обяз-вах" ActualityDate="20.02.2023" CreationDate="09.12.2021" OwnerID="63"/>
+					
+					<DebtObligationCourtInfo ActualityDate="20.02.2023">
+						<CourtData Name="Басманный районный суд" Locality="г. Москва, Каланчёвская ул., 11, стр. 1" CaseId="125/16-оу" Decision="Взыскивать ежемесячно с Ивановай А.И. алименты на содержание несовершеннолетнего ребенка в размере 1/4 части всех видов заработка и (или) иного дохода">
+							<CourtDate ID="1" Date="29.11.2021">Дата решения по делу</CourtDate>
+						</CourtData>
+					</DebtObligationCourtInfo>
+					
+					<StatementHistory>
+						<Statement Date="30.11.2021" Type="0" Amount="15000.00"/>
+					</StatementHistory>
+					<PaymentHistory>
+						<Payment Type="1" PaySum="10500.00" PayDate="01.12.2021"/>
+					</PaymentHistory>
+					<ProcessingTermination Type="1" Date="15.12.2021" />
+				</DebtObligationRecord>
+					
+				<Summary DayCountOfMaxCurrentOverdueDebt="31" DebtCountFrom1To29="0" DebtCountFrom30To59="1" DebtCountFrom60To89="0" DebtCountFrom90To119="0" DebtCountMore120="0" ProlongationCount="2">
+					<CurrencyState Currency="RUB" CurrentTotalLiabilities="152278.26" CurrentTotalDebt="166121.73" MonthlyPayment="18134.95" TotalCurrentOverdueDebts="13843.47" MaxAmountOverdueDebts="13843.47"/>
+				</Summary>
+			</MainPart>
+		  
+			<InformationalPart>
+				<CreditApplication ParticipationCode="1" CreditApplicationSum="300000.00" CreditApplicationCurrency="RUB" CreditApplicationUid="a78d58ef-a4d3-11ea-947a-e93dabdcb4ce-c" CreditApplicationDate="29.11.2021" SourceCode="1" WayCode="3" CreditApplicationExpirationDate="20.12.2021" ActualityDate="20.02.2023" OwnerID="63">
+				
+					<CreditRefusal RefuseDate="06.12.2021">
+						<RefuseReasonCode>4</RefuseReasonCode>
+					</CreditRefusal>
+				</CreditApplication>
+				
+				<CreditParticipation ParticipationCode="1" CreditTypeCode="1" CreditContractUID="a78d58ef-a4d3-11ea-947a-e93dabdcb4ce-c" TransferOfFundingDate="16.12.2020" OverdueMore90Days="0" ObligationTerminated="0" ActualityDate="20.02.2023" OwnerID="63" AcquirerID="9999" />
+			</InformationalPart>
+			
+			<InformationalPartOld>
+				<CreditEvent CreditContractID="125" StageID="0" StageCaption="Получена заявка на предоставление кредитных средств" EventDate="29.11.2021" Number="1115/259-8" CreditType="0" CreditTypeCaption="Договор кредита" TypeID="9" TypeCaption="Нецелевой потребительский кредит" RequestMethodID="2" RequestMethodCaption="Очно в офисее организации" ApprovalDate="10.12.2021" ApprovalExpirationDate="20.12.2021" ActualityDate="20.02.2023" OwnerID="63" SourceTypeID="1" SourceTypeCaption="Заимодавец (кредитор) - кредитная организация" />
+				
+				<SuretyEvent SuretyContractID="12589" StageID="6" StageCaption="Оформлен договор поручительства " EventDate="29.11.2021" SuretyNumber="12589" TypeID="9" TypeCaption="Нецелевой потребительский кредит" ActualityDate="20.02.2023" OwnerID="63" SourceTypeID="1" SourceTypeCaption="Заимодавец (кредитор) - кредитная организация" />
+				
+				<RefusalEvent CreditContractID="125" StageID="3" StageCaption="Отказано в предоставлении кредитных средств" EventDate="10.12.2021" RefusalAmount="300000.00" CurrencyID="643" CurrencyCaption="RUB" ActualityDate="20.02.2023" OwnerID="63" SourceTypeID="1" SourceTypeCaption="Заимодавец (кредитор) - кредитная организация">
+					<RefusalCause type="101">Плохая кредитная история заемщика</RefusalCause>
+				</RefusalEvent>
+				
+				<DefaultEvent CreditContractID="215" SuretyContractID="1562" StageID="7" StageCaption="Два и более подряд платежей по кредитному договору пропущены в течение 120 дней" EventDate="29.11.2021" PastDueDays="174" ActualityDate="20.02.2023" OwnerID="63" SourceTypeID="1" SourceTypeCaption="Заимодавец (кредитор) - кредитная организация"/>
+			</InformationalPartOld>
+		  
+			<AdditionalPart>
+				<SourceLegalEntity ID="9999" SourceCode="1" RegisteredInRF="1" SourceCreationDate="03.10.2002" PSRN="1027739210630" IndividualTaxpayerNumber="7707056547" LEI="549300F4ZEG3A9JDGZ08" BankruptcyDate="22.11.2021" BankruptcyProceedingsTerminationDate="05.12.2021" LiquidationStartDate="22.11.2021" LiquidationTerminationDate="06.12.2021" CreditInfoDate="09.12.2021">
+					<Name FullName="Акционерное общество Банк Русский Стандарт" ShortName="АО Банк Русский Стандарт" FirmName="JSC Russian Standard Bank" NationalName="Акционерное общество Банк Русский Стандарт" EngName="Joint Stock Company Russian Standard Bank" OtherName="Наименование другое" />
+				</SourceLegalEntity>
+				
+				<SourceNaturalPersonEntity ID="99999" PSRN="107727278019523" CreditInfoDate="20.02.2023">
+					<Name LastName="МАНИЛОВ" FirstName="СЕРГЕЙ" MiddleName="НИКОЛАЕВИЧ"/>
+					<BirthDatePlace BirthDate="02.05.1959" BirthCountryCode="643" BirthPlace="г. Ленинград" />
+					<IdentificationDocument DocTypeID="21" DocSer="3815" DocNum="56877" DocDate="25.02.2015" DocDelivInstName="ОУФМС Петроградского р-на г. Санкт-Петербурга" DocDelivInstCode="775-113" DocEndDate="25.02.2035" />
+				</SourceNaturalPersonEntity>
+				
+				<SourceArbitrationManagerEntity ID="99999" ArbitrationManagerOrganizationName="Ассоциация арбитражных управляющих ГАРАНТИЯ" ArbitrationManagerOrganizationAddress="115088, Г. МОСКВА, УЛ. ДУБРОВСКАЯ 1-Я, Д. 13А, СТРОЕНИЕ 1, ЭТ. 3, КОМНАТА 20" ApprovalDate="01.12.2021" ExpirationDate="01.12.2023" IndividualTaxpayerNumber="7727278019" ForeignTaxpayerNumber="1589557727278019" PensionNumber="156-798-959 42" CreditInfoDate="20.02.2023">
+					<Name LastName="ПЕТРОВ" FirstName="ИВАН" MiddleName="ПЕТРОВИЧ"/>
+					<BirthDatePlace BirthDate="22.05.1969" BirthCountryCode="643" BirthPlace="Г МОСКВА" />
+				</SourceArbitrationManagerEntity>
+				
+				<UserLegalEntity ID="99999" UserCode="2" RegisteredInRF="1" PSRN="1027700067328" ForeignRegNumber="102770SSK67328" LEI="253400QWEQNERA6RJS29" IndividualTaxpayerNumber="7728168856" ForeignTaxpayerNumber="0527728168856" ChangeMonitoring="1" ChangeMonitoringStartDate="06.12.2021">
+					<Name FullName="АКЦИОНЕРНОЕ ОБЩЕСТВО АЛЬФА-БАНК" ShortName="АО АЛЬФА-БАНК" FirmName="Фирменное наименование" NationalName="Название на нац яз" EngName="Joint Stock Company ALFA-BANK" OtherName="Другое название" />
+				</UserLegalEntity>
+				
+				<UserIndividualEntrepreneur ID="99999" IndividualTaxpayerNumber="788569365621" PSRN="107727278019523" PensionNumber="112-738-461 10" ChangeMonitoring="1" ChangeMonitoringStartDate="06.12.2021">
+					<Name LastName="МАНИЛОВ" FirstName="СЕРГЕЙ" MiddleName="НИКОЛАЕВИЧ"/>
+					<BirthDatePlace BirthDate="02.05.1959" BirthCountryCode="643" BirthPlace="г. Ленинград" />
+					<IdentificationDocument DocTypeID="21" DocSer="3815" DocNum="56877" DocDate="25.02.2015" DocDelivInstName="ОУФМС Петроградского р-на г. Санкт-Петербурга" DocDelivInstCode="775-113" DocEndDate="25.02.2035" />
+				</UserIndividualEntrepreneur>
+				
+				<AcquirerLegalEntity ID="99999" AcquirerCode="1" RegisteredInRF="1" PSRN="1027700067328" LEI="253400QWEQNERA6RJS29" IndividualTaxpayerNumber="7728168856" AcquireDate="14.12.2021">
+					<Name FullName="АКЦИОНЕРНОЕ ОБЩЕСТВО АЛЬФА-БАНК" ShortName="АО АЛЬФА-БАНК" FirmName="Фирменное наименование" NationalName="Название на нац яз" EngName="Joint Stock Company ALFA-BANK" OtherName="Другое название" />
+				</AcquirerLegalEntity>
+				
+				<AcquirerNaturalPersonEntity ID="99999" IndividualTaxpayerNumber="780204983683" PensionNumber="152-783-614 14" AcquireDate="14.12.2021">
+					<Name LastName="БЕЛОВ" FirstName="АЛЕКСАНДР" MiddleName="ИВАНОВИЧ"/>
+					<BirthDatePlace BirthDate="25.07.1955" BirthCountryCode="643" BirthPlace="Г ЛЕНИНГРАД" />
+					<IdentificationDocument DocTypeID="22.1" DocOtherName="ДРУГОЙ ДОКУМЕНТ" DocSer="4055" DocNum="018335" DocDate="03.02.2004" DocDelivInstName="60 ОТДЕЛОМ МИЛИЦИИ ВАСИЛЕОСТРОВСКОГО РАЙОНА САНКТ-ПЕТЕРБУРГА" DocDelivInstCode="782-060" DocEndDate="03.02.2024" />
+				</AcquirerNaturalPersonEntity>
+					
+				<ServiceOrganization ID="99999" RegisteredInRF="1" PSRN="1027700067328" IndividualTaxpayerNumber="7728168971" ContractStartDate="07.12.2021" ContractExpirationDate="07.12.2024" IssuerName="АО АЛЬФА-БАНК" IssuerPsrn="1027700067328">
+					<Name FullName="АКЦИОНЕРНОЕ ОБЩЕСТВО АЛЬФА-БАНК" ShortName="АО АЛЬФА-БАНК" FirmName="Фирменное наименование" NationalName="Название на нац яз" EngName="Joint Stock Company ALFA-BANK" OtherName="Другое название"/>
+				</ServiceOrganization>				
+			</AdditionalPart>
+		  
+			<ReportSummary>
+				<SourceTypes>
+					<Source OwnerID="63" Ownership="true" SourceTypeID="1" SourceTypeCaption="Заимодавец (кредитор) - кредитная организация" />
+					<Source OwnerID="63" Ownership="true" SourceTypeID="1" SourceTypeCaption="Заимодавец (кредитор) - кредитная организация" />
+					<Source OwnerID="63" Ownership="true" SourceTypeID="1" SourceTypeCaption="Заимодавец (кредитор) - кредитная организация" />
+					<Source OwnerID="63" Ownership="true" SourceTypeID="4" SourceTypeCaption="Заимодавец - сельскохозяйственный кредитный потребительский кооператив" />
+					<Source OwnerID="63" Ownership="true" SourceTypeID="1" SourceTypeCaption="Заимодавец (кредитор) - кредитная организация" />
+					<Source OwnerID="63" Ownership="true" SourceTypeID="1" SourceTypeCaption="Заимодавец (кредитор) - кредитная организация" />
+					<Source OwnerID="63" Ownership="true" SourceTypeID="1" SourceTypeCaption="Заимодавец (кредитор) - кредитная организация" />
+				</SourceTypes>
+				
+				<DisputingInfo>
+					<CreditContract Date="08.01.2022" ID="12356"/>
+					<SuretyContract Date="09.01.2022" ID="156" />
+					<BankGuarantee Date="10.01.2022" ID="157" />
+					<DebtObligation Date="11.01.2022" ID="158" />
+					<DisputingText Date="11.01.2022">Заявление об оспаривании долгового обязательства</DisputingText>
+				</DisputingInfo>
+			</ReportSummary>
+		</Report>
+  </bureau-credit-report>
+</package>

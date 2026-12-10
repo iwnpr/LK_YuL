@@ -1,0 +1,45 @@
+<REQUEST version="11.00">
+<HEADER>
+<user>
+<user_id>0</user_id>
+<user_code>99</user_code>
+<user_legal_entity>
+<registered_in_rf>1</registered_in_rf>
+<user_name>
+<full_name>ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ "БЮРО КРЕДИТНЫХ ИСТОРИЙ КРЕДИТИНФО"</full_name>
+<short_name>ООО «КБРС (ТЕСТОВЫЙ АККАУНТ)»</short_name>
+</user_name>
+<user_psrn>
+<psrn_code>1</psrn_code>
+<psrn>1057747734934</psrn>
+</user_psrn>
+<user_itn>
+<itn_code>1</itn_code>
+<itn>7719562097</itn>
+</user_itn>
+</user_legal_entity>
+</user>
+<request_date>26.03.2026</request_date>
+</HEADER>
+<BODY>
+<RequestAttributes>
+<ResponseCapabilities CreditReportDetalization="0" SelfRequestInResponse="true" getReportFormat="2"/>
+<RequestPurpose type="1"/>
+<Consent IssueDate="26.03.2026" ExpiryDate="26.09.2026" ConsentExpiration="1" ConsentEForm="false">
+<Purpose type="1"/>
+<NaturalPersonSubject BirthDate="08.12.1992">
+<Name LastName="АНАНАСОВ" FirstName="ВЛАДИМИР" MiddleName="ДМИТРИЙОВИЧ"/>
+<IdentificationDocument DocSer="4518" DocNum="736311" DocTypeID="21" DocDate="23.09.2018"/>
+</NaturalPersonSubject>
+<UserLegalEntity FullName="ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ «БЮРО КРЕДИТНЫХ ИСТОРИЙ КРЕДИТИНФО»" IndividualTaxpayerNumber="7719562097">
+<PrimaryStateRegistrationNumber>1057747734934</PrimaryStateRegistrationNumber>
+</UserLegalEntity>
+<RequestorResponsibility>true</RequestorResponsibility>
+</Consent>
+</RequestAttributes>
+<NaturalPersonSubject innChecked="true" IndividualTaxpayerNumber="419526036529" BirthDate="08.12.1991" CitizenshipCountryCode="643" PensionNumber="62533111450">
+<Title LastName="АБРИКОСОВ" FirstName="ГЕНАДИЙ" MiddleName="СМП"/>
+<IdentificationDocument DocTypeID="21" DocSer="2314" DocNum="564123" DocDate="01.09.2019"/>
+</NaturalPersonSubject>
+</BODY>
+</REQUEST>

@@ -1,0 +1,43 @@
+@inherits BrsCreditReportComponent
+@namespace CreditReport.RazorComponents.Views.brs
+@using CreditReport.RazorComponents.Models.Render
+@using Microsoft.AspNetCore.Components.Web
+
+@if (Options.IsWeb)
+{
+    <HeadContent>
+        <link rel="stylesheet" href="@Asset("styles/main.css")" />
+    </HeadContent>
+    <div class="credit-report">
+        @ChildContent
+    </div>
+}
+else
+{
+    <!DOCTYPE html>
+    <html class="credit-report" lang="ru">
+    <head>
+        <meta charset="utf-8" />
+        <title>Кредитный отчет</title>
+        <meta name="theme-color" content="#fff" />
+        <link rel="stylesheet" href="@Asset("styles/main.css")" />
+    </head>
+    <body>
+    <main class="main">
+        <div class="credit-report__content">
+            <div class="credit-report__item">
+                @ChildContent
+            </div>
+        </div>
+    </main>
+    </body>
+    </html>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public RenderFragment ChildContent { get; set; } = default!;
+
+    [Parameter, EditorRequired]
+    public RenderOptions Options { get; set; } = default!;
+}

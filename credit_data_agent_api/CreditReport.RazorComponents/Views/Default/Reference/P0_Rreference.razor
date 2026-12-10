@@ -1,0 +1,210 @@
+@inherits DefaultCreditReportComponent
+@using CreditReport.RazorComponents.Models
+@using CreditReport.RazorComponents.Models.Render
+@using CreditReport.XmlModels.References
+@inject References _references
+@namespace CreditReport.RazorComponents.Views.Default.Reference
+@{
+    var _creationDateTime = DateTime.Now;
+    var _creationDate = DateOnly.FromDateTime(DateTime.Now);
+    var _guid = Guid.NewGuid();
+}
+
+<div class="credit-report__item-top">
+    <div class="credit-report__item-logo"><img src="@Asset("/img/logo.svg")" alt=""></div>
+</div>
+<div class="credit-report__item-body">
+    <h1 class="credit-report__title credit-report__title--h1"><b>Справка об отсутствии кредитной истории</b></h1>
+    <div class="credit-report__info">
+        <div class="credit-report__info-item">
+            <div class="credit-report__info-top">
+                <div class="credit-report__info-icon"><img src="@Asset("/img/doc-id.svg")" alt=""></div>
+                <div class="credit-report__info-title">ID запроса:</div>
+            </div>
+            <div class="credit-report__info-text">@_guid</div>
+        </div>
+        <div class="credit-report__info-item">
+            <div class="credit-report__info-top">
+                <div class="credit-report__info-icon"><img src="@Asset("/img/doc-time.svg")" alt=""></div>
+                <div class="credit-report__info-title">Дата предоставления:</div>
+            </div>
+            <div class="credit-report__info-text"><b>@_creationDateTime</b></div>
+        </div>
+    </div>
+</div>
+
+<div class="credit-report__list-item">
+    <div class="credit-report__text">По состоянию на @_creationDate в информационных системах ООО «БКИ КредитИнфо» отсутствует кредитная история субъекта со следующими реквизитами:</div>
+</div>
+<h2 class="credit-report__title credit-report__title--h2 credit-report__title--black">Данные субъекта</h2>
+
+@*Субъект - физическое лицо*@
+@if (Model.Request?.BODY?.NaturalPersonSubject is { } NaturalSubject)
+{
+    <div class="credit-report__subject">
+        <div class="credit-report__subject-item">
+            <div class="credit-report__subject-icon"><img src="@Asset("/img/doc-subject-user.svg")" alt=""></div>
+            <div class="credit-report__subject-info">
+                <div class="credit-report__subject-subtitle credit-report__subject-subtitle--bold">Фамилия Имя Отчество:</div>
+                <div class="credit-report__subject-text">@($"{NaturalSubject.Title?.FirstOrDefault()?.LastName} {NaturalSubject.Title?.FirstOrDefault()?.FirstName} {NaturalSubject.Title?.FirstOrDefault()?.MiddleName}")</div>
+            </div>
+        </div>
+        <div class="credit-report__subject-item">
+            <div class="credit-report__subject-icon"><img src="@Asset("/img/doc-subject-date.svg")" alt=""></div>
+            <div class="credit-report__subject-info">
+                <div class="credit-report__subject-subtitle">Дата рождения:</div>
+                <div class="credit-report__subject-text">@(NaturalSubject.BirthDate is null || NaturalSubject.BirthDate == "01.01.1900" ? "-" : NaturalSubject.BirthDate)</div>
+            </div>
+        </div>
+    </div>
+    <h3 class="credit-report__title credit-report__title--h2 credit-report__title--black">Информация о документе</h3>
+    <div class="credit-report__subject">
+        <div class="credit-report__subject-item--full">
+            <div class="credit-report__subject-icon"><img src="@Asset("/img/passport.svg")" alt=""></div>
+            <div class="credit-report__subject-info">
+
+                <div class="credit-report__subject-column">
+                    <div class="credit-report__subject-subtitle">Документ удостоверяющий личность</div>
+                    <div class="credit-report__subject-text">
+                        @{
+                            var _docType = NaturalSubject.IdentificationDocument.FirstOrDefault()?.DocTypeID ?? "1";
+                            // Парсим код документа
+                            int.TryParse(_docType, out var _docId);
+                            // Если код документа меньше или равен 20 и тип не равен нулю (Старый)
+                            _docType = _docId <= 20 && _docId != 0 ? _references.GetNewDocIDByOldDocID(_docId).ToString() : NaturalSubject.IdentificationDocument?.FirstOrDefault()?.DocTypeID;
+                        }
+                        @_references.GetNewDocumentName(_docType ?? "999")
+                    </div>
+                </div>
+
+                <div class="credit-report__subject-column">
+                    <div class="credit-report__subject-subtitle">Серия:</div>
+                    <div class="credit-report__subject-text">@(NaturalSubject.IdentificationDocument?.FirstOrDefault()?.DocSer ?? "-")</div>
+                </div>
+
+                <div class="credit-report__subject-column">
+                    <div class="credit-report__subject-subtitle">Номер:</div>
+                    <div class="credit-report__subject-text">@(NaturalSubject.IdentificationDocument?.FirstOrDefault()?.DocNum ?? "-")</div>
+                </div>
+
+                <div class="credit-report__subject-column">
+                    <div class="credit-report__subject-subtitle">Дата выдачи:</div>
+                    <div class="credit-report__subject-text">@(NaturalSubject.IdentificationDocument?.FirstOrDefault()?.DocDate ?? "-")</div>
+                </div>
+
+                <div class="credit-report__subject-column">
+                    <div class="credit-report__subject-subtitle">Код подразделения:</div>
+                    <div class="credit-report__subject-text">@(NaturalSubject.IdentificationDocument?.FirstOrDefault()?.DocDelivInstCode ?? "-")</div>
+                </div>
+
+                <div class="credit-report__subject-column">
+                    <div class="credit-report__subject-subtitle">Наименование органа, выдавшего документ:</div>
+                    <div class="credit-report__subject-text">@(NaturalSubject.IdentificationDocument?.FirstOrDefault()?.DocDelivInstName ?? "-")</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+}
+else if (Model.Request?.BODY?.LegalPersonSubject is { } LegalSubject)
+{
+    <div class="credit-report__list">
+        <div class="credit-report__list-item">
+            <table class="credit-report__list-content">
+                <tr>
+                    <td class="credit-report__list-icon"><img src="@Asset("/img/LP.svg")" alt=""></td>
+                    <td class="credit-report__columns">
+                        <table>
+                            <tr>
+                                <td class="credit-report__column">
+                                    <div class="credit-report__column-title">Полное наименование:</div>
+                                    <ul class="credit-report__column-text">
+                                        <li>@(LegalSubject?.Title?.Name?.FullName ?? "-")</li>
+                                    </ul>
+                                </td>
+                                <td class="credit-report__column">
+                                    <div class="credit-report__column-title">Краткое наименование:</div>
+                                    <ul class="credit-report__column-text">
+                                        <li>@(LegalSubject?.Title?.Name?.ShortName ?? " - ")</li>
+                                    </ul>
+                                </td>
+                                <td class="credit-report__column">
+                                    <div class="credit-report__column-title">Иное наименование:</div>
+                                    <ul class="credit-report__column-text">
+                                        <li>
+                                            @(LegalSubject?.Title?.Name?.FirmName
+                                                ?? LegalSubject?.Title?.Name?.NationalName
+                                                ?? LegalSubject?.Title?.Name?.EngName
+                                                ?? "-")
+                                        </li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="credit-report__column">
+                                    <div class="credit-report__column-title">ИНН:</div>
+                                    <ul class="credit-report__column-text">
+                                        <li>
+                                            @(LegalSubject?.Title?.IndividualTaxpayerNumber
+                                                ?? LegalSubject?.Title?.ForeignID
+                                                ?? "-")
+                                        </li>
+                                    </ul>
+                                </td>
+                                <td class="credit-report__column">
+                                    <div class="credit-report__column-title">Регистрационный номер:</div>
+                                    <ul class="credit-report__column-text">
+                                        <li>
+                                            @(LegalSubject?.Title?.PrimaryStateRegistrationNumber
+                                                ?? LegalSubject?.Title?.RegistrationNumber
+                                                ?? "-")
+                                        </li>
+                                    </ul>
+                                </td>
+                                @* <td class="credit-report__column">
+                            <div class="credit-report__column-title">Идентификатор LEI:</div>
+                            <ul class="credit-report__column-text">
+                            <li>@(_tp.Element("LEI")?.Value ?? "-")</li>
+                            </ul>
+                            </td> *@
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+}
+
+@if (Options.DisplaySignature)
+{
+    <div class="credit-report__item-body" style="border-top: 1px solid #C41D39;">
+        <div class="credit-report__blocks">
+            <div class="credit-report__block">
+                <div class="credit-report__seal">
+                    <div class="credit-report__seal-text" style="position: absolute;">М.П.</div>
+                    <div class="credit-report__seal-img">
+                        <img src="@Asset("/img/stamp.png")" alt="" style="position: absolute; width: 230px;">
+                    </div>
+                </div>
+                <div class="credit-report__seal-img" style="position: absolute;margin-left: 50%; padding-top:90px">
+                    <img src="@Asset("/img/sign.png")" alt="" style="width: 250px;">
+                </div>
+                <div class="credit-report__block">
+                    <div class="credit-report__date" style="margin-left: 40%;position: absolute;text-align: left;line-height:40px;">Генеральный директор ООО «БКИ КредитИнфо»<br/>Кириллов П.М.</div>
+                </div>
+            </div>
+            <div class="credit-report__block">
+                <div class="credit-report__date"><span>Дата:</span> @_creationDate</div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public ReferenceViewModel Model { get; set; } = default!;
+    
+    [Parameter, EditorRequired]
+    public RenderOptions Options { get; set; } = default!;
+}

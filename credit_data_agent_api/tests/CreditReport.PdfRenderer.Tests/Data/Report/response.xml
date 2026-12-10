@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RESPONSE version="11.00">
+    <HEADER>
+        <ResponseCreatorDescription>ООО «БКИ КредитИнфо» (077-00010-002)</ResponseCreatorDescription>
+        <ResponseDateTime>11.08.2026 14:52:06</ResponseDateTime>
+        <ResponseID>3414378</ResponseID>
+        <Request>
+            <RequestAttributes>
+                <ResponseCapabilities CreditReportDetalization="0" SelfRequestInResponse="true" />
+                <RequestPurpose type="1" />
+                <Consent IssueDate="26.03.2026" ExpiryDate="26.09.2026" ConsentExpiration="1" ConsentEForm="false">
+                    <Purpose type="1" />
+                    <NaturalPersonSubject BirthDate="08.12.1992">
+                        <Name LastName="АНАНАСОВ" FirstName="ВЛАДИМИР" MiddleName="ДМИТРИЙОВИЧ" />
+                        <IdentificationDocument DocSer="4518" DocNum="736311" DocTypeID="21" DocDate="23.09.2018" />
+                    </NaturalPersonSubject>
+                    <UserLegalEntity FullName="ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ «БЮРО КРЕДИТНЫХ ИСТОРИЙ КРЕДИТИНФО»" IndividualTaxpayerNumber="7719562097">
+                        <PrimaryStateRegistrationNumber>1057747734934</PrimaryStateRegistrationNumber>
+                    </UserLegalEntity>
+                    <RequestorResponsibility>true</RequestorResponsibility>
+                </Consent>
+            </RequestAttributes>
+            <NaturalPersonSubject innChecked="true" IndividualTaxpayerNumber="419526036529" BirthDate="08.12.1991" CitizenshipCountryCode="643" PensionNumber="62533111450">
+                <Title LastName="АБРИКОСОВ" FirstName="ГЕНАДИЙ" MiddleName="СМП" />
+                <IdentificationDocument DocTypeID="21" DocSer="2314" DocNum="564123" DocDate="01.09.2019" />
+            </NaturalPersonSubject>
+        </Request>
+    </HEADER>
+    <BODY>
+        <Report>
+            <TitlePart>
+                <FL_TitlePart>
+                    <FL_Name actualityDate="2026-03-18" creationDate="2026-06-23" ownerId="0">
+                        <lastName>АБРИКОСОВ</lastName>
+                        <firstName>ГЕНАДИЙ</firstName>
+                        <middleName>СМП</middleName>
+                    </FL_Name>
+                    <FL_Birth actualityDate="2026-03-18" creationDate="2026-06-23" ownerId="0">
+                        <birthDate>1991-12-08</birthDate>
+                    </FL_Birth>
+                    <FL_Doc actualityDate="2026-03-18" creationDate="2026-06-23" ownerId="0">
+                        <countryCode>643</countryCode>
+                        <docCode>21</docCode>
+                        <docSeries>2314</docSeries>
+                        <docNum>564123</docNum>
+                        <issueDate>2019-09-01</issueDate>
+                        <deptCode>760-003</deptCode>
+                        <endDate>2030-04-20</endDate>
+                        <foreignerCode>3</foreignerCode>
+                    </FL_Doc>
+                    <FL_Tax actualityDate="2026-03-18" creationDate="2026-06-23" ownerId="0">
+                        <TaxNum_group>
+                            <taxCode>1</taxCode>
+                            <taxNum>419526036529</taxNum>
+                            <innChecked_1 />
+                        </TaxNum_group>
+                        <specialMode_0 />
+                    </FL_Tax>
+                    <FL_Social actualityDate="2026-03-18" creationDate="2026-06-23" ownerId="0">
+                        <socialNum>62533111450</socialNum>
+                    </FL_Social>
+                </FL_TitlePart>
+            </TitlePart>
+            <MainPart>
+                <AddrReg actualityDate="2026-03-18" creationDate="2026-06-23" ownerId="0">
+                    <code>1</code>
+                    <postCode>107113</postCode>
+                    <countryCode>643</countryCode>
+                    <regStateNum>232facc2-1d53-4913-ba48-f754bcf4c660</regStateNum>
+                    <locationCode>45000000000</locationCode>
+                    <street>УЛ. МАЛЕНКОВСКАЯ</street>
+                    <house>5</house>
+                    <estate>3</estate>
+                    <block>1</block>
+                    <build>4</build>
+                    <apart>80</apart>
+                    <date>1995-02-19</date>
+                    <dept>ОВД 1</dept>
+                    <deptCode>111-115</deptCode>
+                </AddrReg>
+                <AddrFact actualityDate="2026-03-18" creationDate="2026-06-23" ownerId="0">
+                    <postCode>105005</postCode>
+                    <countryCode>643</countryCode>
+                    <regStateNum>9cf3a162-62d4-480a-a019-f87d64dfbe8c</regStateNum>
+                    <locationCode>45000000000</locationCode>
+                    <street>УЛ ЛАДОЖСКАЯ</street>
+                    <house>7</house>
+                    <estate>1</estate>
+                    <block>2</block>
+                    <build>3</build>
+                    <apart>11</apart>
+                </AddrFact>
+                <Capacity actualityDate="2026-03-18" creationDate="2026-06-23" ownerId="0">
+                    <code>5</code>
+                    <LegalCapacity_group>
+                        <legalCapacityDate>2021-01-11</legalCapacityDate>
+                        <legalCapacityDecisionNum>2-4993/21</legalCapacityDecisionNum>
+                        <legalCapacityCourtName>СЕМЕНОВСКИЙ РАЙОННЫЙ СУД Г МОСКВЫ</legalCapacityCourtName>
+                    </LegalCapacity_group>
+                </Capacity>
+                <CreditRecord ownerId="0" lastUpdateInfoDate="2026-06-23">
+                    <DealUid actualityDate="2026-03-18">
+                        <uid>cbe07fb1-6af7-11f1-8000-010000000000-7</uid>
+                        <num>61754111198</num>
+                        <refUid>cbe07fb1-6af7-11f1-8000-010000000000-7</refUid>
+                        <openDate>2022-01-28</openDate>
+                    </DealUid>
+                    <Deal actualityDate="2026-03-18">
+                        <role>2</role>
+                        <code>99</code>
+                        <consumerExist_1 />
+                        <cardExist_1 />
+                        <novationExist_0 />
+                        <monetarySourceExist_0 />
+                        <monetarySubjectExist_1 />
+                        <endDate>2023-01-31</endDate>
+                        <creditorCode>1</creditorCode>
+                        <partialExist_1 />
+                        <transferUid>cbe07fb1-6af7-11f1-8000-010000000000-7</transferUid>
+                        <creditLineExist_1 />
+                        <creditLineCode>1</creditLineCode>
+                        <floatRateExist_1 />
+                        <partialTransferExist_0 />
+                        <startDate>2022-01-31</startDate>
+                        <repaymentFact_0 />
+                        <transferFact_0 />
+                        <partnerFinancingFact_0 />
+                    </Deal>
+                    <Amount actualityDate="2026-03-18">
+                        <sum>100000.00</sum>
+                        <currency>RUB</currency>
+                        <calcDate>2022-01-31</calcDate>
+                    </Amount>
+                    <AmountInfo actualityDate="2026-03-18">
+                        <securitySum>100000.00</securitySum>
+                        <securityCurrency>RUB</securityCurrency>
+                        <securityTypeCode>1</securityTypeCode>
+                        <calcDate>2022-01-31</calcDate>
+                        <securityUid>cbe07fb1-6af7-11f1-8000-010000000000-7</securityUid>
+                        <liabilityLimit>100000</liabilityLimit>
+                        <limitCurrency>RUB</limitCurrency>
+                    </AmountInfo>
+                    <JointDebtors actualityDate="2026-03-18">
+                        <num>2</num>
+                    </JointDebtors>
+                    <PaymentTerms actualityDate="2026-03-18">
+                        <mainPaySum>7729.20</mainPaySum>
+                        <mainPayDate>2022-02-28</mainPayDate>
+                        <percentPaySum>1534.25</percentPaySum>
+                        <percentPayDate>2022-02-28</percentPayDate>
+                        <freqCode>3</freqCode>
+                        <minPay>100000.00</minPay>
+                        <graceDate>2022-01-30</graceDate>
+                        <graceEndDate>2022-01-31</graceEndDate>
+                        <percentEndDate>2022-01-30</percentEndDate>
+                    </PaymentTerms>
+                    <TotalCost actualityDate="2026-03-18">
+                        <minPercentCost>19.998</minPercentCost>
+                        <minCost>111068.00</minCost>
+                        <calcDate>2022-01-31</calcDate>
+                        <maxPercentCost>21.000</maxPercentCost>
+                        <maxCost>111638.00</maxCost>
+                        <maxPercentCash>20.997</maxPercentCash>
+                        <maxPercentCashless>20.000</maxPercentCashless>
+                    </TotalCost>
+                    <Fund actualityDate="2026-03-18">
+                        <date>2022-01-31</date>
+                        <num>1</num>
+                        <startSum>300000.00</startSum>
+                        <currency>RUB</currency>
+                    </Fund>
+                    <Debt_group>
+                        <lastPayExist_1 />
+                        <calcDate>2022-05-31</calcDate>
+                        <Debt>
+                            <debtSum>101804.55</debtSum>
+                            <debtMainSum>92270.80</debtMainSum>
+                            <debtPercentSum>9533.75</debtPercentSum>
+                            <debtOtherSum>0.00</debtOtherSum>
+                            <graceUnconfExist_1 />
+                            <currency>RUB</currency>
+                        </Debt>
+                        <DebtDue>
+                            <debtDueSum>92541.10</debtDueSum>
+                            <debtDueMainSum>84574.69</debtDueMainSum>
+                            <debtDuePercentSum>7966.41</debtDuePercentSum>
+                            <debtDueOtherSum>0.00</debtDueOtherSum>
+                            <debtDueStartDate>2022-04-30</debtDueStartDate>
+                        </DebtDue>
+                        <DebtOverdue>
+                            <debtOverdueSum>9263.45</debtOverdueSum>
+                            <debtOverdueMainSum>7696.11</debtOverdueMainSum>
+                            <debtOverduePercentSum>1567.34</debtOverduePercentSum>
+                            <debtOverdueOtherSum>0.00</debtOverdueOtherSum>
+                            <debtOverdueStartDate>2022-04-30</debtOverdueStartDate>
+                            <mainMissDate>2022-04-30</mainMissDate>
+                            <percentMissDate>2022-04-30</percentMissDate>
+                            <missDuration>30</missDuration>
+                            <repaidMissDuration>0</repaidMissDuration>
+                        </DebtOverdue>
+                        <Payment>
+                            <paymentSum>9263.45</paymentSum>
+                            <paymentMainSum>7729.20</paymentMainSum>
+                            <paymentPercentSum>1534.25</paymentPercentSum>
+                            <paymentOtherSum>0.00</paymentOtherSum>
+                            <totalSum>9263.45</totalSum>
+                            <totalMainSum>7729.20</totalMainSum>
+                            <totalPercentSum>1534.25</totalPercentSum>
+                            <totalOtherSum>0.00</totalOtherSum>
+                            <date>2022-04-30</date>
+                            <sizeCode>3</sizeCode>
+                            <scheduleCode>3</scheduleCode>
+                            <payCurrency>RUB</payCurrency>
+                        </Payment>
+                    </Debt_group>
+                    <MonthlyPayment>
+                        <sum>9263</sum>
+                        <calcDate>2022-05-31</calcDate>
+                        <sumTotal>101804.57</sumTotal>
+                    </MonthlyPayment>
+                    <NonMonetarySource actualityDate="2026-03-18">
+                        <item>ЗАИМОДАВЕЦ ПЕРЕДАЕТ В СОБСТВЕННОСТЬ ЗАЕМЩИКУ ТОВАР (МЕДИЦИНСКОЕ ОБОРУДОВАНИЕ), А ЗАЕМЩИК ОБЯЗУЕТСЯ ВЕРНУТЬ ЗАИМОДАВЦУ РАВНОЕ КОЛИЧЕСТВО ТАКОГО ЖЕ ТОВАРА</item>
+                        <code>3.11</code>
+                        <date>2022-01-31</date>
+                        <propertyId>3346765</propertyId>
+                    </NonMonetarySource>
+                    <ConfidentionalPart>
+                        <Acquirerinfo />
+                        <Accounting actualityDate="2026-03-18">
+                            <exist_0 />
+                            <sum>11068.00</sum>
+                            <currency>RUB</currency>
+                            <minInterest>20.00</minInterest>
+                            <maxInterest>21.00</maxInterest>
+                            <supportExist_1 />
+                            <supportInfo>льготное кредитование малого бизнеса</supportInfo>
+                            <calcDate>2022-05-31</calcDate>
+                            <unaccountedSum>50000.00</unaccountedSum>
+                            <unaccountedCurrency>RUB</unaccountedCurrency>
+                        </Accounting>
+                    </ConfidentionalPart>
+                </CreditRecord>
+                <DebtBurdenInfo actualityDate="2026-03-18" ownerId="0">
+                    <loadRange>1</loadRange>
+                    <loadCalcDate>2022-01-25</loadCalcDate>
+                    <incomeInfo>1</incomeInfo>
+                    <incomeInfoSource>1</incomeInfoSource>
+                    <loadFact_1 />
+                    <loadCalculationFact_1 />
+                    <dealUid>cbe07fb1-6af7-11f1-8000-010000000000-7</dealUid>
+                </DebtBurdenInfo>
+            </MainPart>
+            <InformationalPart>
+                <Application actualityDate="2026-03-18" ownerId="0">
+                    <role>1</role>
+                    <sum>100000.00</sum>
+                    <currency>RUB</currency>
+                    <uid>cbe07fb1-6af7-11f1-8000-010000000000-7</uid>
+                    <applicationDate>2022-01-22</applicationDate>
+                    <sourceCode>1</sourceCode>
+                    <wayCode>6</wayCode>
+                    <stageEndDate>2025-06-05</stageEndDate>
+                    <purposeCode>15</purposeCode>
+                    <stageCode>1</stageCode>
+                    <stageDate>2025-06-05</stageDate>
+                    <applicationCode>6</applicationCode>
+                    <num>100</num>
+                    <platformExist_0 />
+                </Application>
+                <Application actualityDate="2026-03-18" ownerId="0">
+                    <role>1</role>
+                    <sum>100000.00</sum>
+                    <currency>RUB</currency>
+                    <uid>cbe07fb1-6af7-11f1-8000-010000000000-7</uid>
+                    <applicationDate>2025-06-05</applicationDate>
+                    <sourceCode>1</sourceCode>
+                    <wayCode>6</wayCode>
+                    <approvalEndDate>2025-07-05</approvalEndDate>
+                    <stageEndDate>2025-07-05</stageEndDate>
+                    <purposeCode>15</purposeCode>
+                    <stageCode>2</stageCode>
+                    <stageDate>2025-06-05</stageDate>
+                    <applicationCode>6</applicationCode>
+                    <num>100</num>
+                    <loanSum>100000.00</loanSum>
+                    <loanCurrency>RUB</loanCurrency>
+                    <platformExist_0 />
+                </Application>
+                <Application actualityDate="2026-03-18" ownerId="0">
+                    <role>1</role>
+                    <sum>100000.00</sum>
+                    <currency>RUB</currency>
+                    <uid>cbe07fb1-6af7-11f1-8000-010000000000-7</uid>
+                    <applicationDate>2022-01-22</applicationDate>
+                    <sourceCode>1</sourceCode>
+                    <wayCode>6</wayCode>
+                    <approvalEndDate>2022-02-23</approvalEndDate>
+                    <purposeCode>15</purposeCode>
+                    <stageCode>5</stageCode>
+                    <stageDate>2022-01-26</stageDate>
+                    <applicationCode>6</applicationCode>
+                    <num>22216664799</num>
+                    <loanSum>100000.00</loanSum>
+                    <loanCurrency>RUB</loanCurrency>
+                    <platformExist_0 />
+                </Application>
+                <Participation actualityDate="2026-03-18" ownerId="0">
+                    <role>2</role>
+                    <uid>cbe07fb1-6af7-11f1-8000-010000000000-7</uid>
+                    <fundDate>2022-01-31</fundDate>
+                    <overdueExist_0 />
+                    <stopExist_0 />
+                </Participation>
+                <ProhibitionsInfo>
+                    <prohibitionNoData />
+                </ProhibitionsInfo>
+                <FL_ProhibitionsInfo>
+                    <FL_Info>
+                        <lastName>АБРИКОСОВ</lastName>
+                        <firstName>ГЕНАДИЙ</firstName>
+                        <middleName>СМП</middleName>
+                        <birthDate>1991-12-08</birthDate>
+                        <taxNum>419526036529</taxNum>
+                    </FL_Info>
+                    <CurrentProhibitionsInfo>
+                        <prohibitionNoData />
+                    </CurrentProhibitionsInfo>
+                    <HistoryProhibitionsInfo>
+                        <historyProhibitionNoData />
+                    </HistoryProhibitionsInfo>
+                    <QcbInfo>
+                        <qcbStateNum>077-00010-002</qcbStateNum>
+                        <qcbName>Общество с ограниченной ответственностью «Бюро кредитных историй КредитИнфо»</qcbName>
+                    </QcbInfo>
+                </FL_ProhibitionsInfo>
+            </InformationalPart>
+            <SourcesInfo>
+                <Source ownerId="0" ownership="true" sourceCode="2" />
+            </SourcesInfo>
+        </Report>
+    </BODY>
+</RESPONSE>

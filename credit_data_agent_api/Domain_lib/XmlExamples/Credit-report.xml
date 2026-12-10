@@ -1,0 +1,879 @@
+<package>
+	<bureau-credit-report>
+		<Report>
+			<TitlePart>
+				<FL_TitlePart>
+					<FL_Name actualityDate="2021-12-09" creationDate="2023-02-20" ownerId="0">
+						<lastName>ИВАНОВА</lastName>
+						<firstName>АННА</firstName>
+						<middleName>ИВАНОВНА</middleName>
+					</FL_Name>
+					<FL_Name actualityDate="2021-12-09" creationDate="2023-02-20" ownerId="1000">
+						<lastName>ИВАНОВА</lastName>
+						<firstName>АННА</firstName>
+						<middleName>ИВАНОВНА</middleName>
+					</FL_Name>
+					<FL_PrevName actualityDate="2021-12-09" creationDate="2023-02-20" ownerId="0">
+						<lastName>ПЕТРОВА</lastName>
+						<firstName>АННА</firstName>
+						<middleName>ИВАНОВНА</middleName>
+						<date>2020-08-27</date>
+					</FL_PrevName>
+					<FL_PrevName actualityDate="2021-12-09" creationDate="2023-02-20" ownerId="1000">
+						<lastName>ПЕТРОВА</lastName>
+						<firstName>АННА</firstName>
+						<middleName>ИВАНОВНА</middleName>
+						<date>2020-08-27</date>
+					</FL_PrevName>
+					<FL_Birth actualityDate="2021-12-09" creationDate="2023-02-20" ownerId="0">
+						<birthDate>1975-06-25</birthDate>
+						<countryCode>643</countryCode>
+						<birthPlace>МОСКВА</birthPlace>
+					</FL_Birth>
+					<FL_Birth actualityDate="2021-12-09" creationDate="2023-02-20" ownerId="1000">
+						<birthDate>1975-06-25</birthDate>
+						<countryCode>643</countryCode>
+						<birthPlace>МОСКВА</birthPlace>
+					</FL_Birth>
+					<FL_Doc actualityDate="2021-12-09" creationDate="2023-03-20" ownerId="0">
+						<countryCode>643</countryCode>
+						<docCode>21</docCode>
+						<docSeries>4514</docSeries>
+						<docNum>125105</docNum>
+						<issueDate>2020-08-27</issueDate>
+						<docIssuer>ОТДЕЛОМ УФМС РОССИИ ПО Г МОСКВЕ ПО РАЙОНУ СОКОЛЬНИКИ</docIssuer>
+						<deptCode>770-002</deptCode>
+						<endDate>2030-04-20</endDate>
+						<foreignerCode>3</foreignerCode>
+					</FL_Doc>
+					<FL_Doc actualityDate="2021-12-09" creationDate="2023-03-20" ownerId="1000">
+						<countryCode>643</countryCode>
+						<docCode>21</docCode>
+						<docSeries>4514</docSeries>
+						<docNum>125105</docNum>
+						<issueDate>2020-08-27</issueDate>
+						<docIssuer>ОТДЕЛОМ УФМС РОССИИ ПО Г МОСКВЕ ПО РАЙОНУ СОКОЛЬНИКИ</docIssuer>
+						<deptCode>770-002</deptCode>
+						<endDate>2030-04-20</endDate>
+						<foreignerCode>3</foreignerCode>
+					</FL_Doc>
+					<FL_PrevDoc actualityDate="2021-12-09" creationDate="2023-02-20" ownerId="0">
+						<countryCode>643</countryCode>
+						<docCode>21</docCode>
+						<docSeries>4510</docSeries>
+						<docNum>257477</docNum>
+						<issueDate>2005-05-12</issueDate>
+						<docIssuer>ОВД № 1 ПО Г. МОСКВЕ</docIssuer>
+						<deptCode>770-001</deptCode>
+						<endDate>2020-04-20</endDate>
+					</FL_PrevDoc>
+					<FL_PrevDoc actualityDate="2021-12-09" creationDate="2023-02-20" ownerId="1000">
+						<countryCode>643</countryCode>
+						<docCode>21</docCode>
+						<docSeries>4510</docSeries>
+						<docNum>257477</docNum>
+						<issueDate>2005-05-12</issueDate>
+						<docIssuer>ОВД № 1 ПО Г. МОСКВЕ</docIssuer>
+						<deptCode>770-001</deptCode>
+						<endDate>2020-04-20</endDate>
+					</FL_PrevDoc>
+					<FL_Tax actualityDate="2021-12-09" creationDate="2023-02-20" ownerId="0">
+						<TaxNum_group>
+							<taxCode>1</taxCode>
+							<taxNum>770204893145</taxNum>
+						</TaxNum_group>
+						<innChecked_1/>
+						<regNum>1027700067328</regNum>
+						<specialMode_0/>
+					</FL_Tax>
+					<FL_Tax actualityDate="2021-12-09" creationDate="2023-02-20" ownerId="1000">
+						<TaxNum_group>
+							<taxCode>1</taxCode>
+							<taxNum>770204893145</taxNum>
+						</TaxNum_group>
+						<innChecked_1/>
+						<regNum>1027700067328</regNum>
+						<specialMode_0/>
+					</FL_Tax>
+					<FL_Social actualityDate="2021-12-09" creationDate="2023-02-20" ownerId="0">
+						<socialNum>11134682511</socialNum>
+					</FL_Social>
+					<FL_Social actualityDate="2021-12-09" creationDate="2023-02-20" ownerId="1000">
+						<socialNum>11134682511</socialNum>
+					</FL_Social>
+				</FL_TitlePart>
+			</TitlePart>
+			<MainPart>
+				<AddrReg actualityDate="2021-12-09" creationDate="2023-02-20" ownerId="0">
+					<code>1</code>
+					<postCode>107113</postCode>
+					<countryCode>643</countryCode>
+					<countryOther>ДРУГАЯ СТРАНА</countryOther>
+					<regStateNum>232facc2-1d53-4913-ba48-f754bcf4c660</regStateNum>
+					<locationCode>45000000000</locationCode>
+					<locationOther>Другой населенный пункт</locationOther>
+					<street>УЛ МАЛЕНКОВСКАЯ</street>
+					<house>5</house>
+					<estate>3</estate>
+					<block>1</block>
+					<build>4</build>
+					<apart>80</apart>
+					<date>1995-02-19</date>
+					<dept>ОВД 1</dept>
+					<deptCode>111-115</deptCode>
+				</AddrReg>
+				<AddrFact actualityDate="2021-12-09" creationDate="2023-02-20" ownerId="0">
+					<postCode>105005</postCode>
+					<countryCode>643</countryCode>
+					<countryOther>ДРУГАЯ СТРАНА</countryOther>
+					<regStateNum>9cf3a162-62d4-480a-a019-f87d64dfbe8c</regStateNum>
+					<locationCode>45000000000</locationCode>
+					<locationOther>Другой населенный пункт</locationOther>
+					<street>УЛ ЛАДОЖСКАЯ</street>
+					<house>7</house>
+					<estate>1</estate>
+					<block>2</block>
+					<build>3</build>
+					<apart>11</apart>
+				</AddrFact>
+				<AddrOld actualityDate="2021-12-09" creationDate="2023-02-20" ownerId="0">
+					<addressCode>1</addressCode>
+					<address>УЛ. ЛАДОЖСКАЯ д.4 кв.234</address>
+				</AddrOld>
+				<Contact actualityDate="2021-12-09" creationDate="2023-02-20" ownerId="0">
+					<Phone_group>
+						<phone>+7(915)2524173</phone>
+						<phoneComment>Мобильный</phoneComment>
+					</Phone_group>
+					<email>ivanova_anniv@mail.ru</email>
+				</Contact>
+				<IndividualEntrepreneur actualityDate="2021-12-09" creationDate="2023-02-20" ownerId="0">
+					<regNum>314505309901021</regNum>
+					<date>2006-11-15</date>
+				</IndividualEntrepreneur>
+				<Capacity actualityDate="2021-12-09" creationDate="2023-02-20" ownerId="0">
+					<code>5</code>
+					<LegalCapacity_group>
+						<legalCapacityDate>2021-01-11</legalCapacityDate>
+						<legalCapacityDecisionNum>2-4993/21</legalCapacityDecisionNum>
+						<legalCapacityCourtName>СЕМЕНОВСКИЙ РАЙОННЫЙ СУД Г МОСКВЫ</legalCapacityCourtName>
+					</LegalCapacity_group>
+				</Capacity>
+				<Bankruptcy actualityDate="2021-12-09" creationDate="2023-02-20" ownerId="1000">
+					<Date_group>
+						<date>2021-01-11</date>
+						<stage>1</stage>
+						<link>https://bankrot.fedresurs.ru/bankrupts</link>
+					</Date_group>
+					<Date_group>
+						<date>2021-11-11</date>
+						<stage>1</stage>
+						<link>https://bankrot.fedresurs.ru/bankrupts</link>
+					</Date_group>
+					<!--<illegalActExist_0/>-->
+					<illegalActExist_1/>
+					<illegalActDate>2021-11-29</illegalActDate>
+					<illegalActDate>2021-12-29</illegalActDate>
+					<!--<fakeActExist_0/>-->
+					<fakeActExist_1/>
+					<fakeActDate>2021-11-30</fakeActDate>
+					<fakeActDate>2021-12-30</fakeActDate>
+					<info>некие дополнительные сведения</info>
+				</Bankruptcy>
+				<BankruptcyEnd actualityDate="2021-12-09" creationDate="2023-02-20" ownerId="1000">
+					<!--<bankruptcyEndFact_0/>
+               <resumeDate>2021-12-10</resumeDate> -->
+					<bankruptcyEndFact_1/>
+					<completionDate>2021-12-01</completionDate>
+					<!--<settlementExist_0/>-->
+					<settlementExist_1/>
+					<settlementDate>2021-12-08</settlementDate>
+				</BankruptcyEnd>
+				<IndividualBorrowerRating>
+					<ratingValue>45</ratingValue>
+					<calcDate>2023-02-04</calcDate>
+					<FactorCode_group>
+						<factorCode>9</factorCode>
+						<factorPortion>10.9</factorPortion>
+					</FactorCode_group>
+					<FactorCode_group>
+						<factorCode>10</factorCode>
+						<factorPortion>12.3</factorPortion>
+					</FactorCode_group>
+					<causeCode>1</causeCode>
+				</IndividualBorrowerRating>
+				<CreditRecord ownerId="0" lastUpdateInfoDate="2023-02-20">
+					<DealUid actualityDate="2023-03-20">
+						<uid>a78d58ef-a4d3-11ea-947a-e93dabdcb4ce-c</uid>
+						<num>61754111198</num>
+						<refUid>a78d58ef-a4d3-11ea-947a-e93dabdcb4ce-c</refUid>
+						<openDate>2022-01-31</openDate>
+					</DealUid>
+					<Deal actualityDate="2023-02-20">
+						<role>1</role>
+						<code>1</code>
+						<kindCode>99</kindCode>
+						<purposeCode>15</purposeCode>
+						<purposeCode>1</purposeCode>
+						<!--<consumerExist_0/>-->
+						<consumerExist_1/>
+						<cardExist_0/>
+						<!--<cardExist_1/>-->
+						<novationExist_0/>
+						<!--<novationExist_1/>-->
+						<endDate>2023-01-31</endDate>
+						<creditorCode>1</creditorCode>
+						<!--<partialExist_0/>-->
+						<partialExist_1/>
+						<transferUid>a28d36ef-a4b3-12ea-957b-e13dabdcb6ce-c</transferUid>
+						<!--<creditLineExist_0/>-->
+						<creditLineExist_1/>
+						<creditLineCode>1</creditLineCode>
+						<floatRateExist_0/>
+						<!--<floatRateExist_1/>-->
+						<partialTransferExist_0/>
+						<!--<partialTransferExist_1/>-->
+						<startDate>2022-01-31</startDate>
+						<repaymentFact_0/>
+						<!--<repaymentFact_1/>-->
+						<transferFact_0/>
+						<!--<transferFact_1/>-->
+						<partnerFinancingFact_0/>
+						<!--<partnerFinancingFact_1/>-->
+					</Deal>
+					<Amount actualityDate="2023-02-20">
+						<sum>100000.00</sum>
+						<currency>RUB</currency>
+						<calcDate>2022-01-31</calcDate>
+					</Amount>
+					<AmountInfo actualityDate="2023-02-20">
+						<securitySum>100000.00</securitySum>
+						<securityCurrency>RUB</securityCurrency>
+						<securityTypeCode>1</securityTypeCode>
+						<calcDate>2022-01-30</calcDate>
+						<securityUid>a78d58ef-a4d3-11ea-947a-e93dabdcb4ce-c</securityUid>
+						<liabilityLimit>100000</liabilityLimit>
+					</AmountInfo>
+					<JointDebtors actualityDate="2023-02-20">
+						<num>2</num>
+					</JointDebtors>
+					<PaymentTerms actualityDate="2023-02-20">
+						<mainPaySum>7729.20</mainPaySum>
+						<mainPayDate>2023-02-28</mainPayDate>
+						<percentPaySum>1534.25</percentPaySum>
+						<percentPayDate>2023-02-28</percentPayDate>
+						<freqCode>3</freqCode>
+					</PaymentTerms>
+					<TotalCost actualityDate="2023-02-20">
+						<minPercentCost>19.998</minPercentCost>
+						<minCost>111068.00</minCost>
+						<calcDate>2022-01-31</calcDate>
+						<maxPercentCost>21.000</maxPercentCost>
+						<maxCost>111638.00</maxCost>
+						<maxPercentCash>20.997</maxPercentCash>
+						<maxPercentCashless>20.000</maxPercentCashless>
+					</TotalCost>
+					<ContractChanges actualityDate="2023-02-20">
+						<changeDate>2022-04-05</changeDate>
+						<code>3</code>
+						<specialCode>7</specialCode>
+						<otherDesc>Иное изменение договора</otherDesc>
+						<startDate>2022-04-05</startDate>
+						<endDate>2022-05-05</endDate>
+						<actualEndDate>2022-05-05</actualEndDate>
+						<endCode>2</endCode>
+						<currencyRate>69.1500</currencyRate>
+					</ContractChanges>
+					<ContractTermsChanges actualityDate="2023-02-20">
+						<termsChangeCode>1</termsChangeCode>
+						<termsChangeDesc>Изменение валюты договора</termsChangeDesc>
+						<changingDate>2022-04-05</changingDate>
+					</ContractTermsChanges>
+					<Fund actualityDate="2023-02-20">
+						<date>2022-01-31</date>
+						<num>1</num>
+						<startSum>100000.00</startSum>
+					</Fund>
+					<Debt_group>
+						<lastPayExist_0/>
+						<!--<lastPayExist_1/>-->
+						<calcDate>2022-02-20</calcDate>
+						<Debt>
+							<debtSum>101804.55</debtSum>
+							<debtMainSum>92270.80</debtMainSum>
+							<debtPercentSum>9533.75</debtPercentSum>
+							<debtOtherSum>0.00</debtOtherSum>
+							<!--<graceUnconfExist_0/>-->
+							<graceUnconfExist_1/>
+						</Debt>
+						<DebtDue>
+							<debtDueSum>92541.10</debtDueSum>
+							<debtDueMainSum>84574.69</debtDueMainSum>
+							<debtDuePercentSum>7966.41</debtDuePercentSum>
+							<debtDueOtherSum>0.00</debtDueOtherSum>
+							<debtDueStartDate>2022-01-31</debtDueStartDate>
+						</DebtDue>
+						<DebtOverdue>
+							<debtOverdueSum>9263.45</debtOverdueSum>
+							<debtOverdueMainSum>7696.11</debtOverdueMainSum>
+							<debtOverduePercentSum>1567.34</debtOverduePercentSum>
+							<debtOverdueOtherSum>0.00</debtOverdueOtherSum>
+							<debtOverdueStartDate>2022-03-31</debtOverdueStartDate>
+							<mainMissDate>2022-03-31</mainMissDate>
+							<percentMissDate>2022-03-31</percentMissDate>
+							<missDuration>31</missDuration>
+							<repaidMissDuration>0</repaidMissDuration>
+						</DebtOverdue>
+						<Payment>
+							<paymentSum>9263.45</paymentSum>
+							<paymentMainSum>7729.20</paymentMainSum>
+							<paymentPercentSum>1534.25</paymentPercentSum>
+							<paymentOtherSum>0.00</paymentOtherSum>
+							<totalSum>9263.45</totalSum>
+							<totalMainSum>7729.20</totalMainSum>
+							<totalPercentSum>1534.25</totalPercentSum>
+							<totalOtherSum>0.00</totalOtherSum>
+							<date>2023-02-28</date>
+							<sizeCode>1</sizeCode>
+							<scheduleCode>2</scheduleCode>
+							<lastMissPaySum>0.00</lastMissPaySum>
+							<paySum24>0.00</paySum24>
+						</Payment>
+					</Debt_group>
+					<MonthlyPayment>
+						<sum>0</sum>
+						<calcDate>2023-01-31</calcDate>
+						<sumTotal>111068.00</sumTotal>
+					</MonthlyPayment>
+					<NonMonetarySource actualityDate="2023-02-20">
+						<item>Заимодавец передает в собственность Заемщику товар (медицинское оборудование), а Заемщик обязуется вернуть Заимодавцу равное количество такого же Товара</item>
+						<code>3.11</code>
+						<date>2023-01-31</date>
+						<propertyId>330.32.50.21.112</propertyId>
+					</NonMonetarySource>
+					<NonMonetarySubject actualityDate="2023-02-20">
+						<item>Заимодавец передает в собственность Заемщику товар (медицинское оборудование), а Заемщик обязуется вернуть Заимодавцу равное количество такого же Товара</item>
+						<fulfillment>За пользование Товаром Заемщик обязуется уплатить Заимодавцу проценты. Проценты начисляются на стоимость Товара из расчета 10 процентов годовых</fulfillment>
+						<!-- <fulfillmentFailExist_0/> -->
+						<fulfillmentFailExist_1/>
+						<сode>3.11</сode>
+					</NonMonetarySubject>
+					<Collateral_group actualityDate="2023-02-20">
+						<propertyId>63:35:0914551:3714</propertyId>
+						<Collateral>
+							<code>1.3</code>
+							<date>2022-01-31</date>
+							<SumGroup>
+								<sum>12000000.00</sum>
+								<currency>RUB</currency>
+								<assessDate>2022-01-15</assessDate>
+								<priceCode>1</priceCode>
+							</SumGroup>
+							<collateralEndDate>2023-02-07</collateralEndDate>
+							<collateralFactEndDate>2022-02-14</collateralFactEndDate>
+							<endReason>3</endReason>
+							<contractTotalSum>300000.00</contractTotalSum>
+							<contractCount>1</contractCount>
+							<location>45000000000</location>
+							<actualCost>13500000.00</actualCost>
+							<calcDate>2022-02-03</calcDate>
+						</Collateral>
+						<Insurance>
+							<franchiseExist_1/>
+							<startDate>2022-01-31</startDate>
+							<insuranceEndDate>2023-02-07</insuranceEndDate>
+							<insuranceFactEndDate>2022-02-14</insuranceFactEndDate>
+							<endCode>99</endCode>
+						</Insurance>
+					</Collateral_group>
+					<Warranty actualityDate="2023-02-20">
+						<uid>a78d58ef-a4d3-11ea-947a-e93dabdcb4ce-c</uid>
+						<sum>300000.00</sum>
+						<currency>RUB</currency>
+						<openDate>2023-01-31</openDate>
+						<endDate>2025-12-07</endDate>
+						<factEndDate>2023-02-14</factEndDate>
+						<endCode>99</endCode>
+					</Warranty>
+					<Guarantee actualityDate="2023-02-20">
+						<uid>a78d58ef-a4d3-11ea-947a-e93dabdcb4ce-c</uid>
+						<sum>150000.00</sum>
+						<currency>RUB</currency>
+						<openDate>2022-02-20</openDate>
+						<endDate>2025-12-07</endDate>
+						<factEndDate>2022-03-10</factEndDate>
+						<endCode>2</endCode>
+					</Guarantee>
+					<ProvisionPayment actualityDate="2023-02-20">
+						<code>2</code>
+						<date>2023-02-13</date>
+						<sum>150000.00</sum>
+					</ProvisionPayment>
+					<WarrantyReturn actualityDate="2023-02-20">
+						<sum>9263.45</sum>
+						<paidSum>9263.45</paidSum>
+						<compliance_0/>
+						<!--<compliance_1/> -->
+						<calcDate>2023-02-20</calcDate>
+					</WarrantyReturn>
+					<ContractEnd>
+						<date>2023-02-20</date>
+						<code>3</code>
+					</ContractEnd>
+					<Court actualityDate="2023-02-20">
+						<actExist_1/>
+						<date>2023-02-12</date>
+						<num>2-2-9066/21</num>
+						<actResolution>99</actResolution>
+						<!--<actStartExist_0/>-->
+						<actStartExist_1/>
+						<lawsuitCode>3</lawsuitCode>
+						<sumTotal>300000.00</sumTotal>
+						<info>некие дополнительные сведения</info>
+					</Court>
+					<SourceBankruptcy actualityDate="2023-02-20">
+						<debtSum>150000.00</debtSum>
+						<startDate>2022-02-01</startDate>
+						<debtEndSum>98000.00</debtEndSum>
+						<endDate>2022-03-01</endDate>
+						<debtLastPaySum>56000.00</debtLastPaySum>
+						<lastPayDate>2022-02-28</lastPayDate>
+						<ownerChangeExist_0/>
+						<!--<ownerChangeExist_1/>-->
+						<!--<obligationEndExist_0/>-->
+						<obligationEndExist_1/>
+						<obligationEndCode>6</obligationEndCode>
+						<currency>RUB</currency>
+					</SourceBankruptcy>
+					<SourceLiquidation actualityDate="2023-02-20">
+						<debtSum>150000.00</debtSum>
+						<startDate>2023-02-01</startDate>
+						<debtEndSum>98000.00</debtEndSum>
+						<endDate>2022-04-30</endDate>
+						<debtLastPaySum>56000.00</debtLastPaySum>
+						<lastPayDate>2022-03-31</lastPayDate>
+						<ownerChangeExist_0/>
+						<obligationEndExist_1/>
+						<obligationEndCode>6</obligationEndCode>
+						<currency>RUB</currency>
+					</SourceLiquidation>
+					<StopSend>
+						<code>1</code>
+						<date>2023-02-05</date>
+					</StopSend>
+					<ConfidentionalPart>
+						<OrgAcquirer>
+							<code>1</code>
+							<regRusExist_0/>
+							<!-- <regRusExist_1/> -->
+							<fullName>Акционерное общество "Банк Русский Стандарт"</fullName>
+							<shortName>АО "Банк Русский Стандарт"</shortName>
+							<otherName>Joint Stock Company "Russian Standard Bank"</otherName>
+							<lei>549300F4ZEG3A9JDGZ08</lei>
+							<regNum>1027739210630</regNum>
+							<TaxNum_group>
+								<taxCode>1</taxCode>
+								<taxNum>7707056547</taxNum>
+							</TaxNum_group>
+							<TaxNum_group>
+								<taxCode>1</taxCode>
+								<taxNum>7707056522</taxNum>
+							</TaxNum_group>
+							<date>2002-10-03</date>
+						</OrgAcquirer>
+						<ServiceOrg actualityDate="2023-02-20">
+							<regRusExist_1/>
+							<fullName>АКЦИОНЕРНОЕ ОБЩЕСТВО «АЛЬФА-БАНК»</fullName>
+							<shortName>АО «АЛЬФА-БАНК»</shortName>
+							<otherName>Joint Stock Company «ALFA-BANK»</otherName>
+							<regNum>1027700067328</regNum>
+							<TaxNum_group>
+								<taxCode>1</taxCode>
+								<taxNum>7728168971</taxNum>
+							</TaxNum_group>
+							<TaxNum_group>
+								<taxCode>1</taxCode>
+								<taxNum>7728168933</taxNum>
+							</TaxNum_group>
+							<TaxNum_group>
+								<taxCode>1</taxCode>
+								<taxNum>7728168922</taxNum>
+							</TaxNum_group>
+							<date>2021-12-07</date>
+							<endDate>2024-12-07</endDate>
+							<issuerName>АО «АЛЬФА-БАНК»</issuerName>
+							<issuerRegNum>1027700067328</issuerRegNum>
+						</ServiceOrg>
+						<Accounting actualityDate="2023-02-20">
+							<!--<exist_0/>
+                     <sum>300000.00</sum>-->
+							<exist_1/>
+							<minInterest>19.00</minInterest>
+							<maxInterest>21.00</maxInterest>
+							<!--<supportExist_0/>-->
+							<supportExist_1/>
+							<supportInfo>Льготное кредитование малого бизнеса</supportInfo>
+							<calcDate>2022-01-31</calcDate>
+						</Accounting>
+					</ConfidentionalPart>
+				</CreditRecord>
+				<DebtBurdenInfo actualityDate="2021-12-09" ownerId="0">
+					<loadRange>1</loadRange>
+					<loadCalcDate>2022-01-25</loadCalcDate>
+					<incomeInfo>3</incomeInfo>
+					<incomeInfoSource>1</incomeInfoSource>
+					<loadFact_0/>
+					<!--<loadFact_1/>-->
+					<!--<loadCalculationFact_0/>-->
+					<loadCalculationFact_1/>
+					<dealUid>a78d58ef-a4d3-11ea-947a-e93dabdcb4ce-c</dealUid>
+				</DebtBurdenInfo>
+				<Collection actualityDate="2021-12-09" ownerId="0">
+					<code>1</code>
+					<courtName>СУДЕБНЫЙ УЧАСТОК 54 ЛОСИНООСТРОВСКОГО РАЙОНА Г МОСКВЫ</courtName>
+					<actNum>2-204/2021-54</actNum>
+					<actDate>2023-11-29</actDate>
+					<actResolution>99</actResolution>
+					<!-- <actResolutionOld>Суд обязал выплачивать алименты</actResolutionOld> -->
+					<execDocNum>ФС0161223213</execDocNum>
+					<endDate>2031-04-15</endDate>
+					<periodSum>15000.00</periodSum>
+					<totalSum>0.00</totalSum>
+					<calcDate>2021-11-28</calcDate>
+					<freqCode>3</freqCode>
+					<currency>RUB</currency>
+				</Collection>
+			</MainPart>
+			<AdditionalPart>
+				<OrgSource ownerId="0">
+					<code>1</code>
+					<regRusExist_0/>
+					<!-- <regRusExist_1/> -->
+					<fullName>АКЦИОНЕРНОЕ ОБЩЕСТВО «АЛЬФА-БАНК»</fullName>
+					<shortName>АО «АЛЬФА-БАНК»</shortName>
+					<otherName>Joint Stock Company «ALFA-BANK»</otherName>
+					<lei>253400QWEQNERA6RJS29</lei>
+					<sourceDateStart>2002-04-12</sourceDateStart>
+					<regNum>1027739210630</regNum>
+					<TaxNum_group>
+						<taxCode>1</taxCode>
+						<taxNum>7707056547</taxNum>
+					</TaxNum_group>
+					<TaxNum_group>
+						<taxCode>1</taxCode>
+						<taxNum>7707056522</taxNum>
+					</TaxNum_group>
+					<beginDateSourceBankruptcy>2021-12-22</beginDateSourceBankruptcy>
+					<endDateSourceBankruptcy>2021-12-05</endDateSourceBankruptcy>
+					<beginDateSourceLiquidation>2021-11-22</beginDateSourceLiquidation>
+					<endDateSourceLiquidation>2021-12-06</endDateSourceLiquidation>
+				</OrgSource>
+				<PersonSource ownerId="500">
+					<lastName>БЕЛОВ</lastName>
+					<firstName>АЛЕКСАНДР</firstName>
+					<middleName>ИВАНОВИЧ</middleName>
+					<birthDate>1955-07-25</birthDate>
+					<birthPlace>Г ЛЕНИНГРАД</birthPlace>
+					<docCode>21</docCode>
+					<docOtherName>ДРУГОЙ ДОКУМЕНТ</docOtherName>
+					<docSeries>4055</docSeries>
+					<docNum>018335</docNum>
+					<issueDate>2004-02-03</issueDate>
+					<docIssuer>60 ОТДЕЛОМ МИЛИЦИИ ВАСИЛЕОСТРОВСКОГО РАЙОНА САНКТ-ПЕТЕРБУРГА</docIssuer>
+					<deptCode>782-060</deptCode>
+					<regNum>780204983683</regNum>
+				</PersonSource>
+				<ArbitrationManagerSource ownerId="1000">
+					<lastName>ПЕТРОВ</lastName>
+					<firstName>ИВАН</firstName>
+					<middleName>ПЕТРОВИЧ</middleName>
+					<birthDate>1969-05-22</birthDate>
+					<birthPlace>Г МОСКВА</birthPlace>
+					<sroName>Ассоциация арбитражных управляющих "ГАРАНТИЯ"</sroName>
+					<sroAddress>115088, Г. МОСКВА, УЛ. ДУБРОВСКАЯ 1-Я, Д. 13А, СТРОЕНИЕ 1, ЭТ. 3, КОМНАТА 20</sroAddress>
+					<acceptDate>2023-12-01</acceptDate>
+					<terminationDate>2023-12-31</terminationDate>
+					<TaxNum_group>
+						<taxCode>1</taxCode>
+						<taxNum>7727278019</taxNum>
+					</TaxNum_group>
+					<socialNum>156-798-959 42</socialNum>
+				</ArbitrationManagerSource>
+				<RequestInfo>
+					<requestKindCode>1</requestKindCode>
+					<responseDate>2023-02-23</responseDate>
+					<requestDate>2023-02-23</requestDate>
+					<requestGoal_group>
+						<requestGoalCode>1</requestGoalCode>
+					</requestGoal_group>
+					<requestGoal_group>
+						<requestGoalCode>3</requestGoalCode>
+					</requestGoal_group>
+					<requestSum>100000.0</requestSum>
+					<requestCurrency>RUB</requestCurrency>
+					<monitoringChangingFact_0/>
+					<OrgCustomer customerId="0">
+						<regRusExist_0/>
+						<!-- <regRusExist_1/> -->
+						<code>1</code>
+						<fullName>Акционерное общество "Банк Русский Стандарт"</fullName>
+						<shortName>АО "Банк Русский Стандарт"</shortName>
+						<otherName>Joint Stock Company "Russian Standard Bank"</otherName>
+						<lei>549300F4ZEG3A9JDGZ08</lei>
+						<regNum>1027739210630</regNum>
+						<TaxNum_group>
+							<taxCode>1</taxCode>
+							<taxNum>7707056547</taxNum>
+						</TaxNum_group>
+						<TaxNum_group>
+							<taxCode>1</taxCode>
+							<taxNum>7707056522</taxNum>
+						</TaxNum_group>
+					</OrgCustomer>
+				</RequestInfo>
+				<RequestInfo>
+					<requestKindCode>1</requestKindCode>
+					<responseDate>2023-03-23</responseDate>
+					<requestDate>2023-03-23</requestDate>
+					<requestGoal_group>
+						<requestGoalCode>1</requestGoalCode>
+					</requestGoal_group>
+					<requestGoal_group>
+						<requestGoalCode>3</requestGoalCode>
+					</requestGoal_group>
+					<requestSum>100000.0</requestSum>
+					<requestCurrency>RUB</requestCurrency>
+					<monitoringChangingFact_0/>
+					<PersonCustomer customerId="100">
+						<lastName>ИВАНОВ</lastName>
+						<firstName>ИВАН</firstName>
+						<middleName>ИВАНОВИЧ</middleName>
+						<birthDate>1965-07-25</birthDate>
+						<birthPlace>Г МОСКВА</birthPlace>
+						<regNum>345678901234567</regNum>
+						<TaxNum_group>
+							<taxCode>1</taxCode>
+							<taxNum>765432112312</taxNum>
+						</TaxNum_group>
+						<socialNum>11111111145</socialNum>
+						<docCode>21</docCode>
+						<docSeries>4567</docSeries>
+						<docNum>213456</docNum>
+						<issueDate>1980-07-25</issueDate>
+						<docIssuer>Отделом УФМС России по г. Москве по району Сокольники</docIssuer>
+						<deptCode>770-002</deptCode>
+					</PersonCustomer>
+				</RequestInfo>
+				<RequestInfo>
+					<requestKindCode>3</requestKindCode>
+					<responseDate>2023-04-23</responseDate>
+					<requestDate>2023-04-23</requestDate>
+					<requestGoal_group>
+						<requestGoalCode>1</requestGoalCode>
+					</requestGoal_group>
+					<requestGoal_group>
+						<requestGoalCode>3</requestGoalCode>
+					</requestGoal_group>
+					<requestSum>100000.0</requestSum>
+					<requestCurrency>RUB</requestCurrency>
+					<monitoringChangingFact_0/>
+					<PersonCustomer customerId="100">
+						<lastName>ИВАНОВ</lastName>
+						<firstName>ИВАН</firstName>
+						<middleName>ИВАНОВИЧ</middleName>
+						<birthDate>1965-07-25</birthDate>
+						<birthPlace>Г МОСКВА</birthPlace>
+						<regNum>345678901234567</regNum>
+						<TaxNum_group>
+							<taxCode>1</taxCode>
+							<taxNum>765432112312</taxNum>
+						</TaxNum_group>
+						<socialNum>11111111145</socialNum>
+						<docCode>21</docCode>
+						<docSeries>4567</docSeries>
+						<docNum>213456</docNum>
+						<issueDate>1980-07-25</issueDate>
+						<docIssuer>Отделом УФМС России по г. Москве по району Сокольники</docIssuer>
+						<deptCode>770-002</deptCode>
+					</PersonCustomer>
+				</RequestInfo>
+				<RequestInfo>
+					<requestKindCode>3</requestKindCode>
+					<responseDate>2023-06-23</responseDate>
+					<requestDate>2023-06-23</requestDate>
+					<requestGoal_group>
+						<requestGoalCode>1</requestGoalCode>
+					</requestGoal_group>
+					<requestGoal_group>
+						<requestGoalCode>3</requestGoalCode>
+					</requestGoal_group>
+					<requestSum>1000000.0</requestSum>
+					<requestCurrency>RUB</requestCurrency>
+					<monitoringChangingFact_0/>
+					<OrgCustomer customerId="0">
+						<regRusExist_0/>
+						<!-- <regRusExist_1/> -->
+						<code>1</code>
+						<fullName>Акционерное общество "Банк Русский Стандарт"</fullName>
+						<shortName>АО "Банк Русский Стандарт"</shortName>
+						<otherName>Joint Stock Company "Russian Standard Bank"</otherName>
+						<lei>549300F4ZEG3A9JDGZ08</lei>
+						<regNum>1027739210630</regNum>
+						<TaxNum_group>
+							<taxCode>1</taxCode>
+							<taxNum>7707056547</taxNum>
+						</TaxNum_group>
+						<TaxNum_group>
+							<taxCode>1</taxCode>
+							<taxNum>7707056522</taxNum>
+						</TaxNum_group>
+					</OrgCustomer>
+				</RequestInfo>
+				<RequestInfo>
+					<requestKindCode>2</requestKindCode>
+					<responseDate>2023-06-23</responseDate>
+					<requestDate>2023-06-23</requestDate>
+					<requestGoal_group>
+						<requestGoalCode>1</requestGoalCode>
+					</requestGoal_group>
+					<requestGoal_group>
+						<requestGoalCode>2</requestGoalCode>
+					</requestGoal_group>
+					<requestSum>1000000.0</requestSum>
+					<requestCurrency>RUB</requestCurrency>
+					<monitoringChangingFact_0/>
+					<OrgCustomer customerId="0">
+						<regRusExist_0/>
+						<!-- <regRusExist_1/> -->
+						<code>1</code>
+						<fullName>Акционерное общество "Банк Русский Стандарт"</fullName>
+						<shortName>АО "Банк Русский Стандарт"</shortName>
+						<otherName>Joint Stock Company "Russian Standard Bank"</otherName>
+						<lei>549300F4ZEG3A9JDGZ08</lei>
+						<regNum>1027739210630</regNum>
+						<TaxNum_group>
+							<taxCode>1</taxCode>
+							<taxNum>7707056547</taxNum>
+						</TaxNum_group>
+						<TaxNum_group>
+							<taxCode>1</taxCode>
+							<taxNum>7707056522</taxNum>
+						</TaxNum_group>
+					</OrgCustomer>
+				</RequestInfo>
+			</AdditionalPart>
+			<InformationalPart>
+				<Application actualityDate="2021-12-09" ownerId="0">
+					<role>1</role>
+					<sum>100000.00</sum>
+					<currency>RUB</currency>
+					<uid>a78d58ef-a4d3-11ea-947a-e93dabdcb4ce-c</uid>
+					<applicationDate>2022-01-22</applicationDate>
+					<sourceCode>1</sourceCode>
+					<wayCode>6</wayCode>
+					<approvalEndDate>2022-02-23</approvalEndDate>
+					<stageEndDate>2022-02-02</stageEndDate>
+					<purposeCode>15</purposeCode>
+					<purposeCode>1</purposeCode>
+					<stageCode>1</stageCode>
+					<stageDate>2022-01-23</stageDate>
+					<applicationCode>6</applicationCode>
+					<num>22216664799</num>
+					<loanSum>100000.00</loanSum>
+					<Reject>
+						<rejectDate>2022-01-26</rejectDate>
+						<rejectCode>3</rejectCode>
+						<rejectCode>1</rejectCode>
+					</Reject>
+				</Application>
+				<Participation actualityDate="2022-02-09" ownerId="0" acquirerId="3456">
+					<role>1</role>
+					<kindCode>99</kindCode>
+					<uid>a78d58ef-a4d3-11ea-947a-e93dabdcb4ce-c</uid>
+					<fundDate>2022-01-31</fundDate>
+					<overdueExist_0/>
+					<stopExist_0/>
+				</Participation>
+				<FL_ProhibitionsInfo>
+					<FL_Info>
+						<lastName>ИВАНОВА</lastName>
+						<firstName>АННА</firstName>
+						<middleName>ИВАНОВНА</middleName>
+						<birthDate>1975-06-25</birthDate>
+						<taxNum>770204893145</taxNum>
+					</FL_Info>
+					<CurrentProhibitionsInfo>
+						<ProhibitionInfo>
+							<prohibitionApplicationDate>2025-03-05</prohibitionApplicationDate>
+							<prohibitionApplicationTime>20:45:23+03:00</prohibitionApplicationTime>
+							<prohibitionDate>2025-03-06</prohibitionDate>
+							<prohibitionConditions>2</prohibitionConditions>
+							<prohibitionConditions>4</prohibitionConditions>
+						</ProhibitionInfo>
+					</CurrentProhibitionsInfo>
+					<HistoryProhibitionsInfo>
+						<HistoryProhibitionInfo>
+							<ProhibitionInfo>
+								<prohibitionApplicationDate>2025-03-01</prohibitionApplicationDate>
+								<prohibitionApplicationTime>11:31:23+03:00</prohibitionApplicationTime>
+								<prohibitionDate>2025-03-02</prohibitionDate>
+								<prohibitionConditions>1</prohibitionConditions>
+								<prohibitionConditions>3</prohibitionConditions>
+							</ProhibitionInfo>
+							<ProhibitionLiftingInfo>
+								<liftingApplicationDate>2025-03-04</liftingApplicationDate>
+								<liftingApplicationTime>15:13:12+03:00</liftingApplicationTime>
+								<liftingDate>2025-03-06</liftingDate>
+							</ProhibitionLiftingInfo>
+						</HistoryProhibitionInfo>
+					</HistoryProhibitionsInfo>
+					<QcbInfo>
+						<qcbStateNum>077-00010-002</qcbStateNum>
+						<qcbName>Общество с ограниченной ответственностью «Бюро кредитных историй КредитИнфо»</qcbName>
+					</QcbInfo>
+				</FL_ProhibitionsInfo>
+				<FL_ProhibitionsInfo>
+					<FL_Info>
+						<lastName>ИВАНОВА</lastName>
+						<firstName>АННА</firstName>
+						<middleName>ИВАНОВНА</middleName>
+						<birthDate>1975-06-25</birthDate>
+						<taxNum>770204893146</taxNum>
+					</FL_Info>
+					<CurrentProhibitionsInfo>
+						<ProhibitionInfo>
+							<prohibitionApplicationDate>2025-02-23</prohibitionApplicationDate>
+							<prohibitionApplicationTime>17:12:23+03:00</prohibitionApplicationTime>
+							<prohibitionDate>2025-02-24</prohibitionDate>
+							<prohibitionConditions>3</prohibitionConditions>
+						</ProhibitionInfo>
+					</CurrentProhibitionsInfo>
+					<HistoryProhibitionsInfo>
+						<HistoryProhibitionInfo>
+							<ProhibitionInfo>
+								<prohibitionApplicationDate>2025-02-26</prohibitionApplicationDate>
+								<prohibitionApplicationTime>11:31:23+03:00</prohibitionApplicationTime>
+								<prohibitionDate>2025-02-27</prohibitionDate>
+								<prohibitionConditions>1</prohibitionConditions>
+								<prohibitionConditions>3</prohibitionConditions>
+							</ProhibitionInfo>
+							<ProhibitionLiftingInfo>
+								<liftingApplicationDate>2025-02-26</liftingApplicationDate>
+								<liftingApplicationTime>15:13:12+03:00</liftingApplicationTime>
+								<liftingDate>2025-02-28</liftingDate>
+							</ProhibitionLiftingInfo>
+						</HistoryProhibitionInfo>
+					</HistoryProhibitionsInfo>
+					<QcbInfo>
+						<qcbStateNum>077-00010-002</qcbStateNum>
+						<qcbName>Общество с ограниченной ответственностью «Бюро кредитных историй КредитИнфо»</qcbName>
+					</QcbInfo>
+				</FL_ProhibitionsInfo>
+			</InformationalPart>
+			<SourcesInfo>
+				<Source ownerId="0" ownership="true" sourceCode="567"/>
+				<Source ownerId="1000" ownership="true" sourceCode="563"/>
+			</SourcesInfo>
+		</Report>
+	</bureau-credit-report>
+</package>

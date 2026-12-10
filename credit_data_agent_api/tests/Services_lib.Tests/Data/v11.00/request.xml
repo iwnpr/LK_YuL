@@ -1,0 +1,34 @@
+﻿<REQUEST version="11.00">
+	<HEADER>
+		<user>
+			<user_id>0</user_id>
+			<user_code>99</user_code>
+			<user_legal_entity>
+				<registered_in_rf>1</registered_in_rf>
+				<user_name>
+					<full_name>ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ «БЮРО КРЕДИТНЫХ ИСТОРИЙ КРЕДИТИНФО»</full_name>
+					<short_name>ООО «БЮРО КРЕДИТНЫХ ИСТОРИЙ КРЕДИТИНФО»</short_name>
+				</user_name>
+				<user_psrn>
+					<psrn_code>1</psrn_code>
+					<psrn>1057747734934</psrn>
+				</user_psrn>
+				<user_itn>
+					<itn_code>1</itn_code>
+					<itn>7719562097</itn>
+				</user_itn>
+			</user_legal_entity>
+		</user>
+		<request_date>29.08.2024</request_date>
+	</HEADER>
+	<BODY>
+		<RequestAttributes>
+			<ResponseCapabilities CreditReportDetalization="-1" SelfRequestInResponse="false" getReportWithAmp="true" getBailiffsServiceDebtInfo="true"/>
+			<RequestPurpose type="1"/>
+		</RequestAttributes>
+		<NaturalPersonSubject innChecked="true" IndividualTaxpayerNumber="679526036529" BirthDate="08.12.1992" CitizenshipCountryCode="643" PensionNumber="76799557106">
+			<Title LastName="КОКОСОВ" FirstName="ВЛАДИМИР" MiddleName="ДМИТРИЙОВИЧ"/>
+			<IdentificationDocument DocTypeID="21" DocSer="4519" DocNum="666311" DocDate="23.09.2019"/>
+		</NaturalPersonSubject>
+	</BODY>
+</REQUEST>

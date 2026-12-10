@@ -1,0 +1,193 @@
+@inherits BrsCreditReportComponent
+@using CreditReport.RazorComponents.Models
+@using CreditReport.XmlModels.Extensions
+@using CreditReport.XmlModels.References
+@inject References _references
+@namespace CreditReport.RazorComponents.Views.brs.Report
+
+<div class="break-page" />
+<h2 class="credit-report__title credit-report__title--h2 credit-report__title--black">Закрытая часть кредитной истории</h2>
+
+@if (Model.PrivatePart is not null)
+{
+
+    if ((Model.PrivatePart?.OrgSource ?? []).Count > 0 || (Model.PrivatePart?.ArbitrationManagerSource ?? []).Count > 0 || (Model.PrivatePart?.PersonSource ?? []).Count > 0)
+    {
+        <div class="credit-report__caption"><span class="credit-report__table-icon"><img src="@Asset("/img/LP.svg")" alt="">  Источники, сформировавшие кредитную историю субъекта </span></div>
+    }
+    @if ((Model.PrivatePart?.OrgSource ?? []).Count > 0)
+    {
+        <div class="credit-report__table-content credit-report__table--general">
+            <table class="credit-report__table">
+                <thead>
+                    <tr>
+                        <td>Вид источника</td>
+                        <td>Сокращенное наименование </td>
+                        <td>Полное наименование юридического лица</td>
+                        <td>ИНН / ОГРН </td>
+                        <td>Дата создания </td>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var ul in Model.PrivatePart?.OrgSource ?? [])
+                    {
+                        <tr>
+                            <td>@_references.Reference_112.TryGetValueOrDefault(ul.code)</td>
+                            <td>@ul.shortName</td>
+                            <td>@ul.fullName</td>
+                            <td>@ul.TaxNum_group?.FirstOrDefault()?.taxNum <br /> @ul.regNum</td>
+                            <td>@ul.sourceDateStart?.ToRussianDate()</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    @if ((Model.PrivatePart?.ArbitrationManagerSource ?? []).Count > 0)
+    {
+        <div class="credit-report__table-content credit-report__table--general">
+            <table class="credit-report__table">
+                <thead>
+                    <tr>
+                        <td>Вид источника</td>
+                        <td>Фамилия, имя, отчество / Дата и место рождения </td>
+                        <td>ИНН / СНИЛС</td>
+                        <td>Наименование саморегулируемой организации</td>
+                        <td>Адрес саморегулируемой организации</td>
+                        <td>Дата утверждения АУ</td>
+                        <td>Дата прекращения полномочий АУ</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var ul in Model.PrivatePart?.ArbitrationManagerSource ?? [])
+                    {
+                        <tr>
+                            <td>Арбитражный управляющий</td>
+                            <td>
+                                @ul?.lastName @ul?.firstName @ul?.middleName <br /> @ul?.birthDate?.ToRussianDate() @ul?.birthPlace
+                            </td>
+                            <td>@(ul?.TaxNum_group?.FirstOrDefault()?.taxNum ?? "-") / @(ul?.socialNum ?? "-")</td>
+                            <td>@(ul?.sroName)</td>
+                            <td>@(ul?.sroAddress)</td>
+                            <td>@(ul?.acceptDate?.ToRussianDate())</td>
+                            <td>@(ul?.terminationDate?.ToRussianDate())</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    @if ((Model.PrivatePart?.PersonSource ?? []).Count > 0)
+    {
+        <div class="credit-report__table-content credit-report__table--general">
+            <table class="credit-report__table">
+                <thead>
+                    <tr>
+                        <td>Вид источника</td>
+                        <td>Фамилия, имя, отчество / Дата и место рождения </td>
+                        <td>Документ, удостоверяющий личность</td>
+                        <td>ОГРНИП</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var ul in Model.PrivatePart?.PersonSource ?? [])
+                    {
+                        <tr>
+                            <td>Иное лицо</td>
+                            <td>
+                                @ul?.lastName @ul?.firstName @ul?.middleName <br /> @ul?.birthDate?.ToRussianDate() @ul?.birthPlace
+                            </td>
+                            <td>@_references.Reference_22.TryGetValueOrDefault(ul?.docCode) @ul?.docSeries @ul?.docNum <br /> @ul?.docIssuer @ul?.issueDate</td>
+                            <td>@ul?.regNum</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+
+    @if ((@Model.PrivatePart?.RequestInfo ?? []).Count > 0)
+    {
+        <div class="credit-report__caption"><span class="credit-report__table-icon"><img src="@Asset("/img/LP.svg")" alt="">  Список пользователей, запросивших кредитную историю субъекта </span></div>
+
+        @if ((@Model.PrivatePart?.RequestInfo?.Where(req => req.OrgCustomer is not null)?.ToList() ?? []).Count > 0)
+        {
+            <div class="credit-report__table-content credit-report__table--general">
+                <table class="credit-report__table">
+                    <thead>
+                        <tr>
+                            <td>Полное / сокращенное наименование юридического лица</td>
+                            <td>Вид пользователя</td>
+                            <td>ИНН / ОГРН </td>
+                            <td>Тип запроса</td>
+                            <td>Сумма, валюта и цель запроса</td>
+                            <td>Дата запроса / предоставления данных</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in @Model.PrivatePart?.RequestInfo?.Where(req => req.OrgCustomer is not null)?.ToList() ?? [])
+                        {
+                            <tr>
+                                <td>
+                                    @item?.OrgCustomer?.fullName<br /><br />
+                                    @item?.OrgCustomer?.shortName
+                                </td>
+                                <td>@_references.Reference_112.TryGetValueOrDefault(item?.OrgCustomer?.code)</td>
+                                <td>@item?.OrgCustomer?.TaxNum_group?.FirstOrDefault()?.taxNum <br /> @item?.OrgCustomer?.regNum</td>
+                                <td>@_references.Reference_132.TryGetValueOrDefault(item?.requestKindCode)</td>
+                                <td>
+                                    @item?.requestSum <br /> @_references.Reference_84.TryGetValueOrDefault(item?.requestGoal_group?.FirstOrDefault()?.requestGoalCode)
+                                </td>
+                                <td>@item?.requestDate?.ToRussianDate() <br /> @item?.responseDate?.ToRussianDate()</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        @if ((@Model.PrivatePart?.RequestInfo?.Where(req => req.PersonCustomer is not null)?.ToList() ?? []).Count > 0)
+        {
+            <div class="credit-report__table-content credit-report__table--general">
+                <table class="credit-report__table">
+                    <thead>
+                        <tr>
+                            <td>Фамилия, имя, отчество / Дата и место рождения </td>
+                            <td>Документ, удостоверяющий личность / СНИЛС</td>
+                            <td>ИНН / ОГРНИП </td>
+                            <td>Тип запроса</td>
+                            <td>Сумма, валюта и цель запроса</td>
+                            <td>Дата запроса / предоставления данных</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in @Model.PrivatePart?.RequestInfo?.Where(req => req.PersonCustomer is not null)?.ToList() ?? [])
+                        {
+                            <tr>
+                                <td>
+                                    @item?.PersonCustomer?.lastName @item?.PersonCustomer?.firstName @item?.PersonCustomer?.middleName <br /> @item?.PersonCustomer?.birthDate?.ToRussianDate() @item?.PersonCustomer?.birthPlace
+                                </td>
+                                <td>@_references.Reference_22.TryGetValueOrDefault(item?.PersonCustomer?.docCode) @item?.PersonCustomer?.docSeries @item?.PersonCustomer?.docNum <br /> @item?.PersonCustomer?.docIssuer @item?.PersonCustomer?.issueDate?.ToRussianDate() / <br /> @item?.PersonCustomer?.socialNum</td>
+                                <td>@item?.PersonCustomer?.TaxNum_group?.FirstOrDefault()?.taxNum <br /> @item?.PersonCustomer?.regNum</td>
+                                <td>@_references.Reference_132.TryGetValueOrDefault(item?.requestKindCode)</td>
+                                <td>
+                                    @item?.requestSum <br /> @_references.Reference_84.TryGetValueOrDefault(item?.requestGoal_group?.FirstOrDefault()?.requestGoalCode)
+                                </td>
+                                <td>@item?.requestDate?.ToRussianDate() <br /> @item?.responseDate?.ToRussianDate()</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    }
+}
+else
+{
+    <b>Сведения отсутствуют</b>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public ReportViewModel Model { get; set; } = default!;
+}

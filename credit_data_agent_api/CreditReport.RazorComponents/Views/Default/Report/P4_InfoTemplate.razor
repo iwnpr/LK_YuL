@@ -1,0 +1,534 @@
+@inherits DefaultCreditReportComponent
+@using CreditReport.RazorComponents.Models
+@using CreditReport.XmlModels.Extensions
+@using CreditReport.XmlModels.References
+@using CreditReport.XmlModels.XMLClasses.CreditReportLast
+@inject References _references
+@namespace CreditReport.RazorComponents.Views.Default.Report
+@{
+    List<ApplicationType> Applications = [];
+    ApplicationType? _application;
+
+    bool hasPrivate = Model.PrivatePart is not null;
+
+    var Groups = Model.InfoPart?.Application?.GroupBy(x => new { x.uid, x.num });
+
+    // Собираем заявки
+    if (Groups is not null)
+        foreach (var AppGroup in Groups)
+        {
+            // https://jira.rs-cb.ru/browse/DEV-467
+            // Отображение обращения с наибольшим значением stageCode не баг, а фича 
+            // Заявки с уидами и статусами
+            _application = AppGroup.Where(x => x.stageCode is not null && (x.uid is not null || x.num is not null)).OrderByDescending(x => x.stageCode).FirstOrDefault();
+            if (_application is not null)
+                Applications.Add(_application);
+
+            // Заявки без статусов
+            _application = AppGroup.Where(x => x.stageCode is null && (x.uid is not null || x.num is not null)).FirstOrDefault();
+            if (_application is not null)
+                Applications.Add(_application);
+
+            // Заявки без статусов
+            var applications = AppGroup.Where(x => x.uid is null && x.num is null);
+            if (applications.Any())
+                Applications.AddRange(applications);
+        }
+
+    Dictionary<string, OrgSourceType> _sources = (Model.PrivatePart?.OrgSource ?? [])
+        .Union(Model.PrivatePart?.ArbitrationManagerSource?.Select(item => new OrgSourceType() { ownerId = item.ownerId, shortName = $"АУ {item.lastName} {(!string.IsNullOrEmpty(item.firstName) ? $"{item.firstName[0]}." : "")}{(!string.IsNullOrEmpty(item.middleName) ? $" {item.middleName[0]}." : "")}" }) ?? [])
+        .Union(Model.PrivatePart?.PersonSource?.Select(item => new OrgSourceType() { ownerId = item.ownerId, shortName = $"ИП {item.lastName} {(!string.IsNullOrEmpty(item.firstName) ? $"{item.firstName[0]}." : "")}{(!string.IsNullOrEmpty(item.middleName) ? $" {item.middleName[0]}." : "")}" }) ?? [])
+        .Where(x => !string.IsNullOrEmpty(x.ownerId))
+        .GroupBy(x => x.ownerId!)
+        .ToDictionary(group => group.Key, group => group.First());
+}
+
+<div class="break-page" />
+<h2 class="credit-report__title credit-report__title--h2 credit-report__title--black">Информационная часть кредитной истории</h2>
+
+@if (Model.InfoPart is not null)
+{
+
+    if (Model.InfoPart.FL_ProhibitionsInfo?.Any() ?? false)
+    {
+        <div class="credit-report__caption">
+            <span class="credit-report__table-icon"> Сведения о запрете (снятии запрета) на заключение договоров потребительского займа</span>
+        </div>
+        <table class="credit-report__list-content">
+            <tr>
+                <td class="credit-report__list-icon"><img src="@Asset("/img/info.svg")" alt="" /></td>
+                <td class="credit-report__columns">
+                    <table>
+                        <tr>
+                            <td class="credit-report__column">
+                                <div class="credit-report__column-title"><b style="color: #C41D39"><u>ВАЖНО!</u></b></div>
+                                <ul class="credit-report__column-text">
+                                    <li>Одновременное наличие сведений о действующих полном и частичном запретах означает, что у Вас установлен полный запрет на заключение договоров потребительского займа (кредита).</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+
+        <div class="credit-report__list">
+            @foreach (var _item in Model.InfoPart.FL_ProhibitionsInfo)
+            {
+                <div class="credit-report__list-item">
+                    <div class="credit-report__item-title">Сведения о субъекте кредитной истории - ФЛ</div>
+                    <table class="credit-report__list-content">
+                        <tr>
+                        <td class="credit-report__list-icon"><img src="@Asset("/img/user.svg")" alt="" /></td>
+                            <td class="credit-report__columns">
+                                <table>
+                                    <tr>
+                                        <td class="credit-report__column">
+                                            <div class="credit-report__column-title" style="width:100px !important">Фамилия</div>
+                                            <ul class="credit-report__column-text">
+                                                <li>@_item.FL_Info?.LastName</li>
+                                            </ul>
+                                        </td>
+                                        <td class="credit-report__column">
+                                            <div class="credit-report__column-title" style="width:100px !important">Имя</div>
+                                            <ul class="credit-report__column-text">
+                                                <li>@_item.FL_Info?.FirstName</li>
+                                            </ul>
+                                        </td>
+                                        <td class="credit-report__column">
+                                            <div class="credit-report__column-title" style="width:100px !important">Отчество</div>
+                                            <ul class="credit-report__column-text">
+                                                <li>@_item.FL_Info?.MiddleName</li>
+                                            </ul>
+                                        </td>
+                                        <td class="credit-report__column">
+                                            <div class="credit-report__column-title" style="width:150px !important">Дата рождения</div>
+                                            <ul class="credit-report__column-text">
+                                                <li>@_item.FL_Info?.BirthDate?.ToRussianDate()</li>
+                                            </ul>
+                                        </td>
+                                        <td class="credit-report__column">
+                                            <div class="credit-report__column-title" style="width:300px !important">Номер налогоплательщика (ИНН)</div>
+                                            <ul class="credit-report__column-text">
+                                                <li>@_item.FL_Info?.TaxNum</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <hr style="border-top: 0.06em solid #000 !important; margin-bottom: 50px !important;" />
+
+
+                @if (_item.CurrentProhibitionsInfo is not null)
+                {
+                    <div class="credit-report__list-item">
+                        <div class="credit-report__item-title">Сведения о действующих запретах</div>
+                        @if (_item.CurrentProhibitionsInfo?.ProhibitionNoData is not null)
+                        {
+                            <table class="credit-report__list-content">
+                                <tr>
+                                    <td class="credit-report__list-icon"><img src="@Asset("/img/ProcessingTermination.svg")" alt="" /></td>
+                                    <td class="credit-report__columns">
+                                        <table>
+                                            <tr>
+                                                <td class="credit-report__column">
+                                                    <div class="credit-report__column-title">Сведения о действующем запрете</div>
+                                                    <ul class="credit-report__column-text">
+                                                        <li>Сведения о запрете (снятии запрета) отсутствуют</li>
+                                                    </ul>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                            <hr style="border-top: 0.06em solid #000 !important; margin-bottom: 50px !important;" />
+                        }
+
+                        @foreach (var value in _item.CurrentProhibitionsInfo?.ProhibitionInfo ?? new())
+                        {
+                            <div class="credit-report__list-item">
+                                <table class="credit-report__list-content">
+                                    <tr>
+                                        <td class="credit-report__list-icon"><img src="@Asset("/img/ProcessingTermination.svg")" alt="" /></td>
+                                        <td class="credit-report__columns">
+                                            <table>
+                                                <tr>
+                                                    <td class="credit-report__column">
+                                                        <div class="credit-report__column-title" style="width:350px !important">Дата подачи заявления о запрете</div>
+                                                        <ul class="credit-report__column-text">
+                                                            <li>@value.ProhibitionApplicationDate?.ToRussianDate()</li>
+                                                        </ul>
+                                                    </td>
+                                                    <td class="credit-report__column">
+                                                        <div class="credit-report__column-title" style="width:350px !important">Время подачи заявления о запрете</div>
+                                                        <ul class="credit-report__column-text">
+                                                            <li>
+                                                                @(value.ProhibitionApplicationTime)
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                    <td class="credit-report__column">
+                                                        <div class="credit-report__column-title" style="width:350px !important">Дата начала действия запрета</div>
+                                                        <ul class="credit-report__column-text">
+                                                            <li>@value.ProhibitionDate?.ToRussianDate()</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="credit-report__column" colspan="3">
+                                                        <div class="credit-report__column-title">Условия запрета</div>
+                                                        <ul class="credit-report__column-text">
+                                                            @foreach (var _condition in value.ProhibitionСonditions ?? [])
+                                                            {
+                                                                <li>@(_references.Reference_139.TryGetValueOrDefault(_condition))</li>
+                                                            }
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <hr style="border-top: 0.06em solid #000 !important; margin-bottom: 50px !important;" />
+                        }
+                    </div>
+                }
+
+                @if (_item.HistoryProhibitionsInfo is not null)
+                {
+                    <div class="credit-report__list-item">
+                        <div class="credit-report__item-title">Сведения о ранее действующих запретах</div>
+
+                        @if (_item.HistoryProhibitionsInfo?.ProhibitionNoData is not null)
+                        {
+                            <div class="credit-report__list-item">
+                                <table class="credit-report__list-content">
+                                    <tr>
+                                        <td class="credit-report__list-icon"><img src="@Asset("/img/ProcessingTermination.svg")" alt="" /></td>
+                                        <td class="credit-report__columns">
+                                            <table>
+                                                <tr>
+                                                    <td class="credit-report__column">
+                                                        <div class="credit-report__column-title">Сведения о ранее действующих запретах</div>
+                                                        <ul class="credit-report__column-text">
+                                                            <li>Сведения о ранее действующих запретах отсутствуют</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <hr style="border-top: 0.06em solid #000 !important; margin-bottom: 50px !important;" />
+                        }
+
+                        @foreach (var value in _item.HistoryProhibitionsInfo?.HistoryProhibitionInfo ?? [])
+                        {
+                            @if (value.ProhibitionInfo is not null)
+                            {
+                                <div class="credit-report__list-item">
+                                    <table class="credit-report__list-content">
+                                        <tr>
+                                            <td class="credit-report__list-icon"><img src="@Asset("/img/ProcessingTermination.svg")" alt="" /></td>
+                                            <td class="credit-report__columns">
+                                                <table>
+                                                    <tr>
+                                                        <td class="credit-report__column">
+                                                            <div class="credit-report__column-title" style="width:350px !important">Дата подачи заявления о запрете</div>
+                                                            <ul class="credit-report__column-text">
+                                                                <li>@value.ProhibitionInfo.ProhibitionApplicationDate?.ToRussianDate()</li>
+                                                            </ul>
+                                                        </td>
+                                                        <td class="credit-report__column">
+                                                            <div class="credit-report__column-title" style="width:350px !important">Время подачи заявления о запрете</div>
+                                                            <ul class="credit-report__column-text">
+                                                                <li>
+                                                                    @(value.ProhibitionInfo.ProhibitionApplicationTime)
+                                                                </li>
+                                                            </ul>
+                                                        </td>
+                                                        <td class="credit-report__column">
+                                                            <div class="credit-report__column-title" style="width:350px !important">Дата начала действия запрета</div>
+                                                            <ul class="credit-report__column-text">
+                                                                <li>@value.ProhibitionInfo.ProhibitionDate?.ToRussianDate()</li>
+                                                            </ul>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="credit-report__column" colspan="3">
+                                                            <div class="credit-report__column-title">Условия запрета</div>
+                                                            <ul class="credit-report__column-text">
+                                                                @foreach (var _condition in value.ProhibitionInfo.ProhibitionСonditions ?? [])
+                                                                {
+                                                                    <li>@(_references.Reference_139.TryGetValueOrDefault(_condition))</li>
+                                                                }
+                                                            </ul>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <hr style="border-top: 0.06em solid #000 !important; margin: 0px 50px 50px 50px !important;" />
+                            }
+
+                            @if (value.ProhibitionLiftingInfo is not null)
+                            {
+                                <div class="credit-report__list-item">
+                                    <table class="credit-report__list-content">
+                                        <tr>
+                                            <td class="credit-report__list-icon"><img src="@Asset("/img/IndependentGuarantee.svg")" alt="" /></td>
+                                            <td class="credit-report__columns">
+                                                <table>
+                                                    <tr>
+                                                        <td class="credit-report__column">
+                                                            <div class="credit-report__column-title" style="width:350px !important">Дата подачи заявления о снятии запрета</div>
+                                                            <ul class="credit-report__column-text">
+                                                                <li>@value.ProhibitionLiftingInfo.LiftingApplicationDate?.ToRussianDate()</li>
+                                                            </ul>
+                                                        </td>
+                                                        <td class="credit-report__column">
+                                                            <div class="credit-report__column-title" style="width:350px !important">Время подачи заявления о снятии запрета</div>
+                                                            <ul class="credit-report__column-text">
+                                                                <li>
+                                                                    @(value.ProhibitionLiftingInfo.LiftingApplicationTime)
+                                                                </li>
+                                                            </ul>
+                                                        </td>
+                                                        <td class="credit-report__column">
+                                                            <div class="credit-report__column-title" style="width:350px !important">Дата начала действия снятия запрета</div>
+                                                            <ul class="credit-report__column-text">
+                                                                <li>@value.ProhibitionLiftingInfo.LiftingDate?.ToRussianDate()</li>
+                                                            </ul>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+
+                                <hr style="border-top: 0.06em solid #000 !important; margin-bottom: 50px !important;" />
+                            }
+
+                        }
+                    </div>
+
+                }
+
+                @if (_item.QcbInfo is not null)
+                {
+                    <div class="credit-report__list-item">
+                        <div class="credit-report__item-title">Сведения о КБКИ, предоставившем сведения о запрете (снятии запрета)</div>
+                        <div class="credit-report__list-item">
+                            <table class="credit-report__list-content">
+                                <tr>
+                                    <td class="credit-report__list-icon"><img src="@Asset("/img/LP.svg")" alt="" /></td>
+                                    <td class="credit-report__columns">
+                                        <table>
+                                            <tr>
+                                                <td class="credit-report__column">
+                                                    <div class="credit-report__column-title" style="width:400px !important">Номер в государственном реестре БКИ</div>
+                                                    <ul class="credit-report__column-text">
+                                                        <li>@_item.QcbInfo.QcbStateNum</li>
+                                                    </ul>
+                                                </td>
+                                                <td class="credit-report__column">
+                                                    <div class="credit-report__column-title" style="width:500px !important">Полное фирменное наименование</div>
+                                                    <ul class="credit-report__column-text">
+                                                        <li>@_item.QcbInfo.QcbName</li>
+                                                    </ul>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                }
+
+                <hr style="border-top: 0.06em solid #000 !important; margin-bottom: 50px !important;" />
+            }
+        </div>
+    }
+    if (Applications?.Any() ?? false)
+    {
+        <div class="credit-report__caption"><span class="credit-report__table-icon">Сведения об обращениях субъекта к источникам с предложением совершить сделку</span></div>
+        @foreach (var _app in Applications)
+        {
+            if (hasPrivate)
+            {
+                _sources.TryGetValue(_app.ownerId ?? string.Empty, out var _org);
+
+                <table class="credit-report__list-content">
+                    <tr>
+                        <td class="credit-report__list-icon"><img src="@Asset("/img/house.svg")" alt="" /></td>
+                        <td class="credit-report__columns">
+                            <table>
+                                <tr>
+                                    <td class="credit-report__column">
+                                        <div class="credit-report__column-title">Сокращенное наименование и вид источника</div>
+                                        <ul class="credit-report__column-text">
+                                            <li>@(_org?.shortName ?? "-")</li>
+
+                                            <li><span>@_references.Reference_112.TryGetValueOrDefault(_org?.code ?? "99")</span></li>
+
+                                        </ul>
+                                    </td>
+                                    <td class="credit-report__column">
+                                        <div class="credit-report__column-title">Полное и иное наименование</div>
+                                        <ul class="credit-report__column-text">
+                                            <li>@(_org?.fullName ?? "-")</li>
+                                        </ul>
+                                    </td>
+                                    <td class="credit-report__column">
+                                        <div class="credit-report__column-title">ИНН и ОГРН (ОГРНИП)</div>
+                                        <ul class="credit-report__column-text">
+                                            <li>ИНН @(_org?.TaxNum_group?.FirstOrDefault()?.taxNum ?? "-")</li>
+                                            <li>ОГРН @(_org?.regNum ?? "-")</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            }
+
+            <table class="credit-report__list-content">
+                <tr>
+                    <td class="credit-report__list-icon"><img src="@Asset("/img/doc-id.svg")" alt="" /></td>
+                    <td class="credit-report__columns">
+                        <table>
+                            <tr>
+                                <td class="credit-report__column">
+                                    <div class="credit-report__column-title">Вид участия в сделке</div>
+                                    <ul class="credit-report__column-text">
+                                        <li>@_references.Reference_104.TryGetValueOrDefault(_app?.role)</li>
+                                    </ul>
+                                </td>
+                                <td class="credit-report__column">
+                                    <div class="credit-report__column-title">УИд обращения / Номер обращения</div>
+                                    <ul class="credit-report__column-text">
+                                        <li>@(_app?.uid ?? "-") / @(_app?.num ?? "-")</li>
+                                    </ul>
+                                </td>
+                                <td class="credit-report__column">
+                                    <div class="credit-report__column-title">Сумма запрошенного займа (кредита), лизинга или обеспечения</div>
+                                    <ul class="credit-report__column-text">
+                                        <li>@FormatSumWithCurrency(_app?.sum, _app?.currency)</li>
+                                    </ul>
+                                </td>
+                                <td class="credit-report__column">
+                                    <div class="credit-report__column-title">Дата обращения</div>
+                                    <ul class="credit-report__column-text">
+                                        <li>@(_app?.applicationDate?.ToRussianDate() ?? "-")</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="credit-report__column">
+                                    <div class="credit-report__column-title">Способ обращения</div>
+                                    <ul class="credit-report__column-text">
+                                        <li>@_references.Reference_113.TryGetValueOrDefault(_app?.wayCode)</li>
+                                    </ul>
+                                </td>
+                                <td class="credit-report__column" colspan="2">
+                                    <div class="credit-report__column-title">Дата окончания действия инвестиционного предложения, одобрения обращения (оферты кредитора)</div>
+                                    <ul class="credit-report__column-text">
+                                        <li>@(_app?.approvalEndDate?.ToRussianDate() ?? "-")</li>
+                                    </ul>
+                                </td>
+                                <td class="credit-report__column">
+                                    <div class="credit-report__column-title">Дата окончания срока рассмотрения обращения</div>
+                                    <ul class="credit-report__column-text">
+                                        <li>@(_app?.stageEndDate?.ToRussianDate() ?? "-")</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="credit-report__column">
+                                    <div class="credit-report__column-title">Cтадия рассмотрения обращения</div>
+                                    <ul class="credit-report__column-text">
+                                        <li><span style="color: @((_app?.stageCode ?? "-").Equals("3") ? "red" : "green")">@_references.Reference_124.TryGetValueOrDefault(_app?.stageCode)</span></li>
+                                    </ul>
+                                </td>
+                                <td class="credit-report__column" colspan="2">
+                                    <div class="credit-report__column-title">Цель займа (кредита)</div>
+                                    <ul class="credit-report__column-text">
+                                        <li>@_references.Reference_94.TryGetValueOrDefault(_app?.purposeCode?.FirstOrDefault())</li>
+                                    </ul>
+                                </td>
+                                <td class="credit-report__column">
+                                    <div class="credit-report__column-title">Дата перехода обращения в текущую стадию рассмотрения</div>
+                                    <ul class="credit-report__column-text">
+                                        <li>@(_app?.stageDate?.ToRussianDate() ?? "-")</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="credit-report__column">
+                                    <div class="credit-report__column-title">Вид обращения</div>
+                                    <ul class="credit-report__column-text">
+                                        <li>@_references.Reference_138.TryGetValueOrDefault(_app?.applicationCode)</li>
+                                    </ul>
+                                </td>
+                                <td class="credit-report__column" colspan="2">
+                                    <div class="credit-report__column-title">Сумма одобренного займа (кредита), лизинга или обеспечения</div>
+                                    <ul class="credit-report__column-text">
+                                        <li>@FormatSumWithCurrency(_app?.loanSum, _app?.loanCurrency)</li>
+                                    </ul>
+                                </td>
+                                <td class="credit-report__column" colspan="2">
+                                    <div class="credit-report__column-title">Признак наличия подачи обращения с использованием финансовой платформы</div>
+                                    <ul class="credit-report__column-text">
+                                        <li>@(_app?.platformExist_1 is not null ? "Да" : _app?.platformExist_0 is not null ? "Нет" : "-")</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            @if (_app?.Reject is not null)
+                            {
+                                <tr>
+                                    <td class="credit-report__column" colspan="2">
+                                        <div class="credit-report__column-title">
+                                            Причина отказа
+                                        </div>
+                                        <ul class="credit-report__column-text">
+                                            <li>@_references.Reference_114.TryGetValueOrDefault(_app?.Reject?.rejectCode?.FirstOrDefault())</li>
+                                        </ul>
+                                    </td>
+                                    <td class="credit-report__column" />
+                                    <td class="credit-report__column">
+                                        <div class="credit-report__column-title">Дата отказа</div>
+                                        <ul class="credit-report__column-text">
+                                            <li>@(_app?.Reject?.rejectDate?.ToRussianDate() ?? "-")</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            }
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        }
+    }
+
+
+}
+else
+{
+    <b>Сведения отсутствуют</b>
+
+}
+@code {
+    [Parameter, EditorRequired]
+    public ReportViewModel Model { get; set; } = default!;
+}

@@ -1,0 +1,12 @@
+@using CreditReport.RazorComponents.Models
+@using CreditReport.RazorComponents.Models.Render
+@namespace CreditReport.RazorComponents.Views.brs.Reference
+
+<CreditReportDocumentLayout Options="Model.Options">
+    <P0_Rreference Model="Model.Data" Options="Model.Options"/>
+</CreditReportDocumentLayout>
+
+@code {
+    [Parameter, EditorRequired]
+    public RenderModel<ReferenceViewModel> Model { get; set; } = default!;
+}

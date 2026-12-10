@@ -1,0 +1,245 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RESPONSE version="11.00">
+    <HEADER>
+        <ResponseCreatorDescription>ООО «БКИ КредитИнфо» (077-00010-002)</ResponseCreatorDescription>
+        <ResponseDateTime>27.10.2026 17:25:12</ResponseDateTime>
+        <ResponseID>4255888</ResponseID>
+        <Request>
+            <RequestAttributes>
+                <ResponseCapabilities CreditReportDetalization="0" SelfRequestInResponse="true" getReportFormat="1" />
+                <RequestPurpose type="1" />
+                <Consent IssueDate="26.10.2026" ExpiryDate="26.04.2027" ConsentExpiration="1" ConsentEForm="false">
+                    <Purpose type="1" />
+                    <NaturalPersonSubject BirthDate="08.13.1987">
+                        <Name LastName="МИХАЙ" FirstName="ДАНИИЛ" MiddleName="ЛЕОНИДОВИЧ" />
+                        <IdentificationDocument DocTypeID="21" DocSer="7585" DocNum="514176" DocDate="08.12.2014" />
+                    </NaturalPersonSubject>
+                    <UserLegalEntity FullName="ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ «БЮРО КРЕДИТНЫХ ИСТОРИЙ КРЕДИТИНФО»" IndividualTaxpayerNumber="7719562097">
+                        <PrimaryStateRegistrationNumber>1057747734934</PrimaryStateRegistrationNumber>
+                    </UserLegalEntity>
+                    <RequestorResponsibility>true</RequestorResponsibility>
+                </Consent>
+            </RequestAttributes>
+            <NaturalPersonSubject BirthDate="18.03.1987" IndividualTaxpayerNumber="627628474684" PensionNumber="90582658431" innChecked="true" CitizenshipCountryCode="643">
+                <Title LastName="МИХАЙ" FirstName="ДАНИИЛ" MiddleName="ЛЕОНИДОВИЧ" />
+                <IdentificationDocument DocTypeID="21" DocSer="7585" DocNum="514176" DocDate="08.12.2014" />
+            </NaturalPersonSubject>
+        </Request>
+    </HEADER>
+    <BODY>
+        <Report>
+            <TitlePart>
+                <FL_TitlePart>
+                    <FL_Name actualityDate="2026-07-16" creationDate="2026-10-16" ownerId="0">
+                        <lastName>МИХАЙ</lastName>
+                        <firstName>ДАНИИЛ</firstName>
+                        <middleName>ЛЕОНИДОВИЧ</middleName>
+                    </FL_Name>
+                    <FL_Birth actualityDate="2026-07-16" creationDate="2026-10-16" ownerId="0">
+                        <birthDate>1987-03-18</birthDate>
+                    </FL_Birth>
+                    <FL_Doc actualityDate="2026-07-16" creationDate="2026-10-16" ownerId="0">
+                        <countryCode>643</countryCode>
+                        <docCode>21</docCode>
+                        <docSeries>7585</docSeries>
+                        <docNum>514176</docNum>
+                        <issueDate>2014-12-08</issueDate>
+                        <docIssuer>ОТДЕЛОМ УФМС РОССИИ ПО Г. МОСКВА</docIssuer>
+                        <deptCode>770-002</deptCode>
+                        <foreignerCode>3</foreignerCode>
+                    </FL_Doc>
+                    <FL_Tax actualityDate="2026-07-16" creationDate="2026-10-16" ownerId="0">
+                        <TaxNum_group>
+                            <taxCode>1</taxCode>
+                            <taxNum>627628474684</taxNum>
+                            <innChecked_1 />
+                        </TaxNum_group>
+                        <regNum>123456789012345</regNum>
+                    </FL_Tax>
+                    <FL_Social actualityDate="2026-07-16" creationDate="2026-10-16" ownerId="0">
+                        <socialNum>90582658431</socialNum>
+                    </FL_Social>
+                </FL_TitlePart>
+            </TitlePart>
+            <MainPart>
+                <AddrReg actualityDate="2026-07-16" creationDate="2026-10-16" ownerId="0">
+                    <code>1</code>
+                    <postCode>107113</postCode>
+                    <countryCode>643</countryCode>
+                    <regStateNum>232facc2-1d53-4913-ba48-f754bcf4c660</regStateNum>
+                    <locationCode>45000000000</locationCode>
+                    <street>УЛ. МАЛЕНКОВСКАЯ</street>
+                    <house>5</house>
+                    <estate>3</estate>
+                    <block>1</block>
+                    <build>4</build>
+                    <apart>80</apart>
+                    <date>1995-02-19</date>
+                    <dept>ОВД 1</dept>
+                    <deptCode>111-115</deptCode>
+                </AddrReg>
+                <AddrFact actualityDate="2026-07-16" creationDate="2026-10-16" ownerId="0">
+                    <postCode>105005</postCode>
+                    <countryCode>643</countryCode>
+                    <regStateNum>9cf3a162-62d4-480a-a019-f87d64dfbe8c</regStateNum>
+                    <locationCode>45000000000</locationCode>
+                    <street>УЛ ЛАДОЖСКАЯ</street>
+                    <house>7</house>
+                    <estate>1</estate>
+                    <block>2</block>
+                    <build>3</build>
+                    <apart>11</apart>
+                </AddrFact>
+                <Contact actualityDate="2026-07-16" creationDate="2026-10-16" ownerId="0">
+                    <Phone_group>
+                        <phone>+7(915)2524173</phone>
+                        <phoneComment>мобильный</phoneComment>
+                    </Phone_group>
+                    <email>ivanova_anniv@mail.ru</email>
+                </Contact>
+                <IndividualEntrepreneur actualityDate="2026-07-16" creationDate="2026-10-16" ownerId="0">
+                    <regNum>123456789012345</regNum>
+                    <date>2006-11-15</date>
+                </IndividualEntrepreneur>
+                <Capacity actualityDate="2026-07-16" creationDate="2026-10-16" ownerId="0">
+                    <code>5</code>
+                    <LegalCapacity_group>
+                        <legalCapacityDate>2021-01-11</legalCapacityDate>
+                        <legalCapacityDecisionNum>2-4993/21</legalCapacityDecisionNum>
+                        <legalCapacityCourtName>СЕМЕНОВСКИЙ РАЙОННЫЙ СУД Г МОСКВЫ</legalCapacityCourtName>
+                    </LegalCapacity_group>
+                </Capacity>
+                <CreditRecord ownerId="0" lastUpdateInfoDate="2026-10-16">
+                    <DealUid actualityDate="2026-07-16">
+                        <uid>f78e6c82-c957-11f1-8000-010000000000-6</uid>
+                        <num>617542</num>
+                        <refUid>f78e6c82-c957-11f1-8000-010000000000-6</refUid>
+                        <openDate>2022-01-28</openDate>
+                    </DealUid>
+                    <Deal actualityDate="2026-07-16">
+                        <role>2</role>
+                        <code>99</code>
+                        <consumerExist_1 />
+                        <cardExist_1 />
+                        <novationExist_0 />
+                        <monetarySourceExist_0 />
+                        <monetarySubjectExist_1 />
+                        <endDate>2023-01-31</endDate>
+                        <creditorCode>1</creditorCode>
+                        <partialExist_1 />
+                        <transferUid>f78e6c82-c957-11f1-8000-010000000000-6</transferUid>
+                        <creditLineExist_1 />
+                        <creditLineCode>1</creditLineCode>
+                        <floatRateExist_1 />
+                        <partialTransferExist_0 />
+                        <startDate>2022-01-31</startDate>
+                        <repaymentFact_0 />
+                        <transferFact_0 />
+                        <partnerFinancingFact_0 />
+                    </Deal>
+                    <Amount actualityDate="2026-07-16">
+                        <sum>100000.00</sum>
+                        <currency>RUB</currency>
+                        <calcDate>2022-01-31</calcDate>
+                    </Amount>
+                    <AmountInfo actualityDate="2026-07-16">
+                        <securitySum>100000.00</securitySum>
+                        <securityCurrency>RUB</securityCurrency>
+                        <securityTypeCode>1</securityTypeCode>
+                        <calcDate>2022-01-31</calcDate>
+                        <securityUid>f78e6c82-c957-11f1-8000-010000000000-6</securityUid>
+                        <liabilityLimit>100000</liabilityLimit>
+                        <limitCurrency>RUB</limitCurrency>
+                    </AmountInfo>
+                    <JointDebtors actualityDate="2026-07-16">
+                        <num>2</num>
+                    </JointDebtors>
+                    <PaymentTerms actualityDate="2026-07-16">
+                        <mainPaySum>7729.20</mainPaySum>
+                        <mainPayDate>2022-02-28</mainPayDate>
+                        <percentPaySum>1534.25</percentPaySum>
+                        <percentPayDate>2022-02-28</percentPayDate>
+                        <freqCode>3</freqCode>
+                        <minPay>100000.00</minPay>
+                        <graceDate>2022-01-30</graceDate>
+                        <graceEndDate>2022-01-31</graceEndDate>
+                        <percentEndDate>2022-01-30</percentEndDate>
+                    </PaymentTerms>
+                    <TotalCost actualityDate="2026-07-16">
+                        <minPercentCost>19.998</minPercentCost>
+                        <minCost>111068.00</minCost>
+                        <calcDate>2022-01-31</calcDate>
+                        <maxPercentCost>21.000</maxPercentCost>
+                        <maxCost>111638.00</maxCost>
+                        <maxPercentCash>20.997</maxPercentCash>
+                        <maxPercentCashless>20.000</maxPercentCashless>
+                    </TotalCost>
+                    <NonMonetarySource actualityDate="2026-07-16">
+                        <item>ЗАИМОДАВЕЦ ПЕРЕДАЕТ В СОБСТВЕННОСТЬ ЗАЕМЩИКУ ТОВАР (МЕДИЦИНСКОЕ ОБОРУДОВАНИЕ), А ЗАЕМЩИК ОБЯЗУЕТСЯ ВЕРНУТЬ ЗАИМОДАВЦУ РАВНОЕ КОЛИЧЕСТВО ТАКОГО ЖЕ ТОВАРА</item>
+                        <code>3.11</code>
+                        <date>2022-01-31</date>
+                        <propertyId>3346765</propertyId>
+                    </NonMonetarySource>
+                </CreditRecord>
+                <DebtBurdenInfo actualityDate="2026-07-16" ownerId="0">
+                    <loadRange>1</loadRange>
+                    <loadCalcDate>2022-01-25</loadCalcDate>
+                    <incomeInfo>1</incomeInfo>
+                    <incomeInfoSource>1</incomeInfoSource>
+                    <loadFact_1 />
+                    <loadCalculationFact_1 />
+                    <dealUid>f78e6c82-c957-11f1-8000-010000000000-6</dealUid>
+                </DebtBurdenInfo>
+            </MainPart>
+            <InformationalPart>
+                <Application actualityDate="2026-07-16" ownerId="0">
+                    <role>1</role>
+                    <sum>100000.00</sum>
+                    <currency>RUB</currency>
+                    <uid>f78e6c82-c957-11f1-8000-010000000000-6</uid>
+                    <applicationDate>2022-01-21</applicationDate>
+                    <sourceCode>1</sourceCode>
+                    <wayCode>6</wayCode>
+                    <stageEndDate>2022-02-02</stageEndDate>
+                    <purposeCode>15</purposeCode>
+                    <stageCode>1</stageCode>
+                    <stageDate>2022-01-21</stageDate>
+                    <applicationCode>6</applicationCode>
+                    <num>22217</num>
+                    <platformExist_0 />
+                </Application>
+                <Application actualityDate="2026-07-16" ownerId="0">
+                    <role>1</role>
+                    <sum>100000.00</sum>
+                    <currency>RUB</currency>
+                    <uid>f78e6c82-c957-11f1-8000-010000000000-6</uid>
+                    <applicationDate>2022-01-22</applicationDate>
+                    <sourceCode>1</sourceCode>
+                    <wayCode>6</wayCode>
+                    <approvalEndDate>2022-02-23</approvalEndDate>
+                    <purposeCode>15</purposeCode>
+                    <stageCode>5</stageCode>
+                    <stageDate>2022-01-26</stageDate>
+                    <applicationCode>6</applicationCode>
+                    <num>22217</num>
+                    <loanSum>100000.00</loanSum>
+                    <loanCurrency>RUB</loanCurrency>
+                    <platformExist_0 />
+                </Application>
+                <Participation actualityDate="2026-07-16" ownerId="0">
+                    <role>2</role>
+                    <uid>f78e6c82-c957-11f1-8000-010000000000-6</uid>
+                    <fundDate>2022-01-31</fundDate>
+                    <overdueExist_0 />
+                    <stopExist_0 />
+                </Participation>
+                <ProhibitionsInfo>
+                    <prohibitionNoData />
+                </ProhibitionsInfo>
+            </InformationalPart>
+            <SourcesInfo>
+                <Source ownerId="0" ownership="true" sourceCode="1" />
+            </SourcesInfo>
+        </Report>
+    </BODY>
+</RESPONSE>

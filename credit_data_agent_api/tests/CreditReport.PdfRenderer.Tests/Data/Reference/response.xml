@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RESPONSE version="11.00">
+    <HEADER>
+        <ResponseCreatorDescription>ООО «БКИ КредитИнфо» (077-00010-002)</ResponseCreatorDescription>
+        <ResponseDateTime>24.08.2026 16:59:00</ResponseDateTime>
+        <ResponseID>3726369</ResponseID>
+        <Request>
+            <RequestAttributes>
+                <ResponseCapabilities CreditReportDetalization="0" SelfRequestInResponse="true" getReportFormat="2"/>
+                <RequestPurpose type="1"/>
+                <Consent IssueDate="26.03.2026" ExpiryDate="26.09.2026" ConsentExpiration="1" ConsentEForm="false">
+                    <Purpose type="1"/>
+                    <NaturalPersonSubject BirthDate="08.12.1992">
+                        <Name LastName="АНАНАСОВ" FirstName="ВЛАДИМИР" MiddleName="ДМИТРИЙОВИЧ"/>
+                        <IdentificationDocument DocSer="4518" DocNum="736311" DocTypeID="21" DocDate="23.09.2018"/>
+                    </NaturalPersonSubject>
+                    <UserLegalEntity FullName="ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ «БЮРО КРЕДИТНЫХ ИСТОРИЙ КРЕДИТИНФО»" IndividualTaxpayerNumber="7719562097">
+                        <PrimaryStateRegistrationNumber>1057747734934</PrimaryStateRegistrationNumber>
+                    </UserLegalEntity>
+                    <RequestorResponsibility>true</RequestorResponsibility>
+                </Consent>
+            </RequestAttributes>
+            <NaturalPersonSubject innChecked="true" IndividualTaxpayerNumber="419526036529" BirthDate="08.12.1991" CitizenshipCountryCode="643" PensionNumber="62533111450">
+                <Title LastName="АБРИКОСОВ" FirstName="ГЕНАДИЙ" MiddleName="СМППП"/>
+                <IdentificationDocument DocTypeID="21" DocSer="2314" DocNum="564122" DocDate="01.09.2019"/>
+            </NaturalPersonSubject>
+        </Request>
+    </HEADER>
+    <BODY>
+        <Warning Code="1">Субъект кредитной истории по указанным реквизитам не найден</Warning>
+    </BODY>
+</RESPONSE>

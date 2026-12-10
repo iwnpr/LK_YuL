@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <IncludeSymbols>True</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <Version>11.0.2</Version>
+    <Description>Библиотека для рендеринга кредитного отчета в PDF</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="IronPdf" Version="2020.3.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CreditReport.RazorComponents\CreditReport.RazorComponents.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="CreditReport.PdfRenderer.Tests" />
+  </ItemGroup>
+</Project>

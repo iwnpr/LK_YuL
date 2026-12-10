@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <IncludeSymbols>True</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <Version>11.0.2</Version>
+    <Description>Библиотека razor компонентов кредитного отчета</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CreditReport.XmlModels\CreditReport.XmlModels.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="buildTransitive\CreditReport.RazorComponents.targets"
+          Pack="true"
+          PackagePath="" />
+  </ItemGroup>
+</Project>

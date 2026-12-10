@@ -1,0 +1,433 @@
+@inherits BrsCreditReportComponent
+@using CreditReport.RazorComponents.Models
+@using CreditReport.RazorComponents.Models.Render
+@using CreditReport.XmlModels.Extensions
+@using CreditReport.XmlModels.References
+@inject References _references
+@namespace CreditReport.RazorComponents.Views.brs.Scoring
+@{
+    // Границы светофора из конфигурации
+    var _maxYellowValue = Model.LightOptions.MaxYellowValue;
+    var _maxRedValue = Model.LightOptions.MaxRedValue;
+    var _maxLightGreenValue = Model.LightOptions.MaxLightGreenValue;
+
+    var _creationDateTime = DateTime.Now;
+    var _creationDate = DateOnly.FromDateTime(DateTime.Now);
+    var _guid = Guid.NewGuid();
+
+    var NaturalPerson = Model.Scoring?.Result?.REQUEST?.BODY?.NaturalPersonSubject;
+
+    var _person = $"{NaturalPerson?.Title?.FirstOrDefault()?.LastName} {NaturalPerson?.Title?.FirstOrDefault()?.FirstName} {NaturalPerson?.Title?.FirstOrDefault()?.MiddleName}";
+
+    // var _person = (@Model._RequestXml?.Descendants("NaturalPersonSubject").First().Element("Title")?.Attribute("LastName")?.Value ?? "-")
+    //                 + " " + (@Model._RequestXml?.Descendants("NaturalPersonSubject").First().Element("Title")?.Attribute("FirstName")?.Value ?? "-")
+    //                 + " " + (@Model._RequestXml?.Descendants("NaturalPersonSubject").First().Element("Title")?.Attribute("MiddleName")?.Value ?? "-");
+
+    var _birthDate = NaturalPerson?.BirthDate;
+
+    // var _birthDate = @Model._RequestXml?.Descendants("NaturalPersonSubject").First().Attribute("BirthDate")?.Value ?? "-";
+
+    var _docType = NaturalPerson?.IdentificationDocument?.FirstOrDefault()?.DocTypeID ?? "1";
+    // Парсим код документа
+    int.TryParse(_docType, out var _docId);
+    // Если код документа меньше или равен 20 и тип не равен нулю (Старый)
+    _docType = _docId <= 20 && _docId != 0 ? _references.GetNewDocIDByOldDocID(_docId).ToString() : NaturalPerson?.IdentificationDocument?.FirstOrDefault()?.DocTypeID;
+
+    // var _docType = @Model._RequestXml?.Descendants("NaturalPersonSubject").First().Element("IdentificationDocument")?.Attribute("DocTypeID")?.Value ?? "1";
+    // var _docId = int.Parse(_docType);
+    // _docType = (_docId <= 20) ? _dictionary.GetNewDocIDByOldDocID(_docId).ToString() : @Model._RequestXml?.Descendants("NaturalPersonSubject").First().Element("IdentificationDocument")?.Attribute("DocTypeID")?.Value;
+    //_docType = _docType.Equals("1") ? "21" : @Model._RequestXml?.Element("IdentificationDocument")?.Attribute("DocTypeID")?.Value;
+
+    var _docSer = NaturalPerson?.IdentificationDocument?.FirstOrDefault()?.DocSer ?? "-";
+    var _docNum = NaturalPerson?.IdentificationDocument?.FirstOrDefault()?.DocNum ?? "-";
+    var _docDate = NaturalPerson?.IdentificationDocument?.FirstOrDefault()?.DocDate ?? "-";
+    var _docDelivCode = NaturalPerson?.IdentificationDocument?.FirstOrDefault()?.DocDelivInstCode ?? "-";
+    var _docDelivName = NaturalPerson?.IdentificationDocument?.FirstOrDefault()?.DocDelivInstName ?? "-";
+    var _score = int.Parse(Model.Scoring?.ScoringData?.Score ?? "0");
+}
+
+<div class="credit-report__item-top">
+    <div class="credit-report__item-logo"><img src="@Asset("/img/logo.svg")" alt=""></div>
+</div>
+<div class="credit-report__item-body">
+    <h1 class="credit-report__title credit-report__title--h1"><b>Индивидуальный рейтинг</b></h1>
+    <div class="credit-report__info">
+        <div class="credit-report__info-item">
+            <div class="credit-report__info-top">
+                <div class="credit-report__info-icon"><img src="@Asset("/img/doc-id.svg")" alt=""></div>
+                <div class="credit-report__info-title">ID запроса:</div>
+            </div>
+            <div class="credit-report__info-text">@_guid</div>
+        </div>
+        <div class="credit-report__info-item">
+            <div class="credit-report__info-top">
+                <div class="credit-report__info-icon"><img src="@Asset("/img/doc-time.svg")" alt=""></div>
+                <div class="credit-report__info-title">Дата предоставления:</div>
+            </div>
+            <div class="credit-report__info-text"><b>@_creationDateTime</b></div>
+        </div>
+    </div>
+
+    <h2 class="credit-report__title credit-report__title--h2 credit-report__title--black">Данные субъекта</h2>
+
+
+
+    <div class="credit-report__subject">
+        <div class="credit-report__subject-item">
+            <div class="credit-report__subject-icon"><img src="@Asset("/img/doc-subject-user.svg")" alt=""></div>
+            <div class="credit-report__subject-info">
+                <div class="credit-report__subject-subtitle credit-report__subject-subtitle--bold">Фамилия Имя Отчество:</div>
+                <div class="credit-report__subject-text">@_person</div>
+            </div>
+        </div>
+        <div class="credit-report__subject-item">
+            <div class="credit-report__subject-icon"><img src="@Asset("/img/doc-subject-date.svg")" alt=""></div>
+            <div class="credit-report__subject-info">
+                <div class="credit-report__subject-subtitle">Дата рождения:</div>
+                <div class="credit-report__subject-text">@_birthDate</div>
+            </div>
+        </div>
+    </div>
+    <h3 class="credit-report__title credit-report__title--h2 credit-report__title--black">Информация о документе</h3>
+    <div class="credit-report__subject">
+        <div class="credit-report__subject-item--full">
+            <div class="credit-report__subject-icon"><img src="@Asset("/img/passport.svg")" alt=""></div>
+            <div class="credit-report__subject-info">
+                @if (@_docType != null)
+                {
+                    <div class="credit-report__subject-column">
+                        <div class="credit-report__subject-subtitle">Документ удостоверяющий личность</div>
+                        <div class="credit-report__subject-text">@_references.GetNewDocumentName(_docType ?? "999")</div>
+                    </div>
+                }
+
+                @if (@_docSer != null)
+                {
+                    <div class="credit-report__subject-column">
+                        <div class="credit-report__subject-subtitle">Серия:</div>
+                        <div class="credit-report__subject-text">@_docSer</div>
+                    </div>
+                }
+
+                @if (@_docNum != null)
+                {
+                    <div class="credit-report__subject-column">
+                        <div class="credit-report__subject-subtitle">Номер:</div>
+                        <div class="credit-report__subject-text">@_docNum</div>
+                    </div>
+                }
+
+                @if (@_docDate != null)
+                {
+                    <div class="credit-report__subject-column">
+                        <div class="credit-report__subject-subtitle">Дата выдачи:</div>
+                        <div class="credit-report__subject-text">@_docDate</div>
+                    </div>
+                }
+
+                @if (@_docDelivCode != null)
+                {
+                    <div class="credit-report__subject-column">
+                        <div class="credit-report__subject-subtitle">Код подразделения:</div>
+                        <div class="credit-report__subject-text">@_docDelivCode</div>
+                    </div>
+                }
+
+                @if (@_docDelivName != null)
+                {
+                    <div class="credit-report__subject-column">
+                        <div class="credit-report__subject-subtitle">Наименование органа, выдавшего документ:</div>
+                        <div class="credit-report__subject-text">@_docDelivName</div>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="credit-report__item">
+    <div class="credit-report__caption">Об индивидуальном рейтинге</div>
+    <div class="credit-report__information">
+        <div class="credit-report__information-title">В соответствии с пунктом 13 статьи 3 Федерального закона от 30 декабря 2004 года N 218-ФЗ "О кредитных историях":</div>
+        <div class="credit-report__information-blocks">
+            <div class="credit-report__information-block">
+                <table>
+                    <tr>
+                        <td style="width: fit-content"><span class="credit-report__information-circle"></span></td>
+                        <td><span class="credit-report__information-message">«Индивидуальный рейтинг субъекта кредитной истории - содержащееся в кредитной истории субъекта кредитной истории - физического лица числовое значение, характеризующее его кредитоспособность и вычисленное бюро кредитных историй на основе методики, требования к которой устанавливаются Банком России.»</span></td>
+                    </tr>
+                </table>
+                @*    <span class="credit-report__information-circle"></span><span class="credit-report__information-message">«Индивидуальный рейтинг субъекта кредитной истории - содержащееся в кредитной истории субъекта кредитной истории - физического лица числовое значение, характеризующее его кредитоспособность и вычисленное бюро кредитных историй на основе методики, требования к которой устанавливаются Банком России.»</span>*@
+            </div>
+        </div>
+        <div class="credit-report__information-text">Значение индивидуального рейтинга представляет собой балл от 1 до 999. Чем выше значение индивидуального рейтинга, тем больше у Вас шансов на одобрение нового кредита (займа).</div>
+    </div>
+    <div class="credit-report__information">
+        <div class="credit-report__information-title">Обращаем внимание, что значение индивидуального рейтинга:</div>
+        <div class="credit-report__information-blocks">
+            <div class="credit-report__information-block">
+                <table>
+                    <tr>
+                        <td style="width: fit-content"><span class="credit-report__information-circle"></span></td>
+                        <td><span class="credit-report__information-message">Носит информационный характер и не гарантирует его использование займодавцами (кредиторами) при принятии решения о предоставлении финансовых продуктов (в том числе отсутствует прямое влияние высокого значения индивидуального рейтинга на принятие займодавцем (кредитором) положительного решения по Вашему обращению к займодавцу (кредитору) с намерением получить заем (кредит);</span></td>
+                    </tr>
+                </table>
+                @*                        <span class="credit-report__information-circle"></span>
+                <span class="credit-report__information-message">Носит информационный характер и не гарантирует его использование займодавцами (кредиторами) при принятии решения о предоставлении финансовых продуктов (в том числе отсутствует прямое влияние высокого значения индивидуального рейтинга на принятие займодавцем (кредитором) положительного решения по Вашему обращению к займодавцу (кредитору) с намерением получить заем (кредит);</span>
+                *@
+            </div>
+            <div class="credit-report__information-block">
+                <table>
+                    <tr>
+                        <td style="width: fit-content"><span class="credit-report__information-circle"></span></td>
+                        <td><span class="credit-report__information-message">Может меняться при изменении сведений, содержащихся в Вашей кредитной истории.</span></td>
+                    </tr>
+                </table>
+                @*<span class="credit-report__information-circle"></span>
+                <span class="credit-report__information-message">Может меняться при изменении сведений, содержащихся в Вашей кредитной истории.</span>*@
+            </div>
+        </div>
+        <div class="credit-report__information-text">Значения индивидуального рейтинга, предоставленные разными БКИ, а также значения оценок (скоринговых баллов), присвоенные разными займодавцами (кредиторами) могут отличаться в связи с использованием различных методик их вычисления.</div>
+    </div>
+</div>
+
+
+
+<!-- Страница 2-->
+<div class="break-page" />
+<div class="credit-report__item">
+    <div class="credit-report__item-top">
+        <div class="credit-report__item-logo"><img src="@Asset("/img/logo.svg")" alt=""></div>
+    </div>
+    <div class="credit-report__caption">Ваш текущий балл индивидуального рейтинга - @_score баллов</div>
+    <div class="credit-report__scoring-tables">
+        <table>
+            <tr>
+                <td>
+                    <table>
+                        <thead>
+                            <tr>
+                                <td colspan="3">
+                                    <div class="credit-report__values-title">Диапазоны индивидуального рейтинга:</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="credit-report__value">
+                                    <div class="color-line red-line">
+                                        <span class="credit-report__value-numbers" style="color:#EF4438;">1 — @_maxRedValue</span>
+                                    </div>
+                                </td>
+
+                                <td class="credit-report__value">
+                                    <div class="color-line yellow-line">
+                                        <span class="credit-report__value-numbers" style="color:#F1C332;">@(_maxRedValue + 1) — @_maxYellowValue</span>
+                                    </div>
+                                </td>
+
+                                <td class="credit-report__value">
+                                    <div class="color-line lime-line">
+                                        <span class="credit-report__value-numbers" style="color:#8BBF4C;">@(_maxYellowValue + 1) — @_maxLightGreenValue</span>
+                                    </div>
+
+                                </td>
+
+                                <td class="credit-report__value">
+                                    <div class="color-line green-line">
+                                        <span class="credit-report__value-numbers" style="color:#009D0E;">@(_maxLightGreenValue + 1) — 999</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="credit-report__value">
+                                    <span class="credit-report__value-text" style="color:#EF4438;">Низкая кредитоспособность<br />(@Model.CreditworthinessOptions.Lowest% субъектов кредитных историй)</span>
+                                </td>
+                                <td class="credit-report__value">
+                                    <span class="credit-report__value-text" style="color:#F1C332;">Средняя кредитоспособность<br />(@Model.CreditworthinessOptions.Low% субъектов кредитных историй)</span>
+                                </td>
+                                <td class="credit-report__value">
+                                    <span class="credit-report__value-text" style="color:#8BBF4C;">Высокая кредитоспособность<br />(@Model.CreditworthinessOptions.High% субъектов кредитных историй)</span>
+                                </td>
+                                <td class="credit-report__value">
+                                    <span class="credit-report__value-text" style="color:#009D0E;">Очень высокая кредитоспособность<br />(@Model.CreditworthinessOptions.Highest% субъектов кредитных историй)</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </div>
+    @if (_score != 0)
+    {
+        <table class="credit-report__scoring" style="width:100%">
+            <tr>
+                <td class="credit-report__scoring-item">
+                    <div class="credit-report__scoring-info">
+                        <div class="credit-report__scoring-count">1</div>
+                    </div>
+                </td>
+                <td class="credit-report__scoring-item @(_score > 0 && _score <= _maxRedValue ? "actual" : "")">
+                    <div class="credit-report__scoring-info">
+                        <div class="credit-report__scoring-right">
+                            @if (_score > 0 && _score <= _maxRedValue)
+                            {
+                                <div class="credit-report__scoring-title">@_score <span> баллов</span></div>
+                            }
+                            else
+                            {
+                                <div class="credit-report__scoring-title"></div>
+                            }
+                            <div class="credit-report__scoring-img">
+                                <img src="@Asset("/img/1.svg")" />
+                            </div>
+                            <div class="credit-report__scoring-status"> </div>
+                        </div>
+                    </div>
+                </td>
+                <td class="credit-report__scoring-item">
+                    <div class="credit-report__scoring-info">
+                        <div class="credit-report__scoring-count">@_maxRedValue</div>
+                    </div>
+                </td>
+                <td class="credit-report__scoring-item @(_score > _maxRedValue && _score <= _maxYellowValue ? "actual" : "")">
+                    <div class="credit-report__scoring-info">
+                        <div class="credit-report__scoring-right">
+                            @if (_score > _maxRedValue && _score <= _maxYellowValue)
+                            {
+                                <div class="credit-report__scoring-title">@_score <span> баллов</span></div>
+                            }
+                            else
+                            {
+                                <div class="credit-report__scoring-title"></div>
+                            }
+                            <div class="credit-report__scoring-img">
+                                <img src="@Asset("/img/2.svg")" />
+                            </div>
+                            <div class="credit-report__scoring-status"> </div>
+                        </div>
+                    </div>
+                </td>
+                <td class="credit-report__scoring-item">
+                    <div class="credit-report__scoring-info">
+                        <div class="credit-report__scoring-count">@_maxYellowValue</div>
+                    </div>
+                </td>
+                <!-- для выбранного айтема надо вешать класс actual-->
+                <td class="credit-report__scoring-item@(_score > _maxYellowValue && _score <= _maxLightGreenValue ? " actual" : "")">
+                    <div class="credit-report__scoring-info">
+                        <div class="credit-report__scoring-right">
+                            @if (_score > _maxYellowValue && _score <= _maxLightGreenValue)
+                            {
+                                <div class="credit-report__scoring-title">@_score <span> баллов</span></div>
+                            }
+                            else
+                            {
+                                <div class="credit-report__scoring-title"> </div>
+                            }
+                            <div class="credit-report__scoring-img">
+                                <img src="@Asset("/img/3.svg")" />
+                            </div>
+
+                            <div class="credit-report__scoring-status"></div>
+                        </div>
+                    </div>
+                </td>
+                <td class="credit-report__scoring-item">
+                    <div class="credit-report__scoring-info">
+                        <div class="credit-report__scoring-count">@_maxLightGreenValue</div>
+                    </div>
+                </td>
+                <td class="credit-report__scoring-item @(_score > _maxLightGreenValue ? "actual" : "")">
+                    <div class="credit-report__scoring-info">
+                        <div class="credit-report__scoring-right">
+                            @if (_score > _maxLightGreenValue)
+                            {
+                                <div class="credit-report__scoring-title">@_score <span> баллов</span></div>
+                            }
+                            else
+                            {
+                                <div class="credit-report__scoring-title"> </div>
+                            }
+                            <div class="credit-report__scoring-img">
+                                <img src="@Asset("/img/4.svg")" />
+
+                            </div>
+                            <div class="credit-report__scoring-status"></div>
+                        </div>
+                    </div>
+                </td>
+                <td class="credit-report__scoring-item">
+                    <div class="credit-report__scoring-count">999</div>
+                </td>
+            </tr>
+        </table>
+        <div class="credit-report__scoring-tables">
+            <table>
+                <tr>
+                    <td style="vertical-align: top;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <td>
+                                        <div class="credit-report__values-title">Факторы повлиявшие на рейтинг:</div>
+                                    </td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var _reason in @Model.Scoring?.Reasons?.reason ?? new())
+                                {
+                                    <tr>
+                                        <td class="credit-report__value"><span class="credit-report__value-percent">@_reason.Value %</span><span class="credit-report__value-text">@_references.Reference_400.TryGetValueOrDefault(_reason?.name)</span></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="credit-report__scoring-bottom">
+            <div class="credit-report__scoring-bottom--date"><span>Дата расчета индивидуального рейтинга: </span> @DateTime.Now.ToShortDateString()</div>
+        </div>
+    }
+    else
+    {
+        <div class="credit-report__values-title">В настоящее время рассчитать Ваш скоринговый балл нет возможности, поскольку в информационных системах ООО «БКИ КредитИнфо» и его партнеров недостаточно данных</div>
+    }
+</div>
+
+
+@if (Options.DisplaySignature)
+{
+    <div class="credit-report__item-body" style="border-top: 1px solid #499B0B;">
+        <div class="credit-report__blocks">
+            <div class="credit-report__block">
+                <div class="credit-report__seal">
+                    <div class="credit-report__seal-text" style="position: absolute;">М.П.</div>
+                    <div class="credit-report__seal-img">
+                        <img src="@Asset("/img/stamp.png")" alt="" style="position: absolute; width: 230px;">
+                    </div>
+                </div>
+                <div class="credit-report__seal-img" style="position: absolute;margin-left: 50%; padding-top:90px">
+                    <img src="@Asset("/img/sign.png")" alt="" style="width: 250px;">
+                </div>
+                <div class="credit-report__block">
+                    <div class="credit-report__date" style="margin-left: 37%;position: absolute;text-align: right;line-height:40px;">Генеральный директор ООО «БКИ КредитИнфо»<br/>Кириллов П.М.</div>
+                </div>
+            </div>
+            <div class="credit-report__block">
+                <div class="credit-report__date"><span>Дата:</span> @_creationDate</div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public ScoringViewModel Model { get; set; } = default!;
+    
+    [Parameter, EditorRequired]
+    public RenderOptions Options { get; set; } = default!;
+}

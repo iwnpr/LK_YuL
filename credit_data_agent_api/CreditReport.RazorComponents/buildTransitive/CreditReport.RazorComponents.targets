@@ -1,0 +1,29 @@
+<Project>
+  <PropertyGroup>
+    <_CreditReportComponentsStaticWebAssetsPath>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets'))</_CreditReportComponentsStaticWebAssetsPath>
+  </PropertyGroup>
+
+  <Target Name="CopyCreditReportComponentsStaticWebAssetsToOutput"
+          AfterTargets="CopyFilesToOutputDirectory"
+          Condition="Exists('$(_CreditReportComponentsStaticWebAssetsPath)')">
+    <ItemGroup>
+      <_CreditReportComponentsStaticWebAsset Include="$(_CreditReportComponentsStaticWebAssetsPath)\**\*" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(_CreditReportComponentsStaticWebAsset)"
+          DestinationFiles="@(_CreditReportComponentsStaticWebAsset->'$(OutDir)wwwroot\_content\CreditReport.RazorComponents\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target Name="CopyCreditReportComponentsStaticWebAssetsToPublish"
+          AfterTargets="CopyFilesToPublishDirectory"
+          Condition="'$(PublishDir)' != '' and Exists('$(_CreditReportComponentsStaticWebAssetsPath)')">
+    <ItemGroup>
+      <_CreditReportComponentsStaticWebAsset Include="$(_CreditReportComponentsStaticWebAssetsPath)\**\*" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(_CreditReportComponentsStaticWebAsset)"
+          DestinationFiles="@(_CreditReportComponentsStaticWebAsset->'$(PublishDir)wwwroot\_content\CreditReport.RazorComponents\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
+</Project>
