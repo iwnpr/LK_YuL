@@ -142,11 +142,6 @@
     private List<RequestRecord> _requests = new();
 
     /// <summary>
-    /// Запрос к сервисам бюро
-    /// </summary>
-    private DBRequestOfBureau _request = new();
-
-    /// <summary>
     /// Параметры запроса
     /// </summary>
     private ParametersBureau _parameters = new();
@@ -289,7 +284,12 @@
             _parameters,
             _user.Organization);
 
-        _request.Request = buildResult.Xml;
+        var request = new DBRequestOfBureau
+        {
+            UserId = _user.Id,
+            OrganizationId = _user.OrganizationId,
+            Request = buildResult.Xml
+        };
 
         //Массив байт для отправки на сервис
         byte[] _bytes;
@@ -318,7 +318,7 @@
             try
             {
                 _bytes = Convert.FromBase64String(base64);
-                _request.SignedRequest = base64;
+                request.SignedRequest = base64;
             }
             catch (Exception ex)
             {
@@ -330,7 +330,7 @@
         }
         else
         {
-            _bytes = Encoding.UTF8.GetBytes(_request.Request);
+            _bytes = Encoding.UTF8.GetBytes(request.Request);
         }
 
         try
@@ -371,22 +371,22 @@
             signedCms.Decode(_answer.Message);
 
             //Убираем преамбулу у сообщения (UTF8-BOM)
-            _request.Response = Encoding.UTF8.GetString(signedCms.ContentInfo.Content).Trim(new char[] { '\uFEFF' });
-            _request.SignedResponse = Base64Encode(Encoding.UTF8.GetString(_answer.Message).Trim(new char[] { '\uFEFF' }));
+            request.Response = Encoding.UTF8.GetString(signedCms.ContentInfo.Content).Trim(new char[] { '\uFEFF' });
+            request.SignedResponse = Base64Encode(Encoding.UTF8.GetString(_answer.Message).Trim(new char[] { '\uFEFF' }));
         }
         catch (Exception ex)
         {
             logger.LogWarning(ex, "Ответ Бюро получен без корректной подписи, выполняется разбор без проверки подписи");
             //string otvet = Encoding.UTF8.GetString(_answer.Message);
-            _request.Response = Encoding.UTF8.GetString(_answer.Message).Trim((new char[] { '\uFEFF' }));
+            request.Response = Encoding.UTF8.GetString(_answer.Message).Trim((new char[] { '\uFEFF' }));
         }
 
-        _request.Updated = DateTime.Now;
+        request.Updated = DateTime.Now;
 
         XDocument _response = new();
         try
         {
-            _response = XDocument.Parse(_request.Response);
+            _response = XDocument.Parse(request.Response);
         }
         catch (Exception ex)
         {
@@ -397,20 +397,20 @@
 
         }
 
-    (_request as DBRequestOfBureau)!.Status = _response.Descendants("Error").Any() ? 3 : _response.Descendants("Warning").Any() ? 2 : 1;
+        request.Status = _response.Descendants("Error").Any() ? 3 : _response.Descendants("Warning").Any() ? 2 : 1;
 
         long.TryParse(_response.Descendants("ResponseID")?.FirstOrDefault()?.Value, out var _responseId);
 
-        (_request as DBRequestOfBureau)!.ResponseId = _responseId;
+        request.ResponseId = _responseId;
 
-        _request.Inserted = DateTime.Now;
+        request.Inserted = DateTime.Now;
 
-        _error = await _requestMngr.InsertAsync(_request);
+        _error = await _requestMngr.InsertAsync(request);
 
         if (_error.Code.Equals(200))
         {
             logger.LogInformation("Запрос в Бюро отправлен (ResponseId={ResponseId}, статус={Status})",
-                _responseId, (_request as DBRequestOfBureau)!.Status);
+                _responseId, request.Status);
             _comment = new Comment(true, "ok", "Запросы в Бюро", _error.Message);
             _show = false;
             _disabled = false;
@@ -419,6 +419,7 @@
         }
 
         logger.LogWarning("Запрос в Бюро не сохранен: {Message}", _error.Message);
+        _comment = new Comment(true, "error", "Запросы в Бюро", _error.Message);
 
         _show = false;
 
@@ -435,14 +436,6 @@
     private void RequestFormShow(bool isNaturalPerson)
     {
         _model = _modelFactory.Create(isNaturalPerson);
-
-        _request = new()
-            {
-                Inserted = DateTime.Now,
-                UserId = _user.Id,
-                OrganizationId = _user.OrganizationId,
-                Request = string.Empty
-            };
 
         _show = true;
 

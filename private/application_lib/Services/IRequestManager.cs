@@ -284,6 +284,9 @@ namespace application_lib.Services
         {
             if (_request is null) return new Answer(-1, "Запрос не должен быть пустым");
 
+            if (_request is DBRequestOfBureau request && string.IsNullOrWhiteSpace(request.Request))
+                return new Answer(-1, "Не удалось сохранить запрос в Бюро. XML запроса пуст.");
+
             return typeof(T).Name switch
             {
                 "DBRequestCheckContractsByUser" =>
